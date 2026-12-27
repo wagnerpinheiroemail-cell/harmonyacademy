@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.5 (27/12/2026) -->
+<!-- Keyboard Harmony Academy v1.8 (27/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -176,14 +176,14 @@ body.study #grpMini{display:flex}
 <div class="piano" id="piano" role="group" aria-label="Escolha um ou mais tons"></div>
 
 <div class="controls">
-  <div class="grp"><span>Modo</span>
-    <select class="sel" id="selView" aria-label="Modo" autocomplete="off">
+  <div class="grp"><span>Modalidade</span>
+    <select class="sel" id="selView" aria-label="Modalidade" autocomplete="off">
       <option value="estudo">Estudo</option>
       <option value="game">Game</option>
     </select>
   </div>
-  <div class="grp"><span>Variação</span>
-    <select class="sel" id="selGame" aria-label="Variação" autocomplete="off">
+  <div class="grp"><span>Modo</span>
+    <select class="sel" id="selGame" aria-label="Modo" autocomplete="off">
       <option value="acordes">Acordes</option>
       <option value="escala">Escalas</option>
     </select>
@@ -195,12 +195,13 @@ body.study #grpMini{display:flex}
       <option value="tet">Tétrades</option>
     </select>
   </div>
-  <div class="grp" id="grpInv" title="Qual nota do acorde fica mais grave: vale para os mini teclados do Estudo e para o que você toca no teclado MIDI"><span>Encadeamento</span>
+  <div class="grp" id="grpInv" title="Qual nota do acorde fica mais grave: vale para os mini teclados do Estudo e para o que você toca no teclado MIDI. Em Livre, vale qualquer inversão"><span>Encadeamento</span>
     <select class="sel" id="selInv" aria-label="Encadeamento" autocomplete="off">
       <option value="0">Root</option>
       <option value="1">1ª inversão</option>
       <option value="2">2ª inversão</option>
       <option value="3">3ª inversão</option>
+      <option value="-1">Livre</option>
     </select>
   </div>
   <div class="grp"><span>Campo</span>
@@ -272,7 +273,7 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.5 — 27/12/2026">v1.5<span class="vd"> · 27/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.8 — 27/12/2026">v1.8<span class="vd"> · 27/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
@@ -597,7 +598,8 @@ function renderStudy(){
 // notas do acorde, da mais grave à mais aguda, no encadeamento escolhido (a mais grave fica na 1ª oitava)
 function voicing(c){
   const a=c.key.split(',').map(i=>c.rootPc+ +i);
-  const v=[...a.slice(st.inv),...a.slice(0,st.inv).map(n=>n+12)];
+  const k=Math.max(0,st.inv);   // Livre (-1): mostra a posição fundamental
+  const v=[...a.slice(k),...a.slice(0,k).map(n=>n+12)];
   return v[0]>=12?v.map(n=>n-12):v;
 }
 
@@ -758,9 +760,9 @@ document.addEventListener('keydown',e=>{
 const pcName=pc=>(st.acc==='flat'?PC_F:PC_S)[pc];
 const chordPcs=c=>c.key==='n'?[c.rootPc]:voicing(c).map(n=>n%12);   // a primeira é a mais grave
 const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
-// tocou certo: as mesmas notas, com a nota mais grave do encadeamento escolhido
-const sameChord=(want,pl)=>sameSet(want,pl.pcs)&&want[0]===pl.pcs[0];
-const invTxt=want=>`${INV[st.inv]} (${want.map(pcName).join(' ')})`;
+// tocou certo: as mesmas notas, com a nota mais grave do encadeamento escolhido (em Livre, qualquer uma)
+const sameChord=(want,pl)=>sameSet(want,pl.pcs)&&(st.inv<0||want[0]===pl.pcs[0]);
+const invTxt=want=>`${st.inv<0?'qualquer inversão':INV[st.inv]} (${want.map(pcName).join(' ')})`;
 // nome do acorde a partir das notas (a mais grave tem prioridade como fundamental; aceita inversões)
 function nameSet(pcs,bass){
   for(const r of [bass,...pcs.filter(p=>p!==bass)]){
@@ -820,7 +822,6 @@ function onMidi(e){
   if((d[0]&0xf0)!==0x90||d[2]===0)return;     // só "nota ligada"
   const m=st.midi;
   m.att.push(d[1]);
-  showToast('♪ '+[...new Set(m.att)].map(n=>pcName(n%12)).join(' '));   // sinal imediato de que a nota chegou
   clearTimeout(m.timer);
   m.timer=setTimeout(()=>{const att=m.att;m.att=[];evalPlay(att)},st.game==='escala'?60:350);
 }
