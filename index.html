@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.4 (27/12/2026) -->
+<!-- Keyboard Harmony Academy v1.5 (27/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -272,7 +272,7 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.4 — 27/12/2026">v1.4<span class="vd"> · 27/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.5 — 27/12/2026">v1.5<span class="vd"> · 27/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
@@ -883,7 +883,7 @@ function updateMidiUI(){
   if(!b)return;
   b.className='midibtn '+(m.ok?'on':(m.status==='off'||m.status==='nodev')?'off':'err');
   const short=m.ok?((m.names[0]||'MIDI').split(/\s+(?:Port|MIDI|\d)/i)[0]||'MIDI'):(MIDI_INFO[m.status]||['MIDI'])[0];
-  $('#midiTxt').textContent=short;
+  $('#midiTxt').textContent=m.ok?`${short} ♪${m.diag.notes}`:short;   // o contador mostra se as notas chegam
   b.title=m.ok?'Teclado conectado: '+m.names.join(', '):(MIDI_INFO[m.status]||[])[2]||'';
   document.body.classList.toggle('midi',m.ok);
   $('#hits').textContent='✓ '+st.tally.ok+'/'+st.tally.tot;
@@ -893,7 +893,7 @@ function noteSignal(e){
   const g=st.midi.diag,d=e.data;
   g.all++;g.by.set(e.target,(g.by.get(e.target)||0)+1);   // por entrada: um teclado pode ter várias portas
   if(!d||!d.length)return;
-  if((d[0]&0xf0)===0x90&&d[2]>0)g.notes++;
+  if((d[0]&0xf0)===0x90&&d[2]>0){g.notes++;updateMidiUI()}
   if(d[0]<0xf8)g.last=[...d].slice(0,8).map(n=>n.toString(16).padStart(2,'0')).join(' '); // ignora relógio e sinal de presença
   if(st.midi.ok&&!$('#midiHelp').hidden)showMidiDiag();
 }
@@ -904,16 +904,11 @@ function showMidiDiag(){
   $('#mhCode').textContent=[...m.access.inputs.values()].map((i,k)=>`Entrada ${k+1}: ${i.name||'sem nome'}${i.manufacturer?' ('+i.manufacturer+')':''} | ${i.state} | ${i.connection} | sinais: ${g.by.get(i)||0}`).join('\n')
     +`\nTotal de sinais: ${g.all} | notas: ${g.notes} | último: ${g.last||'nenhum'}`+(m.err?'\n'+m.err:'')+'\n'+$('#ver').firstChild.textContent;
 }
-// abre a entrada de forma explícita: sem isso, uma entrada que não abre falha em silêncio
-const opened=new WeakSet();
-function openInput(i){
-  if(!i.open||opened.has(i))return;
-  opened.add(i);
-  i.open().catch(err=>{st.midi.err=`Entrada não abriu: ${err&&err.name}: ${err&&err.message}`}).then(()=>{if(st.midi.ok&&!$('#midiHelp').hidden)showMidiDiag()});
-}
 function bindMidi(){
   const m=st.midi,ins=[...m.access.inputs.values()];
-  ins.forEach(i=>{i.addEventListener('midimessage',onMidi);openInput(i)});
+  // o navegador abre a entrada quando o ouvinte é adicionado: remover e adicionar a cada mudança de estado
+  // faz a entrada reabrir se o teclado caiu e voltou (só adicionar de novo o mesmo ouvinte não tem efeito)
+  ins.forEach(i=>{i.removeEventListener('midimessage',onMidi);i.addEventListener('midimessage',onMidi)});
   m.names=ins.map(i=>i.name||'MIDI');m.ok=ins.length>0;m.status=m.ok?'ok':'nodev';
   updateMidiUI();
 }
@@ -935,7 +930,6 @@ async function connectMidi(){
   if(!navigator.requestMIDIAccess){m.status='nosupport';m.ok=false;updateMidiUI();return}
   try{
     const acc=await openMidi();
-    if(m.access){m.access.onstatechange=null;m.access.inputs.forEach(i=>i.removeEventListener('midimessage',onMidi))} // reconexão: não recebe em dobro
     m.access=acc;
     m.access.onstatechange=()=>{const was=m.ok;bindMidi();if(!$('#midiHelp').hidden&&m.ok)showMidiDiag();if(was!==m.ok)showToast(m.ok?'Teclado conectado: '+m.names[0]:'Teclado desconectado')};
     bindMidi();
@@ -946,18 +940,23 @@ async function connectMidi(){
     m.ok=false;updateMidiUI();
   }
 }
+// já conectado: só mostra o quadro; "Tentar de novo" refaz a conexão
+function openMidiPanel(){
+  if(!st.midi.ok){askMidi();return}
+  $('#midiHelp').hidden=false;showMidiDiag();
+}
 async function askMidi(){
   if(askMidi.busy)return;
   askMidi.busy=true;$('#mhRetry').disabled=true;$('#midiTxt').textContent='Conectando…';
   try{await connectMidi()}finally{askMidi.busy=false;$('#mhRetry').disabled=false}
   const m=st.midi,box=$('#midiHelp');
-  if(m.ok){m.diag={all:0,notes:0,last:'',by:new Map()};box.hidden=false;showMidiDiag();return}
+  if(m.ok){m.diag={all:0,notes:0,last:'',by:new Map()};updateMidiUI();box.hidden=false;showMidiDiag();return}
   const perm=await midiPerm(),[,title,text]=MIDI_INFO[m.status];
   $('#mhTitle').textContent=title;$('#mhText').textContent=text;
   $('#mhCode').textContent=`${m.err||'Sem mensagem de erro'} | permissão: ${perm} | https: ${isSecureContext?'sim':'não'} | ${$('#ver').firstChild.textContent}`;
   box.hidden=false;
 }
-$('#midiBtn').addEventListener('click',askMidi);
+$('#midiBtn').addEventListener('click',openMidiPanel);
 $('#mhRetry').addEventListener('click',askMidi);
 $('#mhClose').addEventListener('click',()=>{$('#midiHelp').hidden=true});
 // se a permissão já foi dada antes, reconecta sozinho
