@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.1 (27/12/2026) -->
+<!-- Keyboard Harmony Academy v1.4 (27/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -107,13 +107,21 @@ body.study #grpS,body.study #grpB{display:flex}
 .cd.on{display:grid}
 .ver{position:fixed;top:11px;right:18px;z-index:5;font-size:11px;font-weight:700;color:#1a1b2e;opacity:.65;pointer-events:none;letter-spacing:.02em}
 @media (max-width:640px){.ver{right:14px}.vd{display:none}}
-.midibtn{position:fixed;top:11px;left:20px;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(11,12,24,.9);color:#fff;border:1px solid #3d4172;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;max-width:112px}
+.midibtn{position:fixed;top:11px;left:20px;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(11,12,24,.9);color:#fff;border:1px solid #3d4172;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;max-width:150px}
 .midibtn .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#7b7fa8}
 .midibtn.on .dot{background:var(--ok);box-shadow:0 0 6px var(--ok)}
 .midibtn.err .dot{background:var(--bad)}
 #midiTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:7;background:#fff;color:#000;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;max-width:92vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+.midihelp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;width:min(560px,92vw);max-height:86vh;overflow:auto;background:#fff;color:#14162a;border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.45;box-shadow:0 10px 40px #000a}
+.midihelp[hidden]{display:none}
+.midihelp h2{font-size:18px;margin-bottom:8px}
+.midihelp code{display:block;margin-top:12px;padding:8px 10px;background:#eceefa;border-radius:8px;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.midihelp .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.midihelp .acts button{padding:9px 16px;border-radius:10px;font-weight:700;background:#eceefa}
+.midihelp .acts #mhRetry{background:var(--accent);color:#fff}
+.midihelp button:focus-visible{outline-color:#14162a}
 .hits{display:none;font-weight:700;color:var(--ok);font-size:clamp(14px,1.8vw,18px);white-space:nowrap}
 body.study.midi .hits{display:block}
 .chip.done{background:#173b2b;border-color:var(--ok)}
@@ -264,9 +272,13 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.1 — 27/12/2026">v1.1<span class="vd"> · 27/12/2026</span></span>
-<button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">MIDI</span></button>
+<span class="ver" id="ver" title="Versão 1.4 — 27/12/2026">v1.4<span class="vd"> · 27/12/2026</span></span>
+<button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
+<div class="midihelp" id="midiHelp" role="dialog" aria-labelledby="mhTitle" hidden>
+  <h2 id="mhTitle"></h2><p id="mhText"></p><code id="mhCode"></code>
+  <div class="acts"><button id="mhClose">Fechar</button><button id="mhRetry">Tentar de novo</button></div>
+</div>
 
 <script>
 const LETTERS=['C','D','E','F','G','A','B'], LPC=[0,2,4,5,7,9,11];
@@ -290,7 +302,7 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'game',secs:5,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],timer:null},ident:null,run:{},mini:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:0,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0}))},type:null,mode:null,n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'game',secs:5,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,run:{},mini:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:0,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0}))},type:null,mode:null,n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 
 /* ---------- Desempenho por grau salvo no navegador ---------- */
@@ -801,14 +813,16 @@ function runUpdate(pc){
   return before?{c:'bad',t:'Sequência interrompida. Recomece pela tônica.'}:null;
 }
 
-// um acorde é o conjunto de notas tocadas em até 180 ms; uma nota sozinha vale como nota
+// um acorde é o conjunto de notas com até 350 ms entre uma e outra; uma nota sozinha vale como nota
 function onMidi(e){
+  noteSignal(e);
   const d=e.data;if(!d||d.length<3)return;
   if((d[0]&0xf0)!==0x90||d[2]===0)return;     // só "nota ligada"
   const m=st.midi;
   m.att.push(d[1]);
+  showToast('♪ '+[...new Set(m.att)].map(n=>pcName(n%12)).join(' '));   // sinal imediato de que a nota chegou
   clearTimeout(m.timer);
-  m.timer=setTimeout(()=>{const att=m.att;m.att=[];evalPlay(att)},st.game==='escala'?60:180);
+  m.timer=setTimeout(()=>{const att=m.att;m.att=[];evalPlay(att)},st.game==='escala'?60:350);
 }
 function evalPlay(att){
   const pl=played(att);
@@ -855,41 +869,97 @@ function evalPlay(att){
   renderStage();
 }
 
-const midiHelp={
-  off:'Toque para conectar o teclado (MIDI via USB).',
-  nosupport:'Este navegador não tem MIDI. No Android, abra a página no Chrome.',
-  denied:'Permissão de MIDI negada. Libere nas permissões do site e toque de novo.',
-  nodev:'Nenhum teclado encontrado. Conecte pelo cabo USB (USB TO HOST) e toque de novo.'
+// por estado: texto curto do botão, título e explicação do painel
+const MIDI_INFO={
+  off:['Conectar MIDI','','Toque para conectar o teclado (MIDI via USB).'],
+  nosupport:['Sem MIDI','Este navegador não oferece MIDI','Abra a página no Chrome, por um endereço https.'],
+  denied:['Bloqueado','O navegador está bloqueando o MIDI','Nas configurações do Chrome, abra “Configurações do site”, depois “Todos os sites”, toque neste site e redefina as permissões. Se o Chrome só oferecer apagar os dados junto, o desempenho por grau salvo aqui também será apagado. Depois recarregue a página, tente de novo e escolha “Permitir”.'],
+  dismissed:['Sem permissão','A permissão de MIDI não foi concedida','O pedido foi fechado ou não chegou a aparecer. Toque em “Tentar de novo” e escolha “Permitir”.'],
+  fail:['Erro MIDI','Não foi possível iniciar o MIDI','O site não está bloqueado, mas o navegador não conseguiu abrir o MIDI. Feche o Chrome e outros aplicativos de música, desligue e ligue o cabo USB, abra a página e tente de novo.'],
+  nodev:['Sem teclado','Nenhum teclado encontrado','O MIDI está liberado, mas nenhum teclado apareceu. Ligue o teclado, confira o cabo na porta USB TO HOST e tente de novo.']
 };
 function updateMidiUI(){
   const m=st.midi,b=$('#midiBtn');
   if(!b)return;
   b.className='midibtn '+(m.ok?'on':(m.status==='off'||m.status==='nodev')?'off':'err');
-  const short=m.ok?((m.names[0]||'MIDI').split(/\s+(?:Port|MIDI|\d)/i)[0]||'MIDI'):({off:'MIDI',nosupport:'Sem MIDI',denied:'Negado',nodev:'Sem teclado'})[m.status]||'MIDI';
+  const short=m.ok?((m.names[0]||'MIDI').split(/\s+(?:Port|MIDI|\d)/i)[0]||'MIDI'):(MIDI_INFO[m.status]||['MIDI'])[0];
   $('#midiTxt').textContent=short;
-  b.title=m.ok?'Teclado conectado: '+m.names.join(', '):(midiHelp[m.status]||'');
+  b.title=m.ok?'Teclado conectado: '+m.names.join(', '):(MIDI_INFO[m.status]||[])[2]||'';
   document.body.classList.toggle('midi',m.ok);
   $('#hits').textContent='✓ '+st.tally.ok+'/'+st.tally.tot;
 }
+// diagnóstico: conta tudo o que chega do teclado, mesmo o que o jogo não usa
+function noteSignal(e){
+  const g=st.midi.diag,d=e.data;
+  g.all++;g.by.set(e.target,(g.by.get(e.target)||0)+1);   // por entrada: um teclado pode ter várias portas
+  if(!d||!d.length)return;
+  if((d[0]&0xf0)===0x90&&d[2]>0)g.notes++;
+  if(d[0]<0xf8)g.last=[...d].slice(0,8).map(n=>n.toString(16).padStart(2,'0')).join(' '); // ignora relógio e sinal de presença
+  if(st.midi.ok&&!$('#midiHelp').hidden)showMidiDiag();
+}
+function showMidiDiag(){
+  const m=st.midi,g=m.diag;
+  $('#mhTitle').textContent=g.notes?'O teclado está funcionando':'Teclado conectado: toque uma tecla';
+  $('#mhText').textContent=g.notes?'As notas estão chegando ao aplicativo.':g.all?'Chegam sinais do teclado, mas ainda nenhuma nota.':'Nenhum sinal chegou até agora. Se você já tocou e nada mudou aqui, as notas não estão saindo do teclado para o navegador.';
+  $('#mhCode').textContent=[...m.access.inputs.values()].map((i,k)=>`Entrada ${k+1}: ${i.name||'sem nome'}${i.manufacturer?' ('+i.manufacturer+')':''} | ${i.state} | ${i.connection} | sinais: ${g.by.get(i)||0}`).join('\n')
+    +`\nTotal de sinais: ${g.all} | notas: ${g.notes} | último: ${g.last||'nenhum'}`+(m.err?'\n'+m.err:'')+'\n'+$('#ver').firstChild.textContent;
+}
+// abre a entrada de forma explícita: sem isso, uma entrada que não abre falha em silêncio
+const opened=new WeakSet();
+function openInput(i){
+  if(!i.open||opened.has(i))return;
+  opened.add(i);
+  i.open().catch(err=>{st.midi.err=`Entrada não abriu: ${err&&err.name}: ${err&&err.message}`}).then(()=>{if(st.midi.ok&&!$('#midiHelp').hidden)showMidiDiag()});
+}
 function bindMidi(){
   const m=st.midi,ins=[...m.access.inputs.values()];
-  ins.forEach(i=>{i.onmidimessage=onMidi});
+  ins.forEach(i=>{i.addEventListener('midimessage',onMidi);openInput(i)});
   m.names=ins.map(i=>i.name||'MIDI');m.ok=ins.length>0;m.status=m.ok?'ok':'nodev';
   updateMidiUI();
 }
+async function midiPerm(){
+  try{return (await navigator.permissions.query({name:'midi'})).state}catch(err){return 'desconhecida'}
+}
+// permissão aceita e mesmo assim falhou: o MIDI pode ainda estar iniciando, então tenta mais 2 vezes
+async function openMidi(){
+  for(let i=0;;i++){
+    try{return await navigator.requestMIDIAccess({sysex:false})}
+    catch(err){
+      if(i>=2||await midiPerm()!=='granted')throw err;
+      await new Promise(r=>setTimeout(r,800));
+    }
+  }
+}
 async function connectMidi(){
-  const m=st.midi;
+  const m=st.midi;m.err='';
   if(!navigator.requestMIDIAccess){m.status='nosupport';m.ok=false;updateMidiUI();return}
   try{
-    m.access=await navigator.requestMIDIAccess({sysex:false});
-    m.access.onstatechange=()=>{const was=m.ok;bindMidi();if(was!==m.ok)showToast(m.ok?'Teclado conectado: '+m.names[0]:'Teclado desconectado')};
+    const acc=await openMidi();
+    if(m.access){m.access.onstatechange=null;m.access.inputs.forEach(i=>i.removeEventListener('midimessage',onMidi))} // reconexão: não recebe em dobro
+    m.access=acc;
+    m.access.onstatechange=()=>{const was=m.ok;bindMidi();if(!$('#midiHelp').hidden&&m.ok)showMidiDiag();if(was!==m.ok)showToast(m.ok?'Teclado conectado: '+m.names[0]:'Teclado desconectado')};
     bindMidi();
-  }catch(err){m.status='denied';m.ok=false;updateMidiUI()}
+  }catch(err){
+    const perm=await midiPerm(),refused=err&&(err.name==='NotAllowedError'||err.name==='SecurityError');
+    m.status=!refused||perm==='granted'?'fail':perm==='denied'?'denied':'dismissed';
+    m.err=`${err&&err.name||'Erro'}: ${err&&err.message||err}`;
+    m.ok=false;updateMidiUI();
+  }
 }
-$('#midiBtn').addEventListener('click',async()=>{
-  await connectMidi();
-  showToast(st.midi.ok?'Teclado conectado: '+st.midi.names[0]:(midiHelp[st.midi.status]||''));
-});
+async function askMidi(){
+  if(askMidi.busy)return;
+  askMidi.busy=true;$('#mhRetry').disabled=true;$('#midiTxt').textContent='Conectando…';
+  try{await connectMidi()}finally{askMidi.busy=false;$('#mhRetry').disabled=false}
+  const m=st.midi,box=$('#midiHelp');
+  if(m.ok){m.diag={all:0,notes:0,last:'',by:new Map()};box.hidden=false;showMidiDiag();return}
+  const perm=await midiPerm(),[,title,text]=MIDI_INFO[m.status];
+  $('#mhTitle').textContent=title;$('#mhText').textContent=text;
+  $('#mhCode').textContent=`${m.err||'Sem mensagem de erro'} | permissão: ${perm} | https: ${isSecureContext?'sim':'não'} | ${$('#ver').firstChild.textContent}`;
+  box.hidden=false;
+}
+$('#midiBtn').addEventListener('click',askMidi);
+$('#mhRetry').addEventListener('click',askMidi);
+$('#mhClose').addEventListener('click',()=>{$('#midiHelp').hidden=true});
 // se a permissão já foi dada antes, reconecta sozinho
 if(navigator.permissions&&navigator.requestMIDIAccess){
   navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')connectMidi()}).catch(()=>{});
