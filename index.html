@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.21 (27/12/2026) -->
+<!-- Keyboard Harmony Academy v1.23 (27/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -166,10 +166,11 @@ body.study #grpS,body.study #grpB{display:flex}
 #alOk{background:var(--accent);border-color:var(--accent);color:#fff}
 #alOk.del{background:var(--bad);border-color:var(--bad)}
 #selAluno{max-width:200px;text-overflow:ellipsis}
-#grpT{display:none}
-#grpT>span{display:inline}
+#grpT,#grpClick,#grpDur{display:none}
+#grpT>span,#grpClick>span,#grpDur>span{display:inline}
 #tVal{min-width:8.2em;white-space:nowrap}
-body.siga #grpT,body.siga #grpMini{display:flex}
+#dVal{min-width:4.6em;white-space:nowrap}
+body.siga #grpT,body.siga #grpClick,body.siga #grpDur,body.siga #grpMini{display:flex}
 body.siga #grpN,body.siga #grpQ,body.siga #grpA,body.siga .stats{display:none}
 body.siga .sw{display:block}
 .sgnow{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,12px);width:100%}
@@ -183,7 +184,9 @@ body.siga .sw{display:block}
 .sgbar i{display:block;height:100%;width:0;background:var(--accent)}
 .sgkeys{width:min(560px,90%);flex:0 1 auto;min-height:0;display:flex;justify-content:center}
 .sgkeys svg{width:100%;height:auto;max-height:20vh}
-.tl{position:relative;width:100%;max-width:1200px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow-x:auto;overflow-y:hidden}
+.tl{position:relative;width:100%;max-width:1200px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.tlh{display:flex;justify-content:space-between;width:100%;max-width:1200px;flex:none;padding:0 6px;font-size:14px;color:var(--muted);margin-bottom:-4px}
+.tlh b{color:var(--ink)}
 .tlin{position:relative;height:188px}
 .tlin .lane{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
 .tlab{position:absolute;left:0;top:0;height:0;width:100%;z-index:3;pointer-events:none}
@@ -196,14 +199,12 @@ body.siga .sw{display:block}
 .tlin .ev.got b{border-color:var(--c)}
 .tlin .ev.got{color:var(--c)}
 .tlin .s-ok{--c:var(--ok)}.tlin .s-early{--c:#c9a2ff}.tlin .s-late{--c:#f0b84a}.tlin .s-bad{--c:var(--bad)}.tlin .s-miss{--c:#7f84b0}.tlin .s-extra{--c:#c77}
-.tlin .head{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;z-index:2}
-.sgres{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vh,10px);flex:1;min-height:0;text-align:center}
+.sgres{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vh,10px);flex:1 0 auto;text-align:center}
 .sgleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:clamp(13px,2vh,17px);font-weight:700}
 .sgres .rpct{font-size:clamp(36px,min(14vw,13vh),110px)}
 body.siga .stage{overflow-y:auto}
 @media (max-height:720px){
-  .sgkeys{display:none}
-  .sgnow,.sgres{flex:1 0 auto}
+  .sgnow{flex:1 0 auto}
   .sgres .rpct{font-size:44px}
 }
 .sgres .rhint{font-size:14px;color:var(--muted)}
@@ -385,6 +386,19 @@ body.study #grpMini{display:flex}
       <button id="tPlus" aria-label="Mais tempo">+</button>
     </div>
   </div>
+  <div class="grp" id="grpDur" title="Quanto tempo dura a rodada, sem contar a entrada"><span>Duração</span>
+    <div class="step">
+      <button id="dMinus" aria-label="Menos duração">−</button>
+      <b id="dVal"></b>
+      <button id="dPlus" aria-label="Mais duração">+</button>
+    </div>
+  </div>
+  <div class="grp" id="grpClick" title="Som de metrônomo: um clique por tempo, desde a contagem de entrada"><span>Click</span>
+    <div class="seg" id="segClick">
+      <button data-v="0">Não</button>
+      <button data-v="1">Sim</button>
+    </div>
+  </div>
   <div class="grp" id="grpSeq" title="Como os acordes são pedidos no Play: sorteados, ou um a um na ordem da tela"><span>Exibição</span>
     <select class="sel" id="selSeq" aria-label="Exibição" autocomplete="off">
       <option value="0">Aleatória</option>
@@ -432,7 +446,7 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.21 — 27/12/2026">v1.21<span class="vd"> · 27/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.23 — 27/12/2026">v1.23<span class="vd"> · 27/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -476,7 +490,7 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',secs:5,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',sigaMs:{acordes:3000,escala:1000},siga:null,sigaT:null,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',secs:5,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',sigaMs:{acordes:3000,escala:1000},sigaDur:120000,sigaSeq:true,siga:null,sigaT:null,click:true,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 
 /* ---------- Alunos ----------
@@ -769,7 +783,8 @@ function updateControls(){
   $('#grpA').classList.toggle('on',st.auto);
   document.querySelectorAll('#segAuto button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===st.auto));
   updateMidiUI();
-  if(!st.playing)$('#sw').textContent=fmtTime(st.swMs);
+  if(!st.playing)$('#sw').textContent=fmtTime(st.view==='siga'?st.sigaDur:st.swMs);
+  $('#sw').title=st.view==='siga'?'Tempo que falta na rodada':'Tempo de estudo';
   $('#sw').classList.toggle('run',st.playing);
   $('#cd').classList.toggle('on',st.view==='estudo'&&st.playing&&st.game==='acordes');
   $('#selGame').value=st.game;
@@ -779,8 +794,8 @@ function updateControls(){
   $('#selSide').style.display=st.game==='escala'?'':'none';
   $('#selSide').value=st.side;
   $('#grpMini').style.display=st.game==='escala'&&st.view!=='siga'?'none':'';
-  $('#grpSeq').style.display=st.view==='estudo'&&st.game==='acordes'?'':'none';
-  $('#selSeq').value=st.seq?1:0;
+  $('#grpSeq').style.display=st.view!=='game'&&st.game==='acordes'?'':'none';
+  $('#selSeq').value=(st.view==='siga'?st.sigaSeq:st.seq)?1:0;
   const i3=$('#selInv').options[3];i3.hidden=i3.disabled=st.type!=='tet'; // tríade não tem 3ª inversão
   document.querySelectorAll('#selMode option').forEach(o=>{if(CURTAS[o.value])o.hidden=o.disabled=st.game!=='escala'});
   $('#selInv').value=st.inv;
@@ -795,11 +810,13 @@ function updateControls(){
   $('#grpLeft').style.display=st.game==='acordes'&&st.hands===2?'':'none';
   $('#selOrder').value=st.order;
   document.querySelectorAll('#segAcc button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.acc));
+  document.querySelectorAll('#segClick button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===st.click));
   document.querySelectorAll('#segMini button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===st.mini));
   renderAlunos();
   $('#selView').value=st.view;
   document.body.classList.toggle('study',st.view==='estudo');
   document.body.classList.toggle('siga',st.view==='siga');
+  $('#dVal').textContent=fmtTime(st.sigaDur).replace(/^0/,'')+' min';
   $('#tLbl').textContent=st.game==='escala'?'Tempo por nota':'Tempo por acorde';
   $('#tVal').textContent=`${secTxt(sigaIv())} s · ${Math.round(60000/sigaIv())} BPM`;
   document.body.classList.toggle('scales',st.game==='escala');
@@ -1146,15 +1163,47 @@ function scaleKey(note,key){
 
 /* ---------- Siga-me: tocar no tempo ----------
    A sequência anda sozinha, um acorde (ou nota) a cada st.sigaMs, depois de 3 tempos de entrada. O que chega do teclado MIDI é guardado com
-   o horário de chegada e comparado com o esperado. st.siga = {items, iv, t0, notes:[{n,t}], res, done, beat} */
+   o horário de chegada e comparado com o esperado. st.siga = {items, iv, t0, notes:[{n,t}], res (só no fim), done, beat} */
 const sigaIv=()=>st.sigaMs[st.game];
 const secTxt=ms=>(ms/1000).toFixed(1).replace('.',',');
 const sigaTol=iv=>Math.min(200,Math.max(60,iv*.1));   // "no tempo": até 10% do intervalo para cada lado, entre 60 e 200 ms
 const SIGA_ST={ok:['no tempo','No tempo'],early:['adiantado','Adiantados'],late:['atrasado','Atrasados'],bad:['errado','Errados'],miss:['não tocado','Não tocados'],extra:['a mais','A mais']};
-const COUNT_IN=3;
+const COUNT_IN=3,LEAD=500;   // LEAD: folga, em ms, antes do primeiro tempo, para o áudio ligar
 
-// o que tocar, na ordem: o campo harmônico na lista Ordem, ou a escala a partir da tônica no Sentido escolhido; um tom depois do outro
-function sigaItems(){
+/* Click: os cliques são agendados no relógio do áudio, com alguma antecedência, para soarem no mesmo instante (performance.now) em que a
+   nota é esperada. getOutputTimestamp diz que instante do áudio está saindo agora, já com a latência que o navegador conhece. */
+const click={ctx:null,on:[],next:0};
+function clickOpen(){   // precisa vir de um toque do usuário (o Play)
+  const AC=window.AudioContext||window.webkitAudioContext;
+  try{click.ctx=click.ctx||new AC({latencyHint:'interactive'});if(click.ctx.state!=='running')click.ctx.resume().catch(()=>{})}catch(err){click.ctx=null}
+}
+function audioTime(t){   // instante do relógio do áudio que sai do alto-falante no instante t da página
+  const c=click.ctx,now=performance.now(),plain=c.currentTime+(t-now)/1000-(c.outputLatency||c.baseLatency||0);
+  const o=c.getOutputTimestamp?c.getOutputTimestamp():null;
+  if(!o||!o.performanceTime||!o.contextTime)return plain;
+  const at=o.contextTime+(t-o.performanceTime)/1000;
+  return Math.abs(at-plain)<.5?at:plain;
+}
+function clickTick(g,now){
+  const c=click.ctx;
+  for(;click.next<g.items.length;click.next++){
+    const t=g.t0+click.next*g.iv;
+    if(t-now>700)return;
+    if(!st.click||!c)continue;
+    if(c.state!=='running'){if(t>now)return;continue}
+    const at=audioTime(t);
+    if(at<c.currentTime-.02)continue;   // já passou da hora: melhor calar que marcar errado
+    const o=c.createOscillator(),v=c.createGain(),b=Math.max(at,c.currentTime);
+    o.frequency.value=click.next<0?1500:1000;                // a contagem de entrada é mais aguda
+    v.gain.setValueAtTime(.6,b);v.gain.exponentialRampToValueAtTime(.001,b+.05);
+    o.connect(v);v.connect(c.destination);o.start(b);o.stop(b+.06);
+    click.on.push(o);o.onended=()=>{click.on=click.on.filter(x=>x!==o)};
+  }
+}
+function clickStop(){click.on.forEach(o=>{try{o.stop()}catch(err){}});click.on=[]}
+
+// uma passada, na ordem: o campo harmônico na lista Ordem, ou a escala a partir da tônica no Sentido escolhido; um tom depois do outro
+function sigaPass(){
   const out=[];
   st.tones.slice().sort((a,b)=>a-b).forEach(tone=>{
     const f=buildField(tone);
@@ -1169,6 +1218,17 @@ function sigaItems(){
   });
   return out;
 }
+// a rodada inteira: a passada se repete até completar a duração, ou, em Acordes com Exibição aleatória, cada acorde é sorteado
+function sigaItems(){
+  const n=Math.max(1,Math.round(st.sigaDur/sigaIv()));
+  if(st.game==='acordes'&&!st.sigaSeq){
+    st.recent=[];st.shown={};st.ans={};st.cTone={};
+    return Array.from({length:n},()=>{const p=pickTarget();return {tone:p.t,d:p.d}});
+  }
+  const pass=sigaPass();
+  if(st.game==='escala'&&st.dir==='ambas'&&st.tones.length===1)pass.pop();   // sobe e desce sem parar: a tônica que fecha já é a que recomeça
+  return Array.from({length:n},(_,i)=>pass[i%pass.length]);
+}
 // nome e grau do item, na grafia atual
 function sigaLabel(it){
   const f=buildField(it.tone);
@@ -1176,26 +1236,26 @@ function sigaLabel(it){
   const short=CURTAS[st.mode];
   return {t:(it.down?fallField({tone:it.tone,field:f}):f).names[it.d],g:short?short.n[it.d]:ROMAN[it.d]};
 }
+const sigaNeeds=()=>NO_MIDI?'O Siga-me precisa do teclado MIDI, que não funciona no iPhone e no iPad. Use um Android ou um computador.':'Conecte o teclado MIDI para usar o Siga-me.';
 function sigaStart(){
-  if(!st.midi.ok){showToast('Conecte o teclado MIDI para usar o Siga-me.');return}
-  const iv=sigaIv(),now=performance.now();
-  st.siga={items:sigaItems(),iv,t0:now+COUNT_IN*iv,notes:[],res:null,done:false,beat:-COUNT_IN};
+  if(!st.midi.ok){showToast(sigaNeeds());return}
+  const iv=sigaIv(),items=sigaItems(),now=performance.now();
+  clickOpen();clickStop();click.next=-COUNT_IN;
+  st.siga={items,iv,t0:now+LEAD+COUNT_IN*iv,notes:[],res:null,done:false,beat:-COUNT_IN};
   st.playing=true;st.swStart=now;st.swMs=0;
   clearInterval(st.sigaT);st.sigaT=setInterval(sigaTick,25);
   render();sigaTick();
 }
 function sigaTick(){
-  const g=st.siga,now=performance.now(),x=(now-g.t0)/g.iv,beat=Math.floor(x),n=g.items.length;
+  const g=st.siga,now=performance.now(),x=(now-g.t0)/g.iv,beat=Math.max(-COUNT_IN,Math.floor(x)),n=g.items.length;
   if(!st.midi.ok){sigaCancel();showToast('Teclado desconectado. A rodada foi cancelada.');return}
-  const last=g.res&&g.res.ev[n-1];
-  if(x>=n||(last&&last.hit&&last.hit.right&&now>last.hit.t+600)){sigaEnd(n);return}
+  if(x>=n){sigaEnd(n);return}
+  clickTick(g,now);
   if(beat!==g.beat){g.beat=beat;renderStage()}
-  $('#sw').textContent=fmtTime(now-st.swStart);
-  const bar=$('.sgbar i');if(bar)bar.style.width=(x-beat)*100+'%';
-  const tl=$('.tl'),head=$('.tl .head');
-  if(head){const px=tlX(g,now);head.style.transform=`translateX(${px}px)`;tl.scrollLeft=px-tl.clientWidth*.45}
+  $('#sw').textContent=fmtTime(Math.ceil(Math.min(n*g.iv,g.t0+n*g.iv-now)/1000)*1000);
+  const bar=$('.sgbar i');if(bar)bar.style.width=Math.max(0,x-beat)*100+'%';
 }
-function sigaCancel(){clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
+function sigaCancel(){clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
 // Parar no meio: avalia só o que já passou
 function sigaStop(){
   const g=st.siga,n=Math.min(g.items.length,Math.floor((performance.now()-g.t0)/g.iv+.5));
@@ -1203,7 +1263,7 @@ function sigaStop(){
 }
 function sigaEnd(n){
   const g=st.siga;
-  clearInterval(st.sigaT);st.playing=false;st.swMs=performance.now()-st.swStart;
+  clickStop();clearInterval(st.sigaT);st.playing=false;st.swMs=performance.now()-st.swStart;
   g.items=g.items.slice(0,n);g.done=true;g.res=sigaEval(g);
   if(g.notes.length){                                     // ninguém tocou nada: não entra no histórico
     const ok=g.res.ev.filter(e=>e.s==='ok').length;
@@ -1214,8 +1274,7 @@ function sigaEnd(n){
 }
 function sigaNote(n,ts,now){
   const g=st.siga;if(!g||g.done)return;
-  g.notes.push({n,t:ts>0&&Math.abs(now-ts)<5000?ts:now});   // horário em que a nota chegou ao navegador
-  g.res=sigaEval(g);renderStage();sigaTick();
+  g.notes.push({n,t:ts>0&&Math.abs(now-ts)<5000?ts:now});   // horário em que a nota chegou ao navegador; a conta e o resultado ficam para o fim
 }
 // junta em um só toque as notas do mesmo acorde (ou da mesma nota nas duas mãos); o horário do toque é a média delas
 function sigaGroups(g){
@@ -1223,7 +1282,7 @@ function sigaGroups(g){
   g.notes.slice().sort((a,b)=>a.t-b.t).forEach(x=>{
     const q=out[out.length-1];
     // um toque que já está completo não recebe mais notas: as seguintes são do próximo acorde
-    const full=q&&x.t-q.t2>120&&g.items.some((it,i)=>Math.abs(q.t1-g.t0-i*g.iv)<=g.iv&&sigaRight(it,q));
+    const full=q&&x.t-q.t2>120&&[0,1,2].some(k=>{const it=g.items[Math.floor((q.t1-g.t0)/g.iv)-1+k];return it&&sigaRight(it,q)});
     if(q&&!full&&x.t-q.t1<=gap&&!q.notes.includes(x.n)){q.notes.push(x.n);q.sum+=x.t;q.t2=x.t}
     else out.push({notes:[x.n],t1:x.t,t2:x.t,sum:x.t});
   });
@@ -1239,15 +1298,19 @@ function sigaRight(it,q){
 function sigaEval(g){
   const qs=sigaGroups(g),N=g.items.length,M=qs.length,tol=sigaTol(g.iv),T=i=>g.t0+i*g.iv;
   const cost=(i,j)=>{const x=(qs[j].t-T(i))/g.iv,d=Math.abs(x);if(x<-.5||d>1)return Infinity;return sigaRight(g.items[i],qs[j])?d:d<=.5?1+d:Infinity};
-  const C=Array.from({length:N+1},()=>new Array(M+1).fill(0)),B=Array.from({length:N+1},()=>new Array(M+1).fill(0));
-  for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){
-    if(!i&&!j)continue;
-    const miss=i?C[i-1][j]+1.2:Infinity,extra=j?C[i][j-1]+.6:Infinity,hit=i&&j?C[i-1][j-1]+cost(i-1,j-1):Infinity;
-    const m=Math.min(hit,miss,extra);C[i][j]=m;B[i][j]=m===hit?1:m===miss?2:3;
+  let up=new Float64Array(M+1),C=new Float64Array(M+1);     // só duas linhas de custo na memória; B guarda o caminho
+  const B=new Uint8Array((N+1)*(M+1));
+  for(let i=0;i<=N;i++){
+    for(let j=0;j<=M;j++){
+      if(!i&&!j){C[0]=0;continue}
+      const miss=i?up[j]+1.2:Infinity,extra=j?C[j-1]+.6:Infinity,hit=i&&j?up[j-1]+cost(i-1,j-1):Infinity;
+      const m=Math.min(hit,miss,extra);C[j]=m;B[i*(M+1)+j]=m===hit?1:m===miss?2:3;
+    }
+    [up,C]=[C,up];
   }
   const ev=g.items.map((it,i)=>({it,t:T(i),s:'miss',hit:null})),extra=[];
   for(let i=N,j=M;i||j;){
-    const b=B[i][j];
+    const b=B[i*(M+1)+j];
     if(b===1){
       i--;j--;const q=qs[j],d=q.t-T(i),right=sigaRight(g.items[i],q);
       Object.assign(ev[i],{hit:{...q,right},d,s:!right?'bad':Math.abs(d)<=tol?'ok':d<0?'early':'late'});
@@ -1264,28 +1327,32 @@ function sigaPlayedTxt(it,q){
   }
   return [...new Set(q.notes.slice().sort((a,b)=>a-b).map(n=>pcName(n%12)))].join(' ')+(st.game==='escala'&&bothSides()&&q.notes.length===1?' (uma mão)':'');
 }
-const TL_PAD=90;
-const tlX=(g,t)=>TL_PAD+(t-g.t0)/g.iv*g.w;
 const msTxt=d=>`${d>0?'+':d<0?'−':''}${Math.abs(Math.round(d))} ms`;
-// linha do tempo: em cima, o esperado; embaixo, o que foi tocado, no lugar do horário real. A faixa verde é a tolerância
+// linhas do tempo, em trechos que cabem na tela: em cima, o esperado; embaixo, o que foi tocado, no lugar do horário real.
+// A faixa verde é a tolerância. Cada trecho traz o horário na rodada e o percentual no tempo
+const TL_LEFT=100;
 function sigaTimeline(g){
-  const n=g.items.length,now=performance.now(),room=Math.min(1200,innerWidth-24)-2*TL_PAD;
-  g.w=Math.max(st.game==='acordes'?120:84,n>1?room/(n-1):0);
-  const tol=sigaTol(g.iv)/g.iv*g.w,res=g.res||sigaEval(g);
-  let h=`<div class="tl" tabindex="0" aria-label="Linha do tempo"><div class="tlin" style="width:${TL_PAD*2+(n-1)*g.w}px"><div class="tlab"><span>Esperado</span></div><div class="lane" style="top:92px"></div><div class="tlab" style="top:94px"><span>Tocado</span></div>`;
-  res.ev.forEach(e=>{
-    const x=tlX(g,e.t),l=sigaLabel(e.it);
-    h+=`<div class="band" style="left:${x-tol}px;width:${tol*2}px"></div><div class="tk" style="left:${x}px"></div><div class="ev" style="left:${x}px;top:26px"><b>${l.t}</b>${l.g}</div>`;
-    if(e.hit)h+=`<div class="mk s-${e.s}" style="left:${tlX(g,e.hit.t)}px"></div><div class="ev got s-${e.s}" style="left:${tlX(g,e.hit.t)}px;top:117px"><b>${sigaPlayedTxt(e.it,e.hit)}</b>${SIGA_ST[e.s][0]}<br>${msTxt(e.d)}</div>`;
-    else if(g.done||now>e.t+g.iv)h+=`<div class="ev got s-miss" style="left:${x}px;top:117px"><b>–</b>não<br>tocado</div>`;
-  });
-  res.extra.forEach(q=>{h+=`<div class="mk s-extra" style="left:${tlX(g,q.t)}px" title="A mais: ${q.notes.map(n=>pcName(n%12)).join(' ')}"></div>`});
-  return h+(g.done?'':'<div class="head"></div>')+'</div></div>';
+  const n=g.items.length,room=Math.min(1200,innerWidth-24)-TL_LEFT-2,per=Math.min(n,Math.max(2,Math.floor(room/(st.game==='acordes'?120:84))));
+  const w=Math.min(240,room/per),tol=sigaTol(g.iv)/g.iv*w,{ev,extra}=g.res;
+  let h='';
+  for(let a=0;a<n;a+=per){
+    const part=ev.slice(a,a+per),from=part[0].t,x=t=>TL_LEFT+(t-from)/g.iv*w,ok=part.filter(e=>e.s==='ok').length;
+    h+=`<div class="tlh"><b>${fmtTime(a*g.iv)} a ${fmtTime((a+part.length)*g.iv)}</b><span>${ok} de ${part.length} no tempo</span></div><div class="tl"><div class="tlin"><div class="tlab"><span>Esperado</span></div><div class="lane" style="top:92px"></div><div class="tlab" style="top:94px"><span>Tocado</span></div>`;
+    part.forEach(e=>{
+      const l=sigaLabel(e.it);
+      h+=`<div class="band" style="left:${x(e.t)-tol}px;width:${tol*2}px"></div><div class="tk" style="left:${x(e.t)}px"></div><div class="ev" style="left:${x(e.t)}px;top:26px"><b>${l.t}</b>${l.g}</div>`;
+      if(e.hit)h+=`<div class="mk s-${e.s}" style="left:${x(e.hit.t)}px"></div><div class="ev got s-${e.s}" style="left:${x(e.hit.t)}px;top:117px"><b>${sigaPlayedTxt(e.it,e.hit)}</b>${SIGA_ST[e.s][0]}<br>${msTxt(e.d)}</div>`;
+      else h+=`<div class="ev got s-miss" style="left:${x(e.t)}px;top:117px"><b>–</b>não<br>tocado</div>`;
+    });
+    extra.filter(q=>q.t>=from-g.iv/2&&q.t<from+(part.length-.5)*g.iv).forEach(q=>{h+=`<div class="mk s-extra" style="left:${x(q.t)}px" title="A mais: ${q.notes.map(n=>pcName(n%12)).join(' ')}"></div>`});
+    h+='</div></div>';
+  }
+  return h;
 }
 function renderSiga(){
   const s=$('#stage'),g=st.siga,esc=st.game==='escala';
   if(!g){
-    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':!st.midi.ok?'Conecte o teclado MIDI para usar o Siga-me.':`Tudo pronto. Clique em Play e toque cada ${esc?'nota':'acorde'} no tempo.`}</p>`;return;
+    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':!st.midi.ok?sigaNeeds():`Tudo pronto. Clique em Play e toque cada ${esc?'nota':'acorde'} no tempo.`}</p>`;return;
   }
   if(g.done){renderSigaResult(g);return}
   const it=g.items[g.beat],nx=g.items[g.beat+1],show=it||nx||g.items[0];
@@ -1298,23 +1365,22 @@ function renderSiga(){
   }
   s.innerHTML=`<p class="q">${esc?'Escala':'Campo harmônico'} de <b>${solfa(field.tonicName)} ${MODE_CAP[st.mode]}</b></p><div class="sgnow"><div class="sgpair">${
     g.beat<0?`<div><small>Prepare-se</small><strong>${-g.beat}</strong><em>&nbsp;</em></div>${cell(first,'nx','Começa com')}`:cell(it,'','Agora')+cell(nx,'nx','A seguir')}</div>
-    <div class="sgbar"><i></i></div>${keys?`<div class="sgkeys">${keys}</div>`:''}</div>${sigaTimeline(g)}`;
+    <div class="sgbar"><i></i></div>${keys?`<div class="sgkeys">${keys}</div>`:''}</div>`;
 }
 function renderSigaResult(g){
   const ev=g.res.ev,n=ev.length,cnt=k=>k==='extra'?g.res.extra.length:ev.filter(e=>e.s===k).length;
   const ok=cnt('ok'),pct=Math.round(ok/n*100),d=ev.filter(e=>e.hit&&e.hit.right).map(e=>e.d),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
   const bias=d.length?Math.round(avg(d)):0,what=st.game==='escala'?(n===1?'nota':'notas'):(n===1?'acorde':'acordes');
-  const tl={html:sigaTimeline(g)};tl.long=g.w*(n-1)+2*TL_PAD>Math.min(1200,innerWidth-24)+1;
   $('#stage').innerHTML=`<div class="sgres"><div class="rpct ${pct>=80?'g':pct>=50?'a':'r'}">${pct}%</div><p class="rline">no tempo: ${ok} de ${n} ${what}</p>
     <div class="sgleg tlin" style="height:auto">${Object.keys(SIGA_ST).filter(k=>cnt(k)).map(k=>`<span class="s-${k}" style="color:var(--c)">${SIGA_ST[k][1]}: ${cnt(k)}</span>`).join('')}</div>
     <p class="rline">${d.length?`Desvio médio: ${Math.round(avg(d.map(Math.abs)))} ms${Math.abs(bias)>=10?`, com tendência a ${bias>0?'atrasar':'adiantar'} ${Math.abs(bias)} ms`:''}`:'Nenhum acerto para medir o desvio.'}</p>
-    <p class="rhint">Conta como no tempo até ${Math.round(sigaTol(g.iv))} ms antes ou depois.${tl.long?' Arraste a linha do tempo para ver tudo.':''}</p></div>${tl.html}`;
+    <p class="rhint">Conta como no tempo até ${Math.round(sigaTol(g.iv))} ms antes ou depois.</p></div>${sigaTimeline(g)}`;
 }
 
 function render(){updateControls();renderStage()}
 
 function settingsChanged(){
-  delete st.bags.tone;delete st.bags.stone;st.recent=[];st.shown={};st.ans={};st.cTone={};st.midi.msg=null;st.ident=null;st.seqOk.clear();st.tally={ok:0,tot:0};st.lit=null;clearInterval(st.timer);clearInterval(st.sigaT);st.siga=null;st.playing=false;st.swMs=0;st.round=null;st.qIdx=0;st.qSess=0;st.finished=false;st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.lastPos=-1;st.lastDeg=-1;
+  delete st.bags.tone;delete st.bags.stone;st.recent=[];st.shown={};st.ans={};st.cTone={};st.midi.msg=null;st.ident=null;st.seqOk.clear();st.tally={ok:0,tot:0};st.lit=null;clearInterval(st.timer);clearInterval(st.sigaT);clickStop();st.siga=null;st.playing=false;st.swMs=0;st.round=null;st.qIdx=0;st.qSess=0;st.finished=false;st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.lastPos=-1;st.lastDeg=-1;
   render();
 }
 
@@ -1338,11 +1404,12 @@ $('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq&&
 $('#selView').addEventListener('change',e=>{st.view=e.target.value;settingsChanged()});
 $('#segAcc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.acc=b.dataset.v;st.midi.msg=null;respellRound();render()}});
 $('#segAuto').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.auto=b.dataset.v==='1';if(st.round&&st.round.answered)st.round.tEnd=performance.now();updateControls()}});
+$('#segClick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.click=b.dataset.v==='1';if(!st.click)clickStop();updateControls()}});   // não interrompe a rodada
 $('#segMini').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mini=b.dataset.v==='1';updateControls();renderStage()}});
 $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type==='tri'&&st.inv===3)st.inv=0;settingsChanged()});
 $('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selHands').addEventListener('change',e=>{st.hands=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
-$('#selSeq').addEventListener('change',e=>{st.seq=e.target.value==='1';st.seqOk.clear();if(st.playing)startAuto();else render()});
+$('#selSeq').addEventListener('change',e=>{if(st.view==='siga'){st.sigaSeq=e.target.value==='1';sigaReset();return}st.seq=e.target.value==='1';st.seqOk.clear();if(st.playing)startAuto();else render()});
 $('#selSide').addEventListener('change',e=>{st.side=e.target.value;if(st.round&&st.round.scale)Object.assign(st.round,{half:null,pair:null,wrong:[],msg:null});render()}); // não zera a rodada
 $('#selLeft').addEventListener('change',e=>{st.left=e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selOct').addEventListener('change',e=>{   // pergunta em aberto: recomeça a sequência no novo tamanho, sem zerar a rodada
@@ -1385,6 +1452,10 @@ function setSigaMs(d){
 }
 hold($('#tMinus'),()=>setSigaMs(-1));
 hold($('#tPlus'),()=>setSigaMs(1));
+// duração da rodada: de 30 segundos a 10 minutos, de 30 em 30 segundos
+function setSigaDur(d){st.sigaDur=Math.min(600000,Math.max(30000,st.sigaDur+d*30000));sigaReset()}
+hold($('#dMinus'),()=>setSigaDur(-1));
+hold($('#dPlus'),()=>setSigaDur(1));
 // no Siga-me, mudar o exercício encerra a rodada e limpa o resultado
 function sigaReset(){if(st.view==='siga')sigaCancel()}
 ['#selInv','#selHands','#selLeft','#selOrder','#selSide','#selDir','#selFall','#selOct'].forEach(q=>$(q).addEventListener('change',sigaReset));
@@ -1527,9 +1598,13 @@ function evalPlay(att,before=[]){
 }
 
 // por estado: texto curto do botão, título e explicação do painel
+// iPhone e iPad: todos os navegadores usam o motor da Apple, que não tem Web MIDI (o iPad se apresenta como Mac, mas com tela de toque)
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const NO_MIDI=APPLE&&!navigator.requestMIDIAccess;
 const MIDI_INFO={
   off:['Conectar MIDI','','Toque para conectar o teclado (MIDI via USB).'],
-  nosupport:['Sem MIDI','Este navegador não oferece MIDI','Abra a página no Chrome, por um endereço https.'],
+  nosupport:NO_MIDI?['Sem MIDI','O MIDI não está disponível no iPhone e no iPad','Nesses aparelhos, nenhum navegador recebe as notas do teclado, nem o Chrome. Para usar o teclado MIDI, abra a página em um Android ou em um computador, com Chrome ou Edge. Aqui, a Avaliação e o Estudo de escalas funcionam com toque na tela. O Siga-me precisa do teclado.']
+    :['Sem MIDI','Este navegador não oferece MIDI','Abra a página no Chrome ou no Edge, por um endereço https.'],
   denied:['Bloqueado','O navegador está bloqueando o MIDI','Nas configurações do Chrome, abra “Configurações do site”, depois “Todos os sites”, toque neste site e redefina as permissões. Se o Chrome só oferecer apagar os dados junto, o desempenho por grau salvo aqui também será apagado. Depois recarregue a página, tente de novo e escolha “Permitir”.'],
   dismissed:['Sem permissão','A permissão de MIDI não foi concedida','O pedido foi fechado ou não chegou a aparecer. Toque em “Tentar de novo” e escolha “Permitir”.'],
   fail:['Erro MIDI','Não foi possível iniciar o MIDI','O site não está bloqueado, mas o navegador não conseguiu abrir o MIDI. Feche o Chrome e outros aplicativos de música, desligue e ligue o cabo USB, abra a página e tente de novo.'],
@@ -1607,6 +1682,7 @@ async function askMidi(){
   if(askMidi.busy)return;
   askMidi.busy=true;$('#mhRetry').disabled=true;$('#midiTxt').textContent='Conectando…';
   try{await connectMidi()}finally{askMidi.busy=false;$('#mhRetry').disabled=false}
+  $('#mhRetry').hidden=NO_MIDI;   // tentar de novo não adianta nesses aparelhos
   const m=st.midi,box=$('#midiHelp');
   if(m.ok){m.diag={all:0,notes:0,last:'',by:new Map()};updateMidiUI();box.hidden=false;showMidiDiag();return}
   const perm=await midiPerm(),[,title,text]=MIDI_INFO[m.status];
