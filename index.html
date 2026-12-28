@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.31 (28/12/2026) -->
+<!-- Keyboard Harmony Academy v1.32 (28/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -260,30 +260,8 @@ body.siga .stage{overflow-y:auto}
   #cfgLbl::before{content:'Config.';font-size:14px}
 }
 @media (max-width:1100px){.vd{display:none}}
-#grpRec{flex-wrap:wrap}
-#grpRec>span{display:inline}
-#selMic{max-width:190px;text-overflow:ellipsis}
-#recNome[hidden],#nmHist[hidden],.recdone[hidden],#selMic[hidden],#grpRec .lvl[hidden],.recon[hidden]{display:none}
-#grpRec .lvl{display:inline-block;width:54px;height:10px;border-radius:5px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-.lvl i{display:block;height:100%;width:0;background:var(--ok)}
-.recon{color:var(--bad);font-weight:700;font-size:14px;white-space:nowrap}
 .playbox{flex-wrap:wrap;justify-content:flex-end}
 .aluno .acts{flex-wrap:wrap}
-#nmHist{margin-right:auto}
-#recNome{width:170px;font-weight:400}
-.recdone{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:94vw;padding:10px 12px;border-radius:14px;background:#fff;color:#14162a;box-shadow:0 8px 30px #000a;font-weight:700}
-.recdone span{overflow-wrap:anywhere;margin-right:6px}
-.recdone .sumbtn{font-size:14px;padding:8px 12px}
-.recdone .share{background:var(--accent);border-color:var(--accent)}
-.rec h3{overflow-wrap:anywhere}
-.rec{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px;margin-top:10px}
-.rec h3{margin:0;color:var(--ink)}
-.rec p{font-size:13px}
-.rec audio{display:block;width:100%;height:40px;margin:8px 0}
-.rec .acts{display:flex;flex-wrap:wrap;gap:8px}
-.rec .sumbtn{font-size:14px;padding:8px 12px;background:var(--bg)}
-.rec .share{background:var(--accent);border-color:var(--accent)}
-.rec .sure{background:var(--bad);border-color:var(--bad)}
 .hits{display:none;font-weight:700;color:var(--ok);font-size:clamp(14px,1.8vw,18px);white-space:nowrap}
 body.study.midi .hits,body.study.scales .hits{display:block}
 .chip.done{background:var(--ok);border-color:var(--ok);color:#04210f}
@@ -335,6 +313,45 @@ body.study #grpMini{display:flex}
   .playbox{gap:8px}
 }
 @media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+:root{--gv-bg:var(--panel);--gv-card:var(--bg);--gv-ink:var(--ink);--gv-mute:var(--muted);--gv-line:var(--line);--gv-pri:var(--accent);--gv-pri-ink:#fff;--gv-foco:#fff}
+/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. ===== */
+.gv-par{flex:none;display:flex}
+.gv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;margin:0;padding:0 13px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
+.gv-btn:first-child{border-radius:10px 0 0 10px}
+.gv-btn:last-child{border-left:0;border-radius:0 10px 10px 0}
+.gv-btn i{flex:none;width:11px;height:11px;border-radius:50%;background:#dc3f3f}
+.gv-btn.on{background:#c23434;border-color:#c23434;color:#fff}
+.gv-btn.on i{background:#fff;border-radius:2px}
+@media (max-width:480px){.gv-btn{padding:0 10px;font-size:14px}.gv-btn .gv-x{display:none}}
+.gv-dlg{margin:auto;width:min(640px,96vw);max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;padding:0 18px 18px;border:1px solid var(--gv-line);border-radius:14px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.45;text-align:left}
+.gv-dlg::backdrop{background:#0009}
+.gv-dlg [hidden]{display:none!important}
+.gv-dlg header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:14px 0 10px;background:var(--gv-card)}
+.gv-dlg h2{margin:0;font-family:inherit;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.gv-dlg h3{margin:18px 0 4px;font-size:16px;font-weight:700;color:var(--gv-ink)}
+.gv-dlg p{margin:8px 0;font-size:14px;color:var(--gv-mute)}
+.gv-dlg label{display:block;margin:12px 0 4px;font-size:13px;color:var(--gv-mute)}
+.gv-dlg button{margin:0;padding:9px 13px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.gv-dlg button:disabled{opacity:.5;cursor:default}
+.gv-dlg button.pri{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
+.gv-dlg button.del{background:#c23434;border-color:#c23434;color:#fff}
+.gv-dlg input,.gv-dlg select{flex:1;width:auto;min-width:0;height:42px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:16px;font-weight:400}
+.gv-btn:focus-visible{position:relative;z-index:1}
+.gv-btn:focus-visible,.gv-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+.gv-row{display:flex;gap:6px}
+.gv-nivel{height:10px;margin-top:10px;border-radius:5px;background:var(--gv-bg);overflow:hidden}
+.gv-nivel div{width:0;height:100%;background:#22a565}
+.gv-dlg p.gv-msg{color:var(--gv-ink);font-weight:600}
+.gv-msg::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#22a565}
+.gv-msg.bad::before{background:#dc3f3f}
+.gv-it{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--gv-line)}
+.gv-it b{font-size:15px;overflow-wrap:anywhere}
+.gv-it small,.gv-it span{font-size:13px;color:var(--gv-mute);overflow-wrap:anywhere}
+.gv-it audio{width:100%;height:40px;margin-top:8px}
+.gv-it form{margin:6px 0}
+.gv-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (max-width:480px){.gv-row{flex-wrap:wrap}.gv-row input{flex-basis:100%}.gv-ini{flex:1}}
+/* ===== fim do bloco Gravações ===== */
 </style>
 </head>
 <body>
@@ -505,20 +522,11 @@ body.study #grpMini{display:flex}
       <button data-v="flat" title="Sempre bemóis">♭</button>
     </div>
   </div>
-  <div class="grp" id="grpRec" title="Grava o som do exercício, do início ao fim, para ouvir ou enviar ao professor"><span>Gravar áudio</span>
-    <div class="seg" id="segRec">
-      <button data-v="0">Não</button>
-      <button data-v="1">Sim</button>
-    </div>
-    <input class="sel" id="recNome" type="text" maxlength="60" autocomplete="off" placeholder="Nome automático" aria-label="Nome da gravação" title="Nome da próxima gravação. Em branco, usa aluno, exercício, data e hora" hidden>
-    <select class="sel" id="selMic" aria-label="Entrada de áudio" title="De onde vem o som: o teclado pelo USB, se aparecer aqui, ou o microfone" autocomplete="off" hidden></select>
-    <span class="lvl" id="lvl" title="Nível do som que está chegando" hidden><i></i></span>
-  </div>
   <div class="grp" id="grpAluno" title="O Resumo e o Desempenho por grau são de cada aluno"><span>Aluno</span>
     <select class="sel" id="selAluno" aria-label="Aluno" autocomplete="off"></select>
   </div>
   <span class="cfgtxt" id="cfgTxt"></span>
-  <div class="playbox"><button class="sumbtn" id="cfgBtn" aria-label="Configurações"><span id="cfgLbl">Configurações</span> <i aria-hidden="true"></i></button><span class="recon" id="recOn" hidden>● Gravando</span><button class="sumbtn" id="recBtn" title="Ouvir, compartilhar, baixar, renomear ou apagar as gravações">Gravações</button><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button></div>
+  <div class="playbox"><button class="sumbtn" id="cfgBtn" aria-label="Configurações"><span id="cfgLbl">Configurações</span> <i aria-hidden="true"></i></button><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button></div>
 </div>
 
 <main class="stage" id="stage" aria-live="polite"></main>
@@ -536,26 +544,13 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.31 — 28/12/2026">v1.31<span class="vd"> · 28/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.32 — 28/12/2026">v1.32<span class="vd"> · 28/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
   <header><h2 id="sumTitle">Resumo</h2><button class="sumbtn" id="sumClose">Fechar</button></header>
   <div id="sumBody"></div>
 </dialog>
-<dialog class="resumo" id="recDlg" aria-labelledby="recTitle">
-  <header><h2 id="recTitle">Gravações</h2><button class="sumbtn" id="recClose">Fechar</button></header>
-  <div id="recBody"></div>
-</dialog>
-<dialog class="resumo aluno" id="nomeDlg" aria-labelledby="nmTitle">
-  <form id="nmForm" method="dialog">
-    <h2 id="nmTitle"></h2>
-    <p id="nmText"></p>
-    <input id="nmName" type="text" maxlength="60" autocomplete="off" aria-label="Nome da gravação">
-    <div class="acts"><button type="button" class="sumbtn" id="nmHist">Ver gravações</button><button type="button" class="sumbtn" id="nmCancel">Cancelar</button><button type="submit" class="sumbtn" id="nmOk"></button></div>
-  </form>
-</dialog>
-<div class="recdone" id="recDone" role="status" hidden><span id="rdTxt"></span><button class="sumbtn share" id="rdShare">Compartilhar</button><button class="sumbtn" id="rdOpen">Ver gravações</button><button class="sumbtn" id="rdClose" aria-label="Fechar aviso">✕</button></div>
 <dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle">
   <form id="alForm" method="dialog">
     <h2 id="alTitle"></h2>
@@ -773,194 +768,336 @@ function exDetail(box,g){
   el.addEventListener('pointerleave',()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')});
 }
 
-/* ---------- Gravação de áudio ----------
-   O som do teclado não passa pelo MIDI: vem de uma entrada de áudio do aparelho (o teclado pelo USB, se o navegador o oferecer, ou o
-   microfone). Com Gravar áudio ligado, a entrada fica aberta e cada exercício vira um arquivo, do Iniciar até o fim.
-   Os arquivos ficam no IndexedDB, porque são grandes demais para o localStorage: {id, aluno, t, dur, mime, blob, nome, tit, det, res}. */
-const REC_MIN=3000,MIC_KEY='harmonyAcademy.entrada';   // gravações com menos de 3 s são descartadas
-const rec={stream:null,dev:'',cur:null,mem:[],node:null,an:null,peak:0,timer:null,urls:[],busy:false};
-const recMime=()=>['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-function recDB(){
-  return recDB.p=recDB.p||new Promise((ok,no)=>{
-    const q=indexedDB.open('harmonyAcademy.gravacoes',1);
-    q.onupgradeneeded=()=>q.result.createObjectStore('g',{keyPath:'id'});
-    q.onsuccess=()=>ok(q.result);q.onerror=()=>{recDB.p=null;no(q.error)};
-  });
-}
-async function recTx(mode,fn){
-  const db=await recDB();
-  return new Promise((ok,no)=>{const t=db.transaction('g',mode),q=fn(t.objectStore('g'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
-}
-async function recList(id=aluno){
-  let d=[];try{d=await recTx('readonly',o=>o.getAll())}catch(err){}
-  return [...d,...rec.mem].filter(r=>r.aluno===id).sort((a,b)=>b.t-a.t);
-}
-async function recDelete(id){rec.mem=rec.mem.filter(r=>r.id!==id);try{await recTx('readwrite',o=>o.delete(id))}catch(err){}}
-async function recForget(id){for(const r of await recList(id))await recDelete(r.id)}
-const MIC_ERR={NotAllowedError:'O navegador não liberou o microfone. Libere nas configurações do site e tente de novo.',NotFoundError:'Nenhuma entrada de áudio foi encontrada.',NotReadableError:'A entrada de áudio está em uso por outro aplicativo.'};
-async function recOpen(dev){
-  if(rec.busy)return;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){showToast('Este navegador não permite gravar áudio nesta página.');return}
-  rec.busy=true;
-  // sem os filtros de voz, que cortam e distorcem o som do instrumento
-  const want=d=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},...(d?{deviceId:{exact:d}}:{})}});
-  recClose();                                              // o Android costuma não abrir duas entradas ao mesmo tempo
-  try{
-    let s;
-    try{s=await navigator.mediaDevices.getUserMedia(want(dev))}
-    catch(err){if(!dev||err.name==='NotAllowedError')throw err;s=await navigator.mediaDevices.getUserMedia(want(''))}   // a entrada escolhida antes sumiu
-    rec.stream=s;
-    const tr=s.getAudioTracks()[0];
-    rec.dev=tr.getSettings().deviceId||dev||'';
-    tr.onended=()=>{if(rec.stream!==s)return;recStop('interrompida: a entrada de áudio foi desconectada');recClose();showToast('A entrada de áudio foi desconectada.');recUI()};
-    recMeter();
-  }catch(err){showToast(MIC_ERR[err.name]||'Não foi possível abrir a entrada de áudio.')}
-  rec.busy=false;
-  await recDevices();recUI();
-}
-function recClose(){
-  clearInterval(rec.timer);
-  if(rec.node){rec.node.disconnect();rec.node=null}
-  if(rec.stream){rec.stream.getTracks().forEach(t=>{t.onended=null;t.stop()});rec.stream=null}
-}
-// medidor: mostra se o som está chegando e guarda o pico, para avisar quando a gravação sair muda
-function recMeter(){
-  clickOpen();if(!click.ctx)return;
-  rec.an=click.ctx.createAnalyser();rec.an.fftSize=2048;
-  rec.node=click.ctx.createMediaStreamSource(rec.stream);rec.node.connect(rec.an);
-  const b=new Float32Array(rec.an.fftSize);
-  rec.timer=setInterval(()=>{
-    rec.an.getFloatTimeDomainData(b);
-    let m=0;for(const x of b)m=Math.max(m,Math.abs(x));
-    if(rec.cur)rec.cur.peak=Math.max(rec.cur.peak,m);
-    $('#lvl i').style.width=(m>0?Math.max(0,Math.min(100,100+20*Math.log10(m)*2)):0)+'%';   // de -50 a 0 dB
-  },80);
-}
-async function recDevices(){
-  if(!rec.stream)return;
-  let d=[];try{d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput')}catch(err){}
-  $('#selMic').replaceChildren(...d.map((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.label||'Entrada '+(i+1);return o}));
-  $('#selMic').value=rec.dev;
-}
-function recUI(){
-  const on=!!rec.stream;
-  document.querySelectorAll('#segRec button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===on));
-  $('#selMic').hidden=$('#lvl').hidden=$('#recNome').hidden=!on;$('#selMic').disabled=!!rec.cur;
-  $('#recOn').hidden=!rec.cur;
-  cfgUI();
-}
-// chamada no Iniciar. O que identifica o exercício é guardado agora, porque as opções podem mudar antes do fim
-function recStart(){
-  recStop('interrompida');$('#recDone').hidden=true;
-  if(!rec.stream)return;
-  let mr;const mime=recMime();
-  try{mr=new MediaRecorder(rec.stream,{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:128000})}catch(err){showToast('Não foi possível gravar com esta entrada.');return}
-  const x=exTxt(exConfig()),c={mr,chunks:[],t:Date.now(),t0:performance.now(),peak:0,meter:!!rec.node,aluno,tit:x.t,det:x.d};
-  mr.ondataavailable=e=>{if(e.data.size)c.chunks.push(e.data)};
-  mr.onstop=()=>recSave(c);
-  mr.start(1000);rec.cur=c;recUI();
-}
-// res: o resultado, em texto; null descarta. tail: continua mais um pouco, para o último acorde não ser cortado
-function recStop(res,tail=0){
-  const c=rec.cur;if(!c||c.res!==undefined&&tail)return;
-  if(c.res===undefined)c.res=res;                          // o primeiro resultado vale: trocar de opção logo depois não o apaga
-  clearTimeout(c.wait);
-  if(tail){c.wait=setTimeout(()=>recStop(),tail);return}
-  c.dur=performance.now()-c.t0;c.nome=cleanNome($('#recNome').value);rec.cur=null;
-  if(c.mr.state!=='inactive')c.mr.stop();
-  recUI();
-}
-async function recSave(c){
-  if(c.res===null||c.dur<REC_MIN||!c.chunks.length)return;
-  const mime=c.mr.mimeType||c.chunks[0].type,r={id:'g'+c.t.toString(36)+Math.random().toString(36).slice(2,6),aluno:c.aluno,t:c.t,dur:Math.round(c.dur),mime,blob:new Blob(c.chunks,{type:mime.split(';')[0]}),nome:c.nome,tit:c.tit,det:c.det,res:c.res||''};
-  if(r.nome){                                             // vários exercícios com o mesmo nome: Nome, Nome (2), Nome (3)
-    const has=new Set((await recList(c.aluno)).map(x=>x.nome));
-    for(let i=2;has.has(r.nome);i++)r.nome=`${c.nome} (${i})`;
+/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+   "Gravar" abre direto a nova gravação, que pede o nome e a entrada; "Gravações" abre o histórico, com "Nova gravação" dentro.
+   "Começar a gravar" grava na hora, até o botão Gravar (que vira "Parar gravação") ser tocado. O MIDI traz só as notas: o som vem de uma entrada de áudio, o teclado pelo USB ou o microfone.
+   Fica no IndexedDB do aplicativo: {v:2,id,aluno,t,dur (ms),mime,blob,nome,tit,det,res:[{tit,det,txt}],entrada}. nome vazio = automático.
+   O que muda de um aplicativo para outro vem em "o":
+   app, db, loja, chaveEntrada, entradaAntiga; antesDe: os botões ficam à esquerda deste elemento; aluno(): id; nomeAluno(id): '' no aluno padrão;
+   exercicio(): {tit,det} do que está escolhido; parcial(): resultado {tit,det,txt} do exercício ainda em andamento, ou null;
+   antiga(r): {tit,det,res,dur,entrada} de uma gravação feita antes deste formato */
+function criaGravacoes(o){
+  const OK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  const NAO='Este navegador não grava áudio. Abra a página no Chrome, por um endereço https.';
+  const TIPOS=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/webm'];
+  const g={on:false,ocupado:false,st:null,stId:'',cx:null,an:null,tique:null,pico:0,mr:null,cur:null,trava:null,dev:'',mem:[],vez:0,salvando:Promise.resolve()};
+  try{g.dev=localStorage.getItem(o.chaveEntrada)||o.entradaAntiga||'';}catch(e){}
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+  const z=n=>String(n).padStart(2,'0');
+  const relogio=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600);return (h?h+':':'')+z(Math.floor(s%3600/60))+':'+z(s%60);};
+  const quando=t=>{const d=new Date(t);return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes());};
+  const mb=n=>Math.max(.1,n/1048576).toFixed(1).replace('.',',')+' MB';
+  const limpaNome=t=>t.trim().replace(/\s+/g,' ').slice(0,60);
+
+  /* botões e quadro */
+  const par=el('div','gv-par'),bt=el('button','gv-btn'),bh=el('button','gv-btn','Gravações');
+  bt.type=bh.type='button';bt.id='gvGravar';bh.id='gvLista';
+  bt.innerHTML='<i aria-hidden="true"></i><span></span>';
+  bh.title='Ouvir, compartilhar, baixar, renomear ou apagar as gravações';
+  par.append(bt,bh);o.antesDe.before(par);
+  const dlg=el('dialog','gv-dlg');dlg.id='gvDlg';dlg.setAttribute('aria-labelledby','gvTit');
+  dlg.innerHTML=`<header><h2 id="gvTit"></h2><button type="button" data-k="fechar">Fechar</button></header>
+  <button type="button" class="pri" data-k="nova">Nova gravação</button>
+  <div data-k="prep">
+    <form data-k="form"><label for="gvNome">Nome da gravação (opcional)</label>
+    <div class="gv-row"><input type="text" id="gvNome" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Em branco: aluno, exercício, data e hora"><button class="pri gv-ini" data-k="ini">Começar a gravar</button></div></form>
+    <label for="gvEnt">Entrada de áudio</label>
+    <div class="gv-row"><select id="gvEnt" autocomplete="off"></select><button type="button" data-k="testar">Testar</button></div>
+    <div class="gv-nivel" aria-hidden="true"><div data-k="nivel"></div></div>
+    <p>Se o teclado aparecer na lista, escolha-o para gravar o som direto dele. Se não aparecer, use o microfone do aparelho, com o teclado tocando nas caixas de som.</p>
+    <p>A gravação começa na hora e continua até você tocar em Parar gravação, mesmo que faça vários exercícios.</p>
+  </div>
+  <p class="gv-msg" data-k="msg" aria-live="polite" hidden></p>
+  <h3>Histórico</h3><p data-k="total"></p><div data-k="lista"></div>`;
+  document.body.append(dlg);
+  const q=k=>dlg.querySelector('[data-k="'+k+'"]'),nome=dlg.querySelector('#gvNome'),ent=dlg.querySelector('#gvEnt'),msg=q('msg'),lista=q('lista');
+  function diz(t,ruim,item){ // com item, o aviso aparece junto daquela gravação
+    if(item)item.append(msg);else q('prep').after(msg);
+    msg.hidden=!t;msg.textContent=t||'';msg.className='gv-msg'+(ruim?' bad':'');
   }
-  try{
-    await recTx('readwrite',o=>o.put(r));
-    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});   // pede ao navegador para não apagar sozinho
-    if(!rec.cur)recDone(r,c.meter&&c.peak<.003);
-  }catch(err){
-    r.mem=true;rec.mem.push(r);
-    showToast('Não coube no aparelho. Baixe a gravação antes de fechar a página.');
+  function botao(){
+    bt.classList.toggle('on',g.on);
+    bt.lastChild.innerHTML=g.on?'Parar<span class="gv-x"> gravação</span> '+relogio(performance.now()-g.cur.t0):'Gravar';
+    bt.title=g.on?'Parar e guardar a gravação':'Nova gravação do áudio';
+    bt.setAttribute('aria-label',g.on?'Parar a gravação':'Gravar: nova gravação');
   }
-  recUI();if($('#recDlg').open)renderRecs();
-}
-const recWhen=r=>{const d=new Date(r.t);return dayKey(d).split('-').reverse().join('/')+' '+d.toTimeString().slice(0,5)};
-const recSize=n=>(n/1048576).toFixed(1).replace('.',',')+' MB';
-const cleanNome=t=>t.trim().replace(/\s+/g,' ').slice(0,60);
-const fileSafe=t=>t.replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').replace(/\s+/g,' ').replace(/^[. ]+|[. ]+$/g,'');
-// aviso depois de gravar, com os próximos passos à mão
-function recDone(r,mute){
-  $('#rdTxt').textContent=mute?'A gravação foi salva, mas ficou sem som. Confira a entrada.':`Gravação salva: ${r.nome||r.tit}`;
-  $('#rdShare').onclick=()=>recShare(r);
-  $('#recDone').hidden=false;
-  clearTimeout(recDone.t);recDone.t=setTimeout(()=>{$('#recDone').hidden=true},20000);
-}
-// pergunta o nome, ao ligar a gravação ou para renomear; ok recebe o nome já limpo
-function askNome({title,text,value,btn,hist,ok}){
-  $('#nmTitle').textContent=title;$('#nmText').textContent=text;$('#nmName').value=value;$('#nmOk').textContent=btn;$('#nmHist').hidden=!hist;
-  askNome.ok=ok;$('#nomeDlg').showModal();$('#nmName').focus();$('#nmName').select();
-}
-function openRecs(){$('#recDone').hidden=true;renderRecs();$('#recDlg').showModal()}
-function recName(r,ext){
-  const who=(alunos.find(a=>a.id===r.aluno)||{}).nome,d=new Date(r.t);
-  const mine=fileSafe(r.nome||'');
-  return (mine||fileSafe([who,r.tit.replace(',',''),dayKey(d)+' '+d.toTimeString().slice(0,5).replace(':','h')].filter(Boolean).join(' - ')))+'.'+(ext||(/mp4/.test(r.mime)?'m4a':/ogg/.test(r.mime)?'ogg':'webm'));
-}
-function saveFile(blob,name){
-  const a=document.createElement('a'),u=URL.createObjectURL(blob);
-  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);
-}
-async function recShare(r){
-  const f=new File([r.blob],recName(r),{type:r.blob.type}),data={files:[f],title:r.nome||r.tit,text:`${r.nome?r.nome+'\n':''}${r.tit}\n${r.det}\n${recWhen(r)}${r.res?'\nResultado: '+r.res:''}`};
-  if(!navigator.canShare||!navigator.canShare(data)){saveFile(r.blob,recName(r));showToast('Este navegador não compartilha arquivos. A gravação foi baixada.');return}
-  try{await navigator.share(data)}catch(err){if(err.name!=='AbortError')showToast('Não foi possível compartilhar. Use Baixar e envie o arquivo.')}
-}
-// WAV toca em qualquer aparelho, mas o arquivo é bem maior
-async function recWav(r){
-  showToast('Convertendo…');
-  try{
-    const a=await new OfflineAudioContext(1,1,44100).decodeAudioData(await r.blob.arrayBuffer()),ch=a.numberOfChannels,n=a.length,v=new DataView(new ArrayBuffer(44+n*ch*2));
-    const str=(o,t)=>[...t].forEach((x,i)=>v.setUint8(o+i,x.charCodeAt(0)));
-    str(0,'RIFF');v.setUint32(4,36+n*ch*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
-    v.setUint32(24,a.sampleRate,true);v.setUint32(28,a.sampleRate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*ch*2,true);
-    for(let k=0;k<ch;k++){const x=a.getChannelData(k);for(let i=0;i<n;i++)v.setInt16(44+(i*ch+k)*2,Math.max(-1,Math.min(1,x[i]))*32767,true)}
-    saveFile(new Blob([v],{type:'audio/wav'}),recName(r,'wav'));
-  }catch(err){showToast('Não foi possível converter esta gravação.')}
-}
-async function renderRecs(){
-  const l=await recList(),box=$('#recBody');
-  rec.urls.forEach(u=>URL.revokeObjectURL(u));rec.urls=[];
-  $('#recTitle').textContent=aluno?'Gravações de '+alunoNome():'Gravações';
-  box.replaceChildren();
-  const el=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
-  box.append(el('p','',l.length?`${l.length} ${l.length===1?'gravação':'gravações'}, ${recSize(l.reduce((a,r)=>a+r.blob.size,0))}. Ficam só neste aparelho.`:'Ainda não há gravações. Ligue Gravar áudio, dê um nome, escolha a entrada e clique em Iniciar.'));
-  l.forEach(r=>{
-    const d=el('div','rec'),au=el('audio'),acts=el('div','acts'),u=URL.createObjectURL(r.blob);rec.urls.push(u);
-    au.controls=true;au.preload='none';au.src=u;
-    const btn=(t,cls,fn)=>{const b=el('button','sumbtn '+cls,t);b.addEventListener('click',()=>fn(b));acts.append(b)};
-    btn('Compartilhar','share',()=>recShare(r));
-    btn('Baixar','',()=>saveFile(r.blob,recName(r)));
-    if(!/mp4/.test(r.mime))btn('Baixar em WAV','',()=>recWav(r));
-    btn('Renomear','',()=>askNome({title:'Renomear gravação',text:'Em branco, volta ao nome automático: aluno, exercício, data e hora.',value:r.nome||'',btn:'Salvar',ok:async n=>{
-      r.nome=n;
-      if(!r.mem)try{await recTx('readwrite',o=>o.put(r))}catch(err){showToast('Não foi possível salvar o novo nome.')}
-      renderRecs();
-    }}));
-    btn('Apagar','del',async b=>{
-      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Apagar mesmo?';setTimeout(()=>{b.classList.remove('sure');b.textContent='Apagar'},4000);return}
-      await recDelete(r.id);$('#recDone').hidden=true;await renderRecs();
+
+  /* armazenamento */
+  let banco=null;
+  function abreBanco(){
+    return banco||(banco=new Promise((ok,no)=>{
+      const r=indexedDB.open(o.db,1);
+      r.onupgradeneeded=()=>r.result.createObjectStore(o.loja,{keyPath:'id'});
+      r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+    }).catch(e=>{banco=null;throw e;}));
+  }
+  async function tx(modo,f){
+    const db=await abreBanco();
+    return new Promise((ok,no)=>{const t=db.transaction(o.loja,modo),r=f(t.objectStore(o.loja));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error);});
+  }
+  // devolve {r: como está guardada, tit, det, res, dur, entrada}, da mais nova para a mais antiga
+  async function todas(id){
+    let l=[];try{l=await tx('readonly',s=>s.getAll());}catch(e){}
+    return l.concat(g.mem).filter(r=>r.aluno===id).sort((a,b)=>b.t-a.t).map(r=>({r,...(r.v===2?{tit:r.tit,det:r.det,res:r.res,dur:r.dur,entrada:r.entrada}:o.antiga(r))}));
+  }
+  async function apaga(id){
+    if(g.mem.some(r=>r.id===id)){g.mem=g.mem.filter(r=>r.id!==id);return;}
+    await tx('readwrite',s=>s.delete(id));
+  }
+
+  /* entrada de áudio */
+  function motivo(e){
+    const n=e&&e.name;
+    return n==='NotAllowedError'||n==='SecurityError'?'O navegador não liberou o áudio. Nas configurações do site, no Chrome, permita o Microfone. É essa permissão que vale também para o teclado ligado por USB.'
+      :n==='NotFoundError'||n==='OverconstrainedError'?'A entrada de áudio escolhida não foi encontrada. Confira o cabo ou escolha outra.'
+      :n==='NotReadableError'||n==='AbortError'?'A entrada de áudio não abriu. Outro aplicativo pode estar usando. Feche-o e tente de novo.'
+      :'Não foi possível usar a entrada de áudio ('+(n||'erro')+': '+(e&&e.message||e)+').';
+  }
+  function fechaEntrada(){
+    clearInterval(g.tique);
+    if(g.st)g.st.getTracks().forEach(t=>t.stop());
+    if(g.cx)g.cx.close().catch(()=>{});
+    g.st=g.cx=g.an=null;g.stId='';q('nivel').style.width='0';
+  }
+  async function abreEntrada(id){ // sem os filtros de voz, que distorcem o som de um instrumento
+    if(g.st&&g.st.active&&g.stId===id)return;
+    fechaEntrada();
+    const st=await navigator.mediaDevices.getUserMedia({audio:{...(id?{deviceId:{exact:id}}:{}),echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});
+    g.st=st;g.stId=id||st.getAudioTracks()[0].getSettings().deviceId||'';
+    st.getAudioTracks()[0].onended=()=>{ // cabo solto: guarda o que já foi gravado
+      if(g.st!==st)return;
+      if(g.on){g.cur.caiu=true;para();}else{fechaEntrada();diz('A entrada de áudio foi desconectada.',1);}
+    };
+    try{ // o medidor é separado do som do aplicativo e não toca nada no alto-falante
+      g.cx=new (window.AudioContext||window.webkitAudioContext)();g.cx.resume().catch(()=>{});
+      g.an=g.cx.createAnalyser();g.an.fftSize=8192;g.cx.createMediaStreamSource(st).connect(g.an);
+    }catch(e){g.an=null;}
+    g.tique=setInterval(mede,100);
+  }
+  function mede(){
+    if(g.an&&g.cx.state==='running'){
+      const d=new Float32Array(g.an.fftSize);g.an.getFloatTimeDomainData(d);
+      let p=0;for(const x of d)p=Math.max(p,Math.abs(x));
+      if(g.cur)g.cur.pico=Math.max(g.cur.pico||0,p);
+      q('nivel').style.width=Math.max(0,Math.min(100,(20*Math.log10(p||1e-9)+60)/60*100))+'%';
+    }
+    if(g.on)botao();
+  }
+  async function entradas(){
+    let l=[];try{l=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='communications');}catch(e){}
+    ent.replaceChildren(...(l.length?l.map((d,i)=>new Option(d.label||'Entrada '+(i+1),d.deviceId)):[new Option('Toque em Testar para ver as entradas','')]));
+    if(g.dev&&l.length&&!l.some(d=>d.deviceId===g.dev))ent.add(new Option('Entrada escolhida antes (desconectada)',g.dev));
+    ent.value=g.dev;if(ent.selectedIndex<0)ent.selectedIndex=0;
+    return l;
+  }
+  function escolhe(id){g.dev=id;try{localStorage.setItem(o.chaveEntrada,id);}catch(e){}}
+  async function preparaEntrada(){
+    await abreEntrada(g.dev);
+    if(!g.dev){ // primeira vez: prefere o teclado, se ele aparecer como entrada
+      const u=(await entradas()).find(d=>/modx|yamaha|usb/i.test(d.label));
+      escolhe(u?u.deviceId:g.stId);
+      await abreEntrada(g.dev);
+    }
+    await entradas();
+  }
+  const ocupa=v=>{g.ocupado=v;q('ini').disabled=q('testar').disabled=v;};
+  async function testa(){
+    if(g.ocupado||g.on)return;
+    ocupa(true);diz('Abrindo a entrada de áudio. Se o navegador pedir, permita o microfone.');
+    try{await preparaEntrada();diz('Toque algumas notas. Se a barra se mexer, o som está chegando.');}
+    catch(e){fechaEntrada();diz(motivo(e),1);}
+    ocupa(false);
+    if(!dlg.open)fechaEntrada(); // o quadro foi fechado enquanto a entrada abria
+  }
+
+  /* gravar */
+  async function comeca(){
+    if(g.on||g.ocupado)return;
+    ocupa(true);
+    try{
+      await preparaEntrada();
+      if(dlg.open){
+        const mime=TIPOS.find(m=>MediaRecorder.isTypeSupported(m)),partes=[],mr=new MediaRecorder(g.st,{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:128000});
+        const c={t:Date.now(),t0:performance.now(),aluno:o.aluno(),nome:limpaNome(nome.value),...o.exercicio(),res:[],pico:null,entrada:g.st.getAudioTracks()[0].label};
+        mr.ondataavailable=e=>{if(e.data.size)partes.push(e.data);};
+        mr.onstop=()=>{if(g.on&&g.cur===c){c.caiu=true;para();}g.salvando=guarda(c,new Blob(partes,{type:(mr.mimeType||mime||'audio/webm').split(';')[0]}));};
+        mr.start();g.mr=mr;g.cur=c;g.on=true;
+        nome.value='';dlg.close();
+        travaTela();
+      }else fechaEntrada();
+    }catch(e){fechaEntrada();abre(true);diz(motivo(e),1);}
+    ocupa(false);botao();
+  }
+  function travaTela(){ // a tela apagada interromperia a gravação
+    if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(g.on)g.trava=l;else l.release();}).catch(()=>{});
+  }
+  // quieto: guarda sem abrir o quadro (troca de aluno). descarta: não guarda (aluno removido)
+  function para(quieto,descarta){
+    if(!g.on)return;
+    const c=g.cur;
+    try{const p=o.parcial();if(p)c.res.push(p);}catch(e){}
+    g.on=false;c.dur=Math.round(performance.now()-c.t0);c.quieto=!!quieto;c.fora=!!descarta;
+    if(g.trava){g.trava.release().catch(()=>{});g.trava=null;}
+    if(g.mr.state!=='inactive'){g.salvando=new Promise(ok=>g.mr.addEventListener('stop',()=>ok(g.salvando)));g.mr.stop();}
+    botao();
+  }
+  async function guarda(c,blob){
+    fechaEntrada();g.cur=null;
+    if(c.fora)return;
+    if(!blob.size){if(!c.quieto){abre();diz('Nenhum áudio foi gravado. Teste a entrada e tente de novo.',1);}return;}
+    if(c.nome){ // nomes repetidos: Nome, Nome (2), Nome (3)
+      const ha=new Set((await todas(c.aluno)).map(x=>x.r.nome)),n=c.nome;
+      for(let i=2;ha.has(c.nome);i++)c.nome=n+' ('+i+')';
+    }
+    const r={v:2,id:'g'+c.t.toString(36),aluno:c.aluno,t:c.t,dur:c.dur,mime:blob.type,blob,nome:c.nome,tit:c.tit,det:c.det,res:c.res,entrada:c.entrada};
+    let t='Gravação salva.',ruim=0;
+    try{
+      await tx('readwrite',s=>s.put(r));
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // pede ao navegador para não apagar sozinho
+      if(c.caiu){t='A entrada de áudio foi desconectada. O que já estava gravado foi salvo.';ruim=1;}
+      else if(c.pico!==null&&c.pico<.005){t='Gravação salva, mas quase sem som. Confira a entrada de áudio e o volume.';ruim=1;}
+    }catch(e){g.mem.push(r);t='Não foi possível guardar a gravação no aparelho. Baixe ou compartilhe agora, antes de fechar a página.';ruim=1;}
+    if(!c.quieto||g.mem.includes(r)){abre();diz(t,ruim);}
+  }
+
+  /* arquivo para enviar: m4a quando o navegador grava assim; senão WAV, que abre em qualquer aparelho */
+  const junta=(...a)=>a.filter(Boolean).join(' · ');
+  const linha=x=>junta(x.tit,x.det)+': '+x.txt;
+  const titulo=x=>(x.res[0]||x).tit;
+  function emWav(b){
+    const n=b.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(p,s)=>[...s].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
+    w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,b.sampleRate,true);v.setUint32(28,b.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+    const c=[...Array(b.numberOfChannels)].map((_,i)=>b.getChannelData(i));
+    for(let i=0;i<n;i++){let s=0;for(const d of c)s+=d[i];v.setInt16(44+i*2,Math.max(-1,Math.min(1,s/c.length))*32767,true);}
+    return new Blob([v],{type:'audio/wav'});
+  }
+  const prontos=new Map(); // conversões já feitas, para o segundo toque em Compartilhar ser imediato
+  async function arquivo(x){
+    const r=x.r,d=new Date(r.t);
+    const limpo=t=>t.replace(/♯/g,' sustenido').replace(/♭/g,' bemol').replace(/[\\/:*?"<>|#%\x00-\x1f]/g,' ').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'');
+    const n=limpo(r.nome||'')||limpo([o.nomeAluno(r.aluno),titulo(x),d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+'h'+z(d.getMinutes())].filter(Boolean).join(' - '));
+    if(/mp4/.test(r.mime))return new File([r.blob],n+'.m4a',{type:'audio/mp4'});
+    if(!prontos.has(r.id))prontos.set(r.id,emWav(await new OfflineAudioContext(1,1,44100).decodeAudioData(await r.blob.arrayBuffer())));
+    return new File([prontos.get(r.id)],n+'.wav',{type:'audio/wav'});
+  }
+  async function compartilha(x,it){
+    try{
+      const f=await arquivo(x);
+      if(!navigator.canShare||!navigator.canShare({files:[f]})){diz('Este navegador não compartilha arquivos de áudio. Use Baixar e anexe o arquivo na mensagem.',1,it);return;}
+      await navigator.share({files:[f],title:f.name.replace(/\.\w+$/,''),text:[o.nomeAluno(x.r.aluno),x.r.nome,o.app+', '+quando(x.r.t),...(x.res.length?x.res.map(linha):[junta(x.tit,x.det)])].filter(Boolean).slice(0,14).join('\n')});
+    }catch(e){
+      if(e.name==='NotAllowedError')diz('O arquivo está pronto. Toque em Compartilhar de novo.',0,it); // a conversão demorou mais do que o navegador permite
+      else if(e.name!=='AbortError')diz('Não foi possível compartilhar. Use Baixar e anexe o arquivo na mensagem.',1,it);
+    }
+  }
+  async function baixa(x,it){
+    try{
+      const f=await arquivo(x),a=el('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+      diz('O arquivo vai para a pasta Downloads.',0,it);
+    }catch(e){diz('Não foi possível preparar o arquivo.',1,it);}
+  }
+
+  /* quadro */
+  let som=null;
+  function cala(){if(som){som.pause();URL.revokeObjectURL(som.src);som.remove();som=null;}}
+  function ouve(x,it){
+    const era=som&&it.contains(som);cala();if(era)return;
+    if(!g.on&&!g.ocupado)fechaEntrada();
+    const a=som=el('audio');a.controls=true;a.src=URL.createObjectURL(x.r.blob);
+    a.onerror=()=>{if(som===a)diz('Não foi possível tocar esta gravação.',1,it);};
+    a.addEventListener('loadedmetadata',()=>{ // alguns formatos não trazem a duração: ir ao fim uma vez faz o navegador descobrir
+      const toca=()=>a.play().catch(()=>{});
+      if(a.duration!==Infinity){toca();return;}
+      a.addEventListener('timeupdate',()=>{a.currentTime=0;toca();},{once:true});a.currentTime=1e7;
+    },{once:true});
+    it.append(a);
+  }
+  function renomeia(x,it){
+    const ja=it.querySelector('form');if(ja){ja.remove();return;}
+    const f=el('form','gv-row'),n=el('input'),s=el('button','pri','Salvar'),c=el('button','','Cancelar');
+    n.type='text';n.maxLength=60;n.autocomplete='off';n.value=x.r.nome||'';n.placeholder='Em branco, volta ao nome automático';n.setAttribute('aria-label','Nome da gravação');
+    c.type='button';c.onclick=()=>f.remove();
+    f.onsubmit=async e=>{
+      e.preventDefault();
+      const antes=x.r.nome;x.r.nome=limpaNome(n.value);
+      try{if(!g.mem.includes(x.r))await tx('readwrite',t=>t.put(x.r));await desenha();}
+      catch(err){x.r.nome=antes;diz('Não foi possível mudar o nome.',1,it);}
+    };
+    f.append(n,s,c);it.querySelector('b').after(f);n.focus();n.select();
+  }
+  async function desenha(){
+    const v=++g.vez,l=await todas(o.aluno());if(v!==g.vez)return;
+    cala();if(lista.contains(msg))diz('');
+    lista.replaceChildren();
+    q('total').textContent=l.length?l.length+(l.length===1?' gravação, ':' gravações, ')+mb(l.reduce((a,x)=>a+x.r.blob.size,0))+'. Ficam só neste aparelho: limpar os dados do site apaga tudo.':'Ainda não há gravações deste aluno.';
+    l.forEach(x=>{
+      const it=el('div','gv-it'),ac=el('div','gv-acts'),r=x.r,b=(t,f,c)=>{const e=el('button',c||'',t);e.type='button';e.onclick=()=>f(e);ac.append(e);};
+      it.append(el('b','',r.nome||titulo(x)),el('small','',junta(quando(r.t),relogio(x.dur),mb(r.blob.size),x.entrada)));
+      x.res.slice(0,3).forEach(y=>it.append(el('span','',linha(y))));
+      if(x.res.length>3)it.append(el('span','','e mais '+(x.res.length-3)+(x.res.length===4?' resultado':' resultados')));
+      if(!x.res.length)it.append(el('span','',junta(x.tit,x.det)+': nenhum resultado durante a gravação'));
+      if(g.mem.includes(r))it.append(el('span','','NÃO GUARDADA: baixe antes de fechar a página'));
+      b('Ouvir',()=>ouve(x,it));
+      b('Compartilhar',()=>compartilha(x,it),'pri');
+      b('Baixar',()=>baixa(x,it));
+      b('Renomear',()=>renomeia(x,it));
+      b('Apagar',e=>{
+        if(!e.dataset.ok){e.dataset.ok=1;e.textContent='Apagar mesmo?';e.className='del';setTimeout(()=>{delete e.dataset.ok;e.textContent='Apagar';e.className='';},4000);return;}
+        apaga(r.id).then(desenha).catch(()=>diz('Não foi possível apagar.',1,it));
+      });
+      it.append(ac);lista.append(it);
     });
-    d.append(el('h3','',r.nome||r.tit),el('p','',r.nome?r.tit+' · '+r.det:r.det),el('p','',[recWhen(r),fmtTime(r.dur),recSize(r.blob.size),r.res&&'Resultado: '+r.res,r.mem&&'não coube no aparelho: baixe agora'].filter(Boolean).join(' · ')),au,acts);
-    box.append(d);
-  });
+  }
+  function abre(nova){ // nova: mostra o nome e a entrada, para começar a gravar; senão, só o histórico
+    dlg.querySelector('#gvTit').textContent='Gravações de '+(o.nomeAluno(o.aluno())||'Aluno padrão');
+    diz(OK?'':NAO,1);
+    q('prep').hidden=!OK||!nova||g.on;q('nova').hidden=!OK||!!nova||g.on;
+    if(!dlg.open)dlg.showModal();
+    dlg.scrollTop=0;
+    return desenha();
+  }
+  const nova=()=>{abre(true);if(OK)testa();};
+  bt.onclick=()=>g.on?para():nova();
+  bh.onclick=()=>abre();
+  q('nova').onclick=nova;
+  q('form').onsubmit=e=>{e.preventDefault();comeca();};
+  q('testar').onclick=testa;
+  ent.onchange=()=>{if(ent.value){escolhe(ent.value);testa();}};
+  q('fechar').onclick=()=>dlg.close();
+  dlg.addEventListener('close',()=>{cala();if(!g.on&&!g.ocupado)fechaEntrada();}); // não deixa o microfone aberto à toa
+  dlg.addEventListener('keydown',e=>e.stopPropagation()); // os atalhos do exercício não valem dentro do quadro
+  if(OK&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(dlg.open&&!q('prep').hidden)entradas();});
+  document.addEventListener('visibilitychange',()=>{if(g.on&&!document.hidden)travaTela();});
+  addEventListener('beforeunload',e=>{if(g.on||g.mem.length){e.preventDefault();e.returnValue='';}}); // avisa antes de perder a gravação
+  botao();
+  return {
+    resultado(x){if(g.on&&x)g.cur.res.push(x);},           // um exercício terminou durante a gravação
+    trocaAluno(){para(true);},                               // chamar antes de trocar: a gravação fica com o aluno anterior
+    async esquece(id){                                       // aluno removido
+      if(g.on&&g.cur.aluno===id)para(true,true);
+      await g.salvando;
+      for(const x of await todas(id))await apaga(x.r.id).catch(()=>{});
+    }
+  };
 }
+/* ===== fim do bloco Gravações ===== */
+
+/* ---------- Ligação das gravações com este aplicativo ---------- */
+const recEx=()=>{const c=exConfig();if(c.m==='game')c.q=st.qSess||st.qTotal;const x=exTxt(c);return {tit:x.t,det:x.d}};
+const recRes=txt=>txt?{...recEx(),txt}:null;
+const GV=criaGravacoes({
+  app:'Keyboard Harmony Academy',db:'harmonyAcademy.gravacoes',loja:'g',chaveEntrada:'harmonyAcademy.entrada',
+  antesDe:$('#play'),aluno:()=>aluno,nomeAluno:id=>(alunos.find(a=>a.id===id)||{nome:''}).nome,
+  exercicio:recEx,
+  parcial:()=>recRes(st.view==='estudo'?st.playing&&tallyTxt():st.view==='game'&&st.round&&st.total&&st.total<st.qSess?`${st.score} de ${st.total} certas, sem terminar`:''),
+  antiga:r=>({tit:r.tit,det:r.det,res:r.res?[{tit:r.tit,det:r.det,txt:r.res}]:[],dur:r.dur,entrada:''})
+});
 
 // troca de aluno: carrega o desempenho dele e começa do zero, para a rodada de um não contar para o outro
 function setAluno(id){
-  aluno=id;st.sets=noSets();loadSets();settingsChanged();recUI();
+  GV.trocaAluno();
+  aluno=id;st.sets=noSets();loadSets();settingsChanged();
 }
 function renderAlunos(){
   const s=$('#selAluno'),opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o};
@@ -987,11 +1124,11 @@ function addAluno(nome){   // devolve o aviso de erro, se houver
   setAluno(id);saveAlunos();
 }
 function removeAluno(id){
-  recStop(null);
+  GV.esquece(id);
   loadAlunos();alunos=alunos.filter(a=>a.id!==id);
   loadHist();delete hist.alunos[id];saveHist();
   try{localStorage.removeItem(setsKey(id));localStorage.removeItem(exKey(id))}catch(err){}
-  delete exMem[id];recForget(id).then(recUI);
+  delete exMem[id];
   setAluno('');saveAlunos();
 }
 
@@ -1204,7 +1341,7 @@ function cfgUI(){
   if(!off)return;
   const c=exConfig();if(c.m==='game')c.q=st.qTotal;
   const x=exTxt(c);
-  $('#cfgTxt').textContent=[x.t,x.d,alunos.length>1&&'aluno: '+(alunos.find(a=>a.id===aluno)||{}).nome,rec.stream&&'gravação de áudio ligada'].filter(Boolean).join(' · ');
+  $('#cfgTxt').textContent=[x.t,x.d,alunos.length>1&&'aluno: '+(alunos.find(a=>a.id===aluno)||{}).nome].filter(Boolean).join(' · ');
 }
 function setCfg(off){
   document.body.classList.toggle('cfgoff',off);
@@ -1334,7 +1471,6 @@ function tick(){
 }
 function startAuto(){
   st.seqI=-1;st.seqOk.clear();
-  recStart();
   st.playing=true;st.shown={};st.ans={};st.lit=null;st.ident=null;st.tally={ok:0,tot:0};st.midi.msg=null;studyDraw();
   st.swStart=performance.now();st.swMs=0;
   st.nextAt=performance.now()+ivMs();
@@ -1342,12 +1478,11 @@ function startAuto(){
   updateControls();showCount(performance.now());
 }
 const tallyTxt=()=>st.tally.tot?`${st.tally.ok} de ${st.tally.tot} certos`:'';
-function stopAuto(){recStop(tallyTxt());clearInterval(st.timer);st.swMs=performance.now()-st.swStart;st.playing=false;if(st.game==='escala')st.round=null;render()}
+function stopAuto(){GV.resultado(recRes(tallyTxt()));clearInterval(st.timer);st.swMs=performance.now()-st.swStart;st.playing=false;if(st.game==='escala')st.round=null;render()}
 // rodada da Avaliação: começa, avança pergunta a pergunta e termina na tela de resultado
 function startSession(){
   st.score=0;st.total=0;st.streak=0;st.totalMs=0;
   st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.ex0=JSON.stringify(exConfig());
-  recStart();
   newRound();render();
 }
 function finishSession(){st.finished=true;st.round=null;render()}
@@ -1719,7 +1854,6 @@ const needMidi=what=>NO_MIDI?`Para usar ${what}, é preciso o teclado MIDI, que 
 function sigaStart(){
   if(!st.midi.ok){showToast(needMidi('o Siga-me'));return}
   const iv=sigaIv(),items=sigaItems(),now=performance.now();
-  recStart();
   clickOpen();clickStop();click.next=-COUNT_IN;
   st.siga={items,iv,t0:now+LEAD+COUNT_IN*iv,notes:[],res:null,done:false,beat:-COUNT_IN};
   st.playing=true;st.swStart=now;st.swMs=0;
@@ -1742,7 +1876,7 @@ function sigaLast(){
   const it=g.items[Math.min(g.items.length-1,Math.max(0,g.beat))];
   if(it.keys)st.recent=[it.keys];
 }
-function sigaCancel(){sigaLast();recStop(st.siga&&st.siga.notes.length?'interrompida':null);clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
+function sigaCancel(){sigaLast();clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
 // Parar no meio: avalia só o que já passou
 function sigaStop(){
   const g=st.siga,n=Math.min(g.items.length,Math.floor((performance.now()-g.t0)/g.iv+.5));
@@ -1762,7 +1896,7 @@ function sigaEnd(n){
     if(!g.cut)g.ex=saveEx({ok,n,dev:d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):null});
   }
   const ok=g.res.ev.filter(e=>e.s==='ok').length;
-  recStop(g.notes.length?`${ok} de ${n} no tempo (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`:null);
+  if(g.notes.length)GV.resultado(recRes(`${ok} de ${n} no tempo (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`));
   render();
 }
 function sigaNote(n,ts,now){
@@ -1875,7 +2009,6 @@ function render(){updateControls();renderStage()}
 
 function settingsChanged(){
   sigaLast();
-  recStop(st.siga&&!st.siga.notes.length||st.round&&!st.total&&!st.tally.tot&&!st.playing?null:'interrompida');
   if(st.inv===3&&chordType()!=='tet')st.inv=0;
   delete st.bags.tone;delete st.bags.stone;st.recent=st.recent.slice(-1);st.shown={};st.ans={};st.cTone={};st.midi.msg=null;st.ident=null;st.seqOk.clear();st.tally={ok:0,tot:0};st.lit=null;clearInterval(st.timer);clearInterval(st.sigaT);clickStop();st.siga=null;st.playing=false;st.swMs=0;st.round=null;st.qIdx=0;st.qSess=0;st.finished=false;st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.lastPos=-1;st.lastDeg=-1;
   render();
@@ -1894,7 +2027,7 @@ function finishRound(ok){
   if(!CURTAS[st.mode]&&!r.prog){st.deg[r.deg].n++;if(ok)st.deg[r.deg].ok++;saveSets()}   // pentatônicas e blues não têm grau pedido; nas progressões, cada acorde já contou
   if(ok){st.score++;st.streak++}else st.streak=0;
   if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total)});   // última pergunta: exercício completo
-  if(st.qIdx>=st.qSess)recStop(`${st.score} de ${st.total} certas (${Math.round(st.score/st.total*100)}%)`,1500);
+  if(st.qIdx>=st.qSess)GV.resultado(recRes(`${st.score} de ${st.total} certas (${Math.round(st.score/st.total*100)}%)`));
   render();
 }
 
@@ -1968,7 +2101,7 @@ hold($('#qPlus'),()=>setQ(1));
 
 $('#stage').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);const k=e.target.closest('.sk');if(k&&st.round&&!st.round.answered)scaleKey(+k.dataset.n,+k.dataset.n)});
 document.addEventListener('keydown',e=>{
-  if($('#resumo').open||$('#alunoDlg').open||$('#recDlg').open||$('#nomeDlg').open||e.target.id==='recNome')return;
+  if($('#resumo').open||$('#alunoDlg').open)return;
   const r=st.round;
   if(r&&!r.answered&&/^[1-9]$/.test(e.key)&&+e.key<=r.options.length){answer(+e.key-1)}
   else if(e.key==='Enter'&&!$('#play').disabled&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){playAction()}
@@ -2209,29 +2342,7 @@ $('#sumBtn').addEventListener('click',()=>{renderSummary();$('#resumo').showModa
 $('#sumBody').addEventListener('toggle',e=>{   // o detalhe é montado ao abrir, quando já há largura para o gráfico
   const d=e.target.closest('details');if(d&&d.open&&!d.dataset.ok){d.dataset.ok=1;exDetail(d.querySelector('.exb'),exGroups[+d.dataset.i])}
 },true);
-$('#segRec').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.v==='1'){
-    if(!rec.stream)askNome({title:'Gravar áudio',text:'Dê um nome para a gravação. Em branco, o nome é automático: aluno, exercício, data e hora.',value:'',btn:'Ativar',hist:true,ok:n=>{
-      $('#recNome').value=n;
-      let d='';try{d=localStorage.getItem(MIC_KEY)||''}catch(err){}
-      recOpen(d);
-    }});
-  }
-  else{recStop('interrompida');recClose();recUI()}
-});
-$('#selMic').addEventListener('change',e=>{const d=e.target.value;try{localStorage.setItem(MIC_KEY,d)}catch(err){}recOpen(d)});
-if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',recDevices);
 $('#cfgBtn').addEventListener('click',()=>setCfg(!document.body.classList.contains('cfgoff')));
-$('#recBtn').addEventListener('click',openRecs);
-$('#rdOpen').addEventListener('click',openRecs);
-$('#rdClose').addEventListener('click',()=>{$('#recDone').hidden=true});
-$('#nmCancel').addEventListener('click',()=>$('#nomeDlg').close());
-$('#nmHist').addEventListener('click',()=>{$('#nomeDlg').close();openRecs()});
-$('#nmForm').addEventListener('submit',e=>{e.preventDefault();$('#nomeDlg').close();askNome.ok(cleanNome($('#nmName').value))});
-$('#recClose').addEventListener('click',()=>$('#recDlg').close());
-$('#recDlg').addEventListener('close',()=>{document.querySelectorAll('#recBody audio').forEach(a=>a.pause())});
-recUI();
 $('#sumClose').addEventListener('click',()=>$('#resumo').close());
 $('#resumo').addEventListener('click',e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}});   // toque fora fecha
 $('#mhClose').addEventListener('click',()=>{$('#midiHelp').hidden=true});
