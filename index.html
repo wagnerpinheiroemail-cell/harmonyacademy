@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.28 (27/12/2026) -->
+<!-- Keyboard Harmony Academy v1.30 (28/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -163,7 +163,7 @@ body.study #grpS,body.study #grpB{display:flex}
 .aluno input{width:100%;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
 .aluno [hidden]{display:none}
 .aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
-#alOk{background:var(--accent);border-color:var(--accent);color:#fff}
+#alOk,#nmOk{background:var(--accent);border-color:var(--accent);color:#fff}
 #alOk.del{background:var(--bad);border-color:var(--bad)}
 #selAluno{max-width:200px;text-overflow:ellipsis}
 #grpT,#grpClick,#grpDur{display:none}
@@ -245,6 +245,30 @@ body.siga .stage{overflow-y:auto}
   .exb{padding:0 6px 8px}
   .exs .rs{font-size:17px}
 }
+#grpRec{flex-wrap:wrap}
+#grpRec>span{display:inline}
+#selMic{max-width:190px;text-overflow:ellipsis}
+#recNome[hidden],#nmHist[hidden],.recdone[hidden],#selMic[hidden],#grpRec .lvl[hidden],.recon[hidden]{display:none}
+#grpRec .lvl{display:inline-block;width:54px;height:10px;border-radius:5px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.lvl i{display:block;height:100%;width:0;background:var(--ok)}
+.recon{color:var(--bad);font-weight:700;font-size:14px;white-space:nowrap}
+.playbox{flex-wrap:wrap;justify-content:flex-end}
+.aluno .acts{flex-wrap:wrap}
+#nmHist{margin-right:auto}
+#recNome{width:170px;font-weight:400}
+.recdone{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:94vw;padding:10px 12px;border-radius:14px;background:#fff;color:#14162a;box-shadow:0 8px 30px #000a;font-weight:700}
+.recdone span{overflow-wrap:anywhere;margin-right:6px}
+.recdone .sumbtn{font-size:14px;padding:8px 12px}
+.recdone .share{background:var(--accent);border-color:var(--accent)}
+.rec h3{overflow-wrap:anywhere}
+.rec{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px;margin-top:10px}
+.rec h3{margin:0;color:var(--ink)}
+.rec p{font-size:13px}
+.rec audio{display:block;width:100%;height:40px;margin:8px 0}
+.rec .acts{display:flex;flex-wrap:wrap;gap:8px}
+.rec .sumbtn{font-size:14px;padding:8px 12px;background:var(--bg)}
+.rec .share{background:var(--accent);border-color:var(--accent)}
+.rec .sure{background:var(--bad);border-color:var(--bad)}
 .hits{display:none;font-weight:700;color:var(--ok);font-size:clamp(14px,1.8vw,18px);white-space:nowrap}
 body.study.midi .hits,body.study.scales .hits{display:block}
 .chip.done{background:var(--ok);border-color:var(--ok);color:#04210f}
@@ -466,10 +490,19 @@ body.study #grpMini{display:flex}
       <button data-v="flat" title="Sempre bemóis">♭</button>
     </div>
   </div>
+  <div class="grp" id="grpRec" title="Grava o som do exercício, do Play até o fim, para ouvir ou enviar ao professor"><span>Gravar áudio</span>
+    <div class="seg" id="segRec">
+      <button data-v="0">Não</button>
+      <button data-v="1">Sim</button>
+    </div>
+    <input class="sel" id="recNome" type="text" maxlength="60" autocomplete="off" placeholder="Nome automático" aria-label="Nome da gravação" title="Nome da próxima gravação. Em branco, usa aluno, exercício, data e hora" hidden>
+    <select class="sel" id="selMic" aria-label="Entrada de áudio" title="De onde vem o som: o teclado pelo USB, se aparecer aqui, ou o microfone" autocomplete="off" hidden></select>
+    <span class="lvl" id="lvl" title="Nível do som que está chegando" hidden><i></i></span>
+  </div>
   <div class="grp" id="grpAluno" title="O Resumo e o Desempenho por grau são de cada aluno"><span>Aluno</span>
     <select class="sel" id="selAluno" aria-label="Aluno" autocomplete="off"></select>
   </div>
-  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no Play automático">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Play</button></div>
+  <div class="playbox"><span class="recon" id="recOn" hidden>● Gravando</span><button class="sumbtn" id="recBtn" title="Ouvir, compartilhar, baixar, renomear ou apagar as gravações">Gravações</button><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no Play automático">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Play</button></div>
 </div>
 
 <main class="stage" id="stage" aria-live="polite"></main>
@@ -487,13 +520,26 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.28 — 27/12/2026">v1.28<span class="vd"> · 27/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.30 — 28/12/2026">v1.30<span class="vd"> · 28/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
   <header><h2 id="sumTitle">Resumo</h2><button class="sumbtn" id="sumClose">Fechar</button></header>
   <div id="sumBody"></div>
 </dialog>
+<dialog class="resumo" id="recDlg" aria-labelledby="recTitle">
+  <header><h2 id="recTitle">Gravações</h2><button class="sumbtn" id="recClose">Fechar</button></header>
+  <div id="recBody"></div>
+</dialog>
+<dialog class="resumo aluno" id="nomeDlg" aria-labelledby="nmTitle">
+  <form id="nmForm" method="dialog">
+    <h2 id="nmTitle"></h2>
+    <p id="nmText"></p>
+    <input id="nmName" type="text" maxlength="60" autocomplete="off" aria-label="Nome da gravação">
+    <div class="acts"><button type="button" class="sumbtn" id="nmHist">Ver gravações</button><button type="button" class="sumbtn" id="nmCancel">Cancelar</button><button type="submit" class="sumbtn" id="nmOk"></button></div>
+  </form>
+</dialog>
+<div class="recdone" id="recDone" role="status" hidden><span id="rdTxt"></span><button class="sumbtn share" id="rdShare">Compartilhar</button><button class="sumbtn" id="rdOpen">Ver gravações</button><button class="sumbtn" id="rdClose" aria-label="Fechar aviso">✕</button></div>
 <dialog class="resumo aluno" id="alunoDlg" aria-labelledby="alTitle">
   <form id="alForm" method="dialog">
     <h2 id="alTitle"></h2>
@@ -637,7 +683,7 @@ function exConfig(){
   if(esc)Object.assign(c,{h:st.side,o:st.octs,s:st.dir},st.mode==='mel'&&st.dir!=='asc'?{f:st.fall}:{});
   else Object.assign(c,{t:chordType(),i:st.inv,h:st.hands},st.hands===2?{l:st.left}:{});
   if(st.view==='game')Object.assign(c,{q:st.qSess},st.game==='acordes'?{n:st.n}:{});
-  else Object.assign(c,{iv:sigaIv(),d:st.sigaDur,k:st.click},st.game==='acordes'?{a:st.sigaSeq?st.order:'aleatoria'}:{});
+  else if(st.view==='siga')Object.assign(c,{iv:sigaIv(),d:st.sigaDur,k:st.click},st.game==='acordes'?{a:st.sigaSeq?st.order:'aleatoria'}:{});
   return c;
 }
 const exPct=e=>Math.round(e.ok/e.n*100);
@@ -667,9 +713,9 @@ function exTxt(c){
   if(esc)d.push({dir:'mão direita',esq:'mão esquerda',ambas:'duas mãos'}[c.h],c.o===1?'1 oitava':c.o+' oitavas',{asc:'subindo',desc:'descendo',ambas:'subindo e descendo'}[c.s],c.f==='classica'&&'descida clássica');
   else d.push(!(p&&p.blues)&&(c.t==='tri'?'tríades':'tétrades'),c.i<0?'livre':INV[c.i],c.h===2?'duas mãos ('+{acorde:'acorde completo',oitavas:'baixo em duas oitavas',quinta:'baixo 1 5 8'}[c.l]+')':'uma mão');
   if(c.m==='game')d.push(c.n&&c.n+' possibilidades',c.q+(c.q===1?' pergunta':' perguntas'));
-  else d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória'}[c.a],secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min',!c.k&&'sem click');
+  else if(c.m==='siga')d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória'}[c.a],secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min',!c.k&&'sem click');
   if(c.x)d.push('opções trocadas no meio');
-  return {t:`${c.m==='game'?'Avaliação':'Siga-me'}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`,d:d.filter(Boolean).join(' · ')};
+  return {t:`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`,d:d.filter(Boolean).join(' · ')};
 }
 let exGroups=[];
 function exListHTML(){
@@ -711,9 +757,193 @@ function exDetail(box,g){
   el.addEventListener('pointerleave',()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')});
 }
 
+/* ---------- Gravação de áudio ----------
+   O som do teclado não passa pelo MIDI: vem de uma entrada de áudio do aparelho (o teclado pelo USB, se o navegador o oferecer, ou o
+   microfone). Com Gravar áudio ligado, a entrada fica aberta e cada exercício vira um arquivo, do Play até o fim.
+   Os arquivos ficam no IndexedDB, porque são grandes demais para o localStorage: {id, aluno, t, dur, mime, blob, nome, tit, det, res}. */
+const REC_MIN=3000,MIC_KEY='harmonyAcademy.entrada';   // gravações com menos de 3 s são descartadas
+const rec={stream:null,dev:'',cur:null,mem:[],node:null,an:null,peak:0,timer:null,urls:[],busy:false};
+const recMime=()=>['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+function recDB(){
+  return recDB.p=recDB.p||new Promise((ok,no)=>{
+    const q=indexedDB.open('harmonyAcademy.gravacoes',1);
+    q.onupgradeneeded=()=>q.result.createObjectStore('g',{keyPath:'id'});
+    q.onsuccess=()=>ok(q.result);q.onerror=()=>{recDB.p=null;no(q.error)};
+  });
+}
+async function recTx(mode,fn){
+  const db=await recDB();
+  return new Promise((ok,no)=>{const t=db.transaction('g',mode),q=fn(t.objectStore('g'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
+}
+async function recList(id=aluno){
+  let d=[];try{d=await recTx('readonly',o=>o.getAll())}catch(err){}
+  return [...d,...rec.mem].filter(r=>r.aluno===id).sort((a,b)=>b.t-a.t);
+}
+async function recDelete(id){rec.mem=rec.mem.filter(r=>r.id!==id);try{await recTx('readwrite',o=>o.delete(id))}catch(err){}}
+async function recForget(id){for(const r of await recList(id))await recDelete(r.id)}
+const MIC_ERR={NotAllowedError:'O navegador não liberou o microfone. Libere nas configurações do site e tente de novo.',NotFoundError:'Nenhuma entrada de áudio foi encontrada.',NotReadableError:'A entrada de áudio está em uso por outro aplicativo.'};
+async function recOpen(dev){
+  if(rec.busy)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){showToast('Este navegador não permite gravar áudio nesta página.');return}
+  rec.busy=true;
+  // sem os filtros de voz, que cortam e distorcem o som do instrumento
+  const want=d=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},...(d?{deviceId:{exact:d}}:{})}});
+  recClose();                                              // o Android costuma não abrir duas entradas ao mesmo tempo
+  try{
+    let s;
+    try{s=await navigator.mediaDevices.getUserMedia(want(dev))}
+    catch(err){if(!dev||err.name==='NotAllowedError')throw err;s=await navigator.mediaDevices.getUserMedia(want(''))}   // a entrada escolhida antes sumiu
+    rec.stream=s;
+    const tr=s.getAudioTracks()[0];
+    rec.dev=tr.getSettings().deviceId||dev||'';
+    tr.onended=()=>{if(rec.stream!==s)return;recStop('interrompida: a entrada de áudio foi desconectada');recClose();showToast('A entrada de áudio foi desconectada.');recUI()};
+    recMeter();
+  }catch(err){showToast(MIC_ERR[err.name]||'Não foi possível abrir a entrada de áudio.')}
+  rec.busy=false;
+  await recDevices();recUI();
+}
+function recClose(){
+  clearInterval(rec.timer);
+  if(rec.node){rec.node.disconnect();rec.node=null}
+  if(rec.stream){rec.stream.getTracks().forEach(t=>{t.onended=null;t.stop()});rec.stream=null}
+}
+// medidor: mostra se o som está chegando e guarda o pico, para avisar quando a gravação sair muda
+function recMeter(){
+  clickOpen();if(!click.ctx)return;
+  rec.an=click.ctx.createAnalyser();rec.an.fftSize=2048;
+  rec.node=click.ctx.createMediaStreamSource(rec.stream);rec.node.connect(rec.an);
+  const b=new Float32Array(rec.an.fftSize);
+  rec.timer=setInterval(()=>{
+    rec.an.getFloatTimeDomainData(b);
+    let m=0;for(const x of b)m=Math.max(m,Math.abs(x));
+    if(rec.cur)rec.cur.peak=Math.max(rec.cur.peak,m);
+    $('#lvl i').style.width=(m>0?Math.max(0,Math.min(100,100+20*Math.log10(m)*2)):0)+'%';   // de -50 a 0 dB
+  },80);
+}
+async function recDevices(){
+  if(!rec.stream)return;
+  let d=[];try{d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput')}catch(err){}
+  $('#selMic').replaceChildren(...d.map((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.label||'Entrada '+(i+1);return o}));
+  $('#selMic').value=rec.dev;
+}
+function recUI(){
+  const on=!!rec.stream;
+  document.querySelectorAll('#segRec button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===on));
+  $('#selMic').hidden=$('#lvl').hidden=$('#recNome').hidden=!on;$('#selMic').disabled=!!rec.cur;
+  $('#recOn').hidden=!rec.cur;
+}
+// chamada no Play. O que identifica o exercício é guardado agora, porque as opções podem mudar antes do fim
+function recStart(){
+  recStop('interrompida');$('#recDone').hidden=true;
+  if(!rec.stream)return;
+  let mr;const mime=recMime();
+  try{mr=new MediaRecorder(rec.stream,{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:128000})}catch(err){showToast('Não foi possível gravar com esta entrada.');return}
+  const x=exTxt(exConfig()),c={mr,chunks:[],t:Date.now(),t0:performance.now(),peak:0,meter:!!rec.node,aluno,tit:x.t,det:x.d};
+  mr.ondataavailable=e=>{if(e.data.size)c.chunks.push(e.data)};
+  mr.onstop=()=>recSave(c);
+  mr.start(1000);rec.cur=c;recUI();
+}
+// res: o resultado, em texto; null descarta. tail: continua mais um pouco, para o último acorde não ser cortado
+function recStop(res,tail=0){
+  const c=rec.cur;if(!c||c.res!==undefined&&tail)return;
+  if(c.res===undefined)c.res=res;                          // o primeiro resultado vale: trocar de opção logo depois não o apaga
+  clearTimeout(c.wait);
+  if(tail){c.wait=setTimeout(()=>recStop(),tail);return}
+  c.dur=performance.now()-c.t0;c.nome=cleanNome($('#recNome').value);rec.cur=null;
+  if(c.mr.state!=='inactive')c.mr.stop();
+  recUI();
+}
+async function recSave(c){
+  if(c.res===null||c.dur<REC_MIN||!c.chunks.length)return;
+  const mime=c.mr.mimeType||c.chunks[0].type,r={id:'g'+c.t.toString(36)+Math.random().toString(36).slice(2,6),aluno:c.aluno,t:c.t,dur:Math.round(c.dur),mime,blob:new Blob(c.chunks,{type:mime.split(';')[0]}),nome:c.nome,tit:c.tit,det:c.det,res:c.res||''};
+  if(r.nome){                                             // vários exercícios com o mesmo nome: Nome, Nome (2), Nome (3)
+    const has=new Set((await recList(c.aluno)).map(x=>x.nome));
+    for(let i=2;has.has(r.nome);i++)r.nome=`${c.nome} (${i})`;
+  }
+  try{
+    await recTx('readwrite',o=>o.put(r));
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});   // pede ao navegador para não apagar sozinho
+    if(!rec.cur)recDone(r,c.meter&&c.peak<.003);
+  }catch(err){
+    r.mem=true;rec.mem.push(r);
+    showToast('Não coube no aparelho. Baixe a gravação antes de fechar a página.');
+  }
+  recUI();if($('#recDlg').open)renderRecs();
+}
+const recWhen=r=>{const d=new Date(r.t);return dayKey(d).split('-').reverse().join('/')+' '+d.toTimeString().slice(0,5)};
+const recSize=n=>(n/1048576).toFixed(1).replace('.',',')+' MB';
+const cleanNome=t=>t.trim().replace(/\s+/g,' ').slice(0,60);
+const fileSafe=t=>t.replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').replace(/\s+/g,' ').replace(/^[. ]+|[. ]+$/g,'');
+// aviso depois de gravar, com os próximos passos à mão
+function recDone(r,mute){
+  $('#rdTxt').textContent=mute?'A gravação foi salva, mas ficou sem som. Confira a entrada.':`Gravação salva: ${r.nome||r.tit}`;
+  $('#rdShare').onclick=()=>recShare(r);
+  $('#recDone').hidden=false;
+  clearTimeout(recDone.t);recDone.t=setTimeout(()=>{$('#recDone').hidden=true},20000);
+}
+// pergunta o nome, ao ligar a gravação ou para renomear; ok recebe o nome já limpo
+function askNome({title,text,value,btn,hist,ok}){
+  $('#nmTitle').textContent=title;$('#nmText').textContent=text;$('#nmName').value=value;$('#nmOk').textContent=btn;$('#nmHist').hidden=!hist;
+  askNome.ok=ok;$('#nomeDlg').showModal();$('#nmName').focus();$('#nmName').select();
+}
+function openRecs(){$('#recDone').hidden=true;renderRecs();$('#recDlg').showModal()}
+function recName(r,ext){
+  const who=(alunos.find(a=>a.id===r.aluno)||{}).nome,d=new Date(r.t);
+  const mine=fileSafe(r.nome||'');
+  return (mine||fileSafe([who,r.tit.replace(',',''),dayKey(d)+' '+d.toTimeString().slice(0,5).replace(':','h')].filter(Boolean).join(' - ')))+'.'+(ext||(/mp4/.test(r.mime)?'m4a':/ogg/.test(r.mime)?'ogg':'webm'));
+}
+function saveFile(blob,name){
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+async function recShare(r){
+  const f=new File([r.blob],recName(r),{type:r.blob.type}),data={files:[f],title:r.nome||r.tit,text:`${r.nome?r.nome+'\n':''}${r.tit}\n${r.det}\n${recWhen(r)}${r.res?'\nResultado: '+r.res:''}`};
+  if(!navigator.canShare||!navigator.canShare(data)){saveFile(r.blob,recName(r));showToast('Este navegador não compartilha arquivos. A gravação foi baixada.');return}
+  try{await navigator.share(data)}catch(err){if(err.name!=='AbortError')showToast('Não foi possível compartilhar. Use Baixar e envie o arquivo.')}
+}
+// WAV toca em qualquer aparelho, mas o arquivo é bem maior
+async function recWav(r){
+  showToast('Convertendo…');
+  try{
+    const a=await new OfflineAudioContext(1,1,44100).decodeAudioData(await r.blob.arrayBuffer()),ch=a.numberOfChannels,n=a.length,v=new DataView(new ArrayBuffer(44+n*ch*2));
+    const str=(o,t)=>[...t].forEach((x,i)=>v.setUint8(o+i,x.charCodeAt(0)));
+    str(0,'RIFF');v.setUint32(4,36+n*ch*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+    v.setUint32(24,a.sampleRate,true);v.setUint32(28,a.sampleRate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*ch*2,true);
+    for(let k=0;k<ch;k++){const x=a.getChannelData(k);for(let i=0;i<n;i++)v.setInt16(44+(i*ch+k)*2,Math.max(-1,Math.min(1,x[i]))*32767,true)}
+    saveFile(new Blob([v],{type:'audio/wav'}),recName(r,'wav'));
+  }catch(err){showToast('Não foi possível converter esta gravação.')}
+}
+async function renderRecs(){
+  const l=await recList(),box=$('#recBody');
+  rec.urls.forEach(u=>URL.revokeObjectURL(u));rec.urls=[];
+  $('#recTitle').textContent=aluno?'Gravações de '+alunoNome():'Gravações';
+  box.replaceChildren();
+  const el=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+  box.append(el('p','',l.length?`${l.length} ${l.length===1?'gravação':'gravações'}, ${recSize(l.reduce((a,r)=>a+r.blob.size,0))}. Ficam só neste aparelho.`:'Ainda não há gravações. Ligue Gravar áudio, dê um nome, escolha a entrada e clique em Play.'));
+  l.forEach(r=>{
+    const d=el('div','rec'),au=el('audio'),acts=el('div','acts'),u=URL.createObjectURL(r.blob);rec.urls.push(u);
+    au.controls=true;au.preload='none';au.src=u;
+    const btn=(t,cls,fn)=>{const b=el('button','sumbtn '+cls,t);b.addEventListener('click',()=>fn(b));acts.append(b)};
+    btn('Compartilhar','share',()=>recShare(r));
+    btn('Baixar','',()=>saveFile(r.blob,recName(r)));
+    if(!/mp4/.test(r.mime))btn('Baixar em WAV','',()=>recWav(r));
+    btn('Renomear','',()=>askNome({title:'Renomear gravação',text:'Em branco, volta ao nome automático: aluno, exercício, data e hora.',value:r.nome||'',btn:'Salvar',ok:async n=>{
+      r.nome=n;
+      if(!r.mem)try{await recTx('readwrite',o=>o.put(r))}catch(err){showToast('Não foi possível salvar o novo nome.')}
+      renderRecs();
+    }}));
+    btn('Apagar','del',async b=>{
+      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Apagar mesmo?';setTimeout(()=>{b.classList.remove('sure');b.textContent='Apagar'},4000);return}
+      await recDelete(r.id);$('#recDone').hidden=true;await renderRecs();
+    });
+    d.append(el('h3','',r.nome||r.tit),el('p','',r.nome?r.tit+' · '+r.det:r.det),el('p','',[recWhen(r),fmtTime(r.dur),recSize(r.blob.size),r.res&&'Resultado: '+r.res,r.mem&&'não coube no aparelho: baixe agora'].filter(Boolean).join(' · ')),au,acts);
+    box.append(d);
+  });
+}
+
 // troca de aluno: carrega o desempenho dele e começa do zero, para a rodada de um não contar para o outro
 function setAluno(id){
-  aluno=id;st.sets=noSets();loadSets();settingsChanged();
+  aluno=id;st.sets=noSets();loadSets();settingsChanged();recUI();
 }
 function renderAlunos(){
   const s=$('#selAluno'),opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o};
@@ -725,7 +955,7 @@ function openAluno(del){
   const n=$('#alName');
   $('#alunoDlg').dataset.del=del?aluno:'';
   $('#alTitle').textContent=del?`Remover ${alunoNome()}?`:'Adicionar aluno';
-  $('#alText').textContent=del?'O histórico, os exercícios e o desempenho deste aluno serão apagados deste aparelho. Não dá para desfazer.':'O nome fica salvo só neste aparelho.';
+  $('#alText').textContent=del?'O histórico, os exercícios, as gravações e o desempenho deste aluno serão apagados deste aparelho. Não dá para desfazer.':'O nome fica salvo só neste aparelho.';
   n.hidden=del;n.value='';
   $('#alOk').textContent=del?'Remover':'Adicionar';$('#alOk').classList.toggle('del',del);
   $('#alunoDlg').showModal();(del?$('#alCancel'):n).focus();
@@ -740,10 +970,11 @@ function addAluno(nome){   // devolve o aviso de erro, se houver
   setAluno(id);saveAlunos();
 }
 function removeAluno(id){
+  recStop(null);
   loadAlunos();alunos=alunos.filter(a=>a.id!==id);
   loadHist();delete hist.alunos[id];saveHist();
   try{localStorage.removeItem(setsKey(id));localStorage.removeItem(exKey(id))}catch(err){}
-  delete exMem[id];
+  delete exMem[id];recForget(id).then(recUI);
   setAluno('');saveAlunos();
 }
 
@@ -1069,17 +1300,20 @@ function tick(){
 }
 function startAuto(){
   st.seqI=-1;st.seqOk.clear();
+  recStart();
   st.playing=true;st.shown={};st.ans={};st.lit=null;st.ident=null;st.tally={ok:0,tot:0};st.midi.msg=null;studyDraw();
   st.swStart=performance.now();st.swMs=0;
   st.nextAt=performance.now()+ivMs();
   clearInterval(st.timer);st.timer=setInterval(tick,25);
   updateControls();showCount(performance.now());
 }
-function stopAuto(){clearInterval(st.timer);st.swMs=performance.now()-st.swStart;st.playing=false;if(st.game==='escala')st.round=null;render()}
+const tallyTxt=()=>st.tally.tot?`${st.tally.ok} de ${st.tally.tot} certos`:'';
+function stopAuto(){recStop(tallyTxt());clearInterval(st.timer);st.swMs=performance.now()-st.swStart;st.playing=false;if(st.game==='escala')st.round=null;render()}
 // rodada da Avaliação: começa, avança pergunta a pergunta e termina na tela de resultado
 function startSession(){
   st.score=0;st.total=0;st.streak=0;st.totalMs=0;
   st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.ex0=JSON.stringify(exConfig());
+  recStart();
   newRound();render();
 }
 function finishSession(){st.finished=true;st.round=null;render()}
@@ -1451,6 +1685,7 @@ const needMidi=what=>NO_MIDI?`Para usar ${what}, é preciso o teclado MIDI, que 
 function sigaStart(){
   if(!st.midi.ok){showToast(needMidi('o Siga-me'));return}
   const iv=sigaIv(),items=sigaItems(),now=performance.now();
+  recStart();
   clickOpen();clickStop();click.next=-COUNT_IN;
   st.siga={items,iv,t0:now+LEAD+COUNT_IN*iv,notes:[],res:null,done:false,beat:-COUNT_IN};
   st.playing=true;st.swStart=now;st.swMs=0;
@@ -1473,7 +1708,7 @@ function sigaLast(){
   const it=g.items[Math.min(g.items.length-1,Math.max(0,g.beat))];
   if(it.keys)st.recent=[it.keys];
 }
-function sigaCancel(){sigaLast();clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
+function sigaCancel(){sigaLast();recStop(st.siga&&st.siga.notes.length?'interrompida':null);clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
 // Parar no meio: avalia só o que já passou
 function sigaStop(){
   const g=st.siga,n=Math.min(g.items.length,Math.floor((performance.now()-g.t0)/g.iv+.5));
@@ -1492,6 +1727,8 @@ function sigaEnd(n){
     const d=g.res.ev.filter(e=>e.hit&&e.hit.right).map(e=>Math.abs(e.d));
     if(!g.cut)g.ex=saveEx({ok,n,dev:d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):null});
   }
+  const ok=g.res.ev.filter(e=>e.s==='ok').length;
+  recStop(g.notes.length?`${ok} de ${n} no tempo (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`:null);
   render();
 }
 function sigaNote(n,ts,now){
@@ -1604,6 +1841,7 @@ function render(){updateControls();renderStage()}
 
 function settingsChanged(){
   sigaLast();
+  recStop(st.siga&&!st.siga.notes.length||st.round&&!st.total&&!st.tally.tot&&!st.playing?null:'interrompida');
   if(st.inv===3&&chordType()!=='tet')st.inv=0;
   delete st.bags.tone;delete st.bags.stone;st.recent=st.recent.slice(-1);st.shown={};st.ans={};st.cTone={};st.midi.msg=null;st.ident=null;st.seqOk.clear();st.tally={ok:0,tot:0};st.lit=null;clearInterval(st.timer);clearInterval(st.sigaT);clickStop();st.siga=null;st.playing=false;st.swMs=0;st.round=null;st.qIdx=0;st.qSess=0;st.finished=false;st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.lastPos=-1;st.lastDeg=-1;
   render();
@@ -1622,6 +1860,7 @@ function finishRound(ok){
   if(!CURTAS[st.mode]&&!r.prog){st.deg[r.deg].n++;if(ok)st.deg[r.deg].ok++;saveSets()}   // pentatônicas e blues não têm grau pedido; nas progressões, cada acorde já contou
   if(ok){st.score++;st.streak++}else st.streak=0;
   if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total)});   // última pergunta: exercício completo
+  if(st.qIdx>=st.qSess)recStop(`${st.score} de ${st.total} certas (${Math.round(st.score/st.total*100)}%)`,1500);
   render();
 }
 
@@ -1695,7 +1934,7 @@ hold($('#qPlus'),()=>setQ(1));
 
 $('#stage').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);const k=e.target.closest('.sk');if(k&&st.round&&!st.round.answered)scaleKey(+k.dataset.n,+k.dataset.n)});
 document.addEventListener('keydown',e=>{
-  if($('#resumo').open||$('#alunoDlg').open)return;
+  if($('#resumo').open||$('#alunoDlg').open||$('#recDlg').open||$('#nomeDlg').open||e.target.id==='recNome')return;
   const r=st.round;
   if(r&&!r.answered&&/^[1-9]$/.test(e.key)&&+e.key<=r.options.length){answer(+e.key-1)}
   else if(e.key==='Enter'&&!$('#play').disabled&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){playAction()}
@@ -1936,6 +2175,28 @@ $('#sumBtn').addEventListener('click',()=>{renderSummary();$('#resumo').showModa
 $('#sumBody').addEventListener('toggle',e=>{   // o detalhe é montado ao abrir, quando já há largura para o gráfico
   const d=e.target.closest('details');if(d&&d.open&&!d.dataset.ok){d.dataset.ok=1;exDetail(d.querySelector('.exb'),exGroups[+d.dataset.i])}
 },true);
+$('#segRec').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v==='1'){
+    if(!rec.stream)askNome({title:'Gravar áudio',text:'Dê um nome para a gravação. Em branco, o nome é automático: aluno, exercício, data e hora.',value:'',btn:'Ativar',hist:true,ok:n=>{
+      $('#recNome').value=n;
+      let d='';try{d=localStorage.getItem(MIC_KEY)||''}catch(err){}
+      recOpen(d);
+    }});
+  }
+  else{recStop('interrompida');recClose();recUI()}
+});
+$('#selMic').addEventListener('change',e=>{const d=e.target.value;try{localStorage.setItem(MIC_KEY,d)}catch(err){}recOpen(d)});
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',recDevices);
+$('#recBtn').addEventListener('click',openRecs);
+$('#rdOpen').addEventListener('click',openRecs);
+$('#rdClose').addEventListener('click',()=>{$('#recDone').hidden=true});
+$('#nmCancel').addEventListener('click',()=>$('#nomeDlg').close());
+$('#nmHist').addEventListener('click',()=>{$('#nomeDlg').close();openRecs()});
+$('#nmForm').addEventListener('submit',e=>{e.preventDefault();$('#nomeDlg').close();askNome.ok(cleanNome($('#nmName').value))});
+$('#recClose').addEventListener('click',()=>$('#recDlg').close());
+$('#recDlg').addEventListener('close',()=>{document.querySelectorAll('#recBody audio').forEach(a=>a.pause())});
+recUI();
 $('#sumClose').addEventListener('click',()=>$('#resumo').close());
 $('#resumo').addEventListener('click',e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}});   // toque fora fecha
 $('#mhClose').addEventListener('click',()=>{$('#midiHelp').hidden=true});
