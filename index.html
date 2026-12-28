@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.30 (28/12/2026) -->
+<!-- Keyboard Harmony Academy v1.31 (28/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -245,6 +245,21 @@ body.siga .stage{overflow-y:auto}
   .exb{padding:0 6px 8px}
   .exs .rs{font-size:17px}
 }
+/* Configurações recolhidas: no lugar dos campos fica uma linha com o que está escolhido */
+.cfgtxt{display:none;flex:1 1 0;min-width:0;color:var(--muted);font-size:14px;line-height:1.3;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#cfgBtn i{font-style:normal;color:var(--muted)}
+#cfgBtn i::before{content:'▴'}
+.cfgoff #cfgBtn i::before{content:'▾'}
+.cfgoff .controls>.grp{display:none!important}
+.cfgoff .cfgtxt{display:-webkit-box}
+@media (max-width:900px){.cfgoff .cfgtxt{flex-basis:100%}.cfgoff .playbox{width:100%}}
+@media (max-width:480px){
+  .playbox{gap:8px}
+  .playbox .sumbtn{padding-left:9px;padding-right:9px;font-size:14px}
+  #cfgLbl{font-size:0}
+  #cfgLbl::before{content:'Config.';font-size:14px}
+}
+@media (max-width:1100px){.vd{display:none}}
 #grpRec{flex-wrap:wrap}
 #grpRec>span{display:inline}
 #selMic{max-width:190px;text-overflow:ellipsis}
@@ -417,7 +432,7 @@ body.study #grpMini{display:flex}
       <option value="quintas" title="Ciclo das quintas">5ªs</option>
     </select>
   </div>
-  <div class="grp" id="grpSeq" title="Como os acordes são pedidos no Play: sorteados, ou um a um na ordem da tela"><span>Ordem</span>
+  <div class="grp" id="grpSeq" title="Como os acordes são pedidos no exercício: sorteados, ou um a um na ordem da tela"><span>Ordem</span>
     <select class="sel" id="selSeq" aria-label="Ordem" autocomplete="off">
       <option value="0">Aleatória</option>
       <option value="1">Em sequência</option>
@@ -490,7 +505,7 @@ body.study #grpMini{display:flex}
       <button data-v="flat" title="Sempre bemóis">♭</button>
     </div>
   </div>
-  <div class="grp" id="grpRec" title="Grava o som do exercício, do Play até o fim, para ouvir ou enviar ao professor"><span>Gravar áudio</span>
+  <div class="grp" id="grpRec" title="Grava o som do exercício, do início ao fim, para ouvir ou enviar ao professor"><span>Gravar áudio</span>
     <div class="seg" id="segRec">
       <button data-v="0">Não</button>
       <button data-v="1">Sim</button>
@@ -502,7 +517,8 @@ body.study #grpMini{display:flex}
   <div class="grp" id="grpAluno" title="O Resumo e o Desempenho por grau são de cada aluno"><span>Aluno</span>
     <select class="sel" id="selAluno" aria-label="Aluno" autocomplete="off"></select>
   </div>
-  <div class="playbox"><span class="recon" id="recOn" hidden>● Gravando</span><button class="sumbtn" id="recBtn" title="Ouvir, compartilhar, baixar, renomear ou apagar as gravações">Gravações</button><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no Play automático">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Play</button></div>
+  <span class="cfgtxt" id="cfgTxt"></span>
+  <div class="playbox"><button class="sumbtn" id="cfgBtn" aria-label="Configurações"><span id="cfgLbl">Configurações</span> <i aria-hidden="true"></i></button><span class="recon" id="recOn" hidden>● Gravando</span><button class="sumbtn" id="recBtn" title="Ouvir, compartilhar, baixar, renomear ou apagar as gravações">Gravações</button><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button></div>
 </div>
 
 <main class="stage" id="stage" aria-live="polite"></main>
@@ -520,7 +536,7 @@ body.study #grpMini{display:flex}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.30 — 28/12/2026">v1.30<span class="vd"> · 28/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.31 — 28/12/2026">v1.31<span class="vd"> · 28/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -759,7 +775,7 @@ function exDetail(box,g){
 
 /* ---------- Gravação de áudio ----------
    O som do teclado não passa pelo MIDI: vem de uma entrada de áudio do aparelho (o teclado pelo USB, se o navegador o oferecer, ou o
-   microfone). Com Gravar áudio ligado, a entrada fica aberta e cada exercício vira um arquivo, do Play até o fim.
+   microfone). Com Gravar áudio ligado, a entrada fica aberta e cada exercício vira um arquivo, do Iniciar até o fim.
    Os arquivos ficam no IndexedDB, porque são grandes demais para o localStorage: {id, aluno, t, dur, mime, blob, nome, tit, det, res}. */
 const REC_MIN=3000,MIC_KEY='harmonyAcademy.entrada';   // gravações com menos de 3 s são descartadas
 const rec={stream:null,dev:'',cur:null,mem:[],node:null,an:null,peak:0,timer:null,urls:[],busy:false};
@@ -831,8 +847,9 @@ function recUI(){
   document.querySelectorAll('#segRec button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===on));
   $('#selMic').hidden=$('#lvl').hidden=$('#recNome').hidden=!on;$('#selMic').disabled=!!rec.cur;
   $('#recOn').hidden=!rec.cur;
+  cfgUI();
 }
-// chamada no Play. O que identifica o exercício é guardado agora, porque as opções podem mudar antes do fim
+// chamada no Iniciar. O que identifica o exercício é guardado agora, porque as opções podem mudar antes do fim
 function recStart(){
   recStop('interrompida');$('#recDone').hidden=true;
   if(!rec.stream)return;
@@ -919,7 +936,7 @@ async function renderRecs(){
   $('#recTitle').textContent=aluno?'Gravações de '+alunoNome():'Gravações';
   box.replaceChildren();
   const el=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
-  box.append(el('p','',l.length?`${l.length} ${l.length===1?'gravação':'gravações'}, ${recSize(l.reduce((a,r)=>a+r.blob.size,0))}. Ficam só neste aparelho.`:'Ainda não há gravações. Ligue Gravar áudio, dê um nome, escolha a entrada e clique em Play.'));
+  box.append(el('p','',l.length?`${l.length} ${l.length===1?'gravação':'gravações'}, ${recSize(l.reduce((a,r)=>a+r.blob.size,0))}. Ficam só neste aparelho.`:'Ainda não há gravações. Ligue Gravar áudio, dê um nome, escolha a entrada e clique em Iniciar.'));
   l.forEach(r=>{
     const d=el('div','rec'),au=el('audio'),acts=el('div','acts'),u=URL.createObjectURL(r.blob);rec.urls.push(u);
     au.controls=true;au.preload='none';au.src=u;
@@ -1179,6 +1196,22 @@ function autoNext(label){
   st.autoT=setInterval(()=>{if(left()<=0){clearInterval(st.autoT);gameAction()}else show()},100);
 }
 
+// Expandir ou recolher os campos das configurações; a escolha fica guardada no aparelho
+const CFG_KEY='harmonyAcademy.painel';
+function cfgUI(){
+  const off=document.body.classList.contains('cfgoff'),b=$('#cfgBtn');
+  b.setAttribute('aria-expanded',!off);b.title=off?'Expandir os campos das configurações':'Recolher os campos das configurações';
+  if(!off)return;
+  const c=exConfig();if(c.m==='game')c.q=st.qTotal;
+  const x=exTxt(c);
+  $('#cfgTxt').textContent=[x.t,x.d,alunos.length>1&&'aluno: '+(alunos.find(a=>a.id===aluno)||{}).nome,rec.stream&&'gravação de áudio ligada'].filter(Boolean).join(' · ');
+}
+function setCfg(off){
+  document.body.classList.toggle('cfgoff',off);
+  try{localStorage.setItem(CFG_KEY,off?'recolhido':'expandido')}catch(err){}
+  cfgUI();
+  if(st.round||st.view!=='game')renderStage();   // os quadros se ajustam ao espaço novo
+}
 function updateControls(){
   document.querySelectorAll('#piano button').forEach(b=>{const on=st.tones.includes(+b.dataset.pc);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#selType').value=st.type||'';
@@ -1232,6 +1265,7 @@ function updateControls(){
   $('#tLbl').textContent=st.game==='escala'?'Tempo por nota':'Tempo por acorde';
   $('#tVal').textContent=`${secTxt(sigaIv())} s · ${Math.round(60000/sigaIv())} BPM`;
   document.body.classList.toggle('scales',st.game==='escala');
+  cfgUI();
   renderStats();
   $('#sOk').textContent=st.score+'/'+st.total;
   $('#sStreak').textContent=st.streak;
@@ -1240,8 +1274,8 @@ function updateControls(){
   const p=$('#play');
   const r=st.round;
   p.disabled=!ready||(st.view==='game'&&r&&!r.answered);
-  const gl=st.finished?'Reiniciar':(r&&r.answered?(st.qIdx>=st.qSess?'Resultado':'Próximo'):'Play');
-  p.textContent=st.view!=='game'?(st.playing?'Parar':'Play'):gl;
+  const gl=st.finished?'Reiniciar':(r&&r.answered?(st.qIdx>=st.qSess?'Resultado':'Próximo'):'Iniciar');
+  p.textContent=st.view!=='game'?(st.playing?'Parar':'Iniciar'):gl;
   autoNext(gl);
   p.classList.toggle('stop',st.view!=='game'&&st.playing);
 }
@@ -1334,7 +1368,7 @@ function playAction(){
 function renderStudy(){
   const s=$('#stage'),esc=st.game==='escala';
   if(esc&&st.round){renderScaleRound(st.round);return}
-  const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(!esc&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?'Escolha a escala.':esc?'Tudo pronto. Clique em Play.':'';
+  const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(!esc&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?'Escolha a escala.':esc?'Tudo pronto. Clique em Iniciar.':'';
   if(msg){s.innerHTML=`<p class="hint">${msg}</p>`;return}
   const tones=st.tones.slice().sort((a,b)=>a-b);
   const n=tones.length,wide=innerWidth>=700;
@@ -1443,7 +1477,7 @@ function renderStage(){
   if(st.finished){renderResult();return}
   const s=$('#stage'),r=st.round;
   if(!r){
-    const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(isChords()&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?'Escolha a escala.':isProg()&&!st.midi.ok?needMidi('a Avaliação de progressões'):'Tudo pronto. Clique em Play.';
+    const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(isChords()&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?'Escolha a escala.':isProg()&&!st.midi.ok?needMidi('a Avaliação de progressões'):'Tudo pronto. Clique em Iniciar.';
     s.innerHTML=`<p class="hint">${msg}</p>`;return;
   }
   if(r.scale){renderScaleRound(r);return}
@@ -1616,7 +1650,7 @@ const COUNT_IN=3,LEAD=500;   // LEAD: folga, em ms, antes do primeiro tempo, par
 /* Click: os cliques são agendados no relógio do áudio, com alguma antecedência, para soarem no mesmo instante (performance.now) em que a
    nota é esperada. getOutputTimestamp diz que instante do áudio está saindo agora, já com a latência que o navegador conhece. */
 const click={ctx:null,on:[],next:0};
-function clickOpen(){   // precisa vir de um toque do usuário (o Play)
+function clickOpen(){   // precisa vir de um toque do usuário (o Iniciar)
   const AC=window.AudioContext||window.webkitAudioContext;
   try{click.ctx=click.ctx||new AC({latencyHint:'interactive'});if(click.ctx.state!=='running')click.ctx.resume().catch(()=>{})}catch(err){click.ctx=null}
 }
@@ -1812,7 +1846,7 @@ function sigaTimeline(g){
 function renderSiga(){
   const s=$('#stage'),g=st.siga,esc=st.game==='escala';
   if(!g){
-    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':!st.midi.ok?needMidi('o Siga-me'):`Tudo pronto. Clique em Play e toque cada ${esc?'nota':'acorde'} no tempo.`}</p>`;return;
+    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':!st.midi.ok?needMidi('o Siga-me'):`Tudo pronto. Clique em Iniciar e toque cada ${esc?'nota':'acorde'} no tempo.`}</p>`;return;
   }
   if(g.done){renderSigaResult(g);return}
   const it=g.items[g.beat],nx=g.items[g.beat+1],show=it||nx||g.items[0];
@@ -2188,6 +2222,7 @@ $('#segRec').addEventListener('click',e=>{
 });
 $('#selMic').addEventListener('change',e=>{const d=e.target.value;try{localStorage.setItem(MIC_KEY,d)}catch(err){}recOpen(d)});
 if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',recDevices);
+$('#cfgBtn').addEventListener('click',()=>setCfg(!document.body.classList.contains('cfgoff')));
 $('#recBtn').addEventListener('click',openRecs);
 $('#rdOpen').addEventListener('click',openRecs);
 $('#rdClose').addEventListener('click',()=>{$('#recDone').hidden=true});
@@ -2205,6 +2240,7 @@ if(navigator.permissions&&navigator.requestMIDIAccess){
   navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')connectMidi()}).catch(()=>{});
 }
 
+try{document.body.classList.toggle('cfgoff',localStorage.getItem(CFG_KEY)==='recolhido')}catch(err){}
 render();
 </script>
 </body>
