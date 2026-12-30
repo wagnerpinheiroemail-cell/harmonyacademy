@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.57 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.58 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -605,7 +605,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.57 — 30/12/2026">v1.57<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.58 — 30/12/2026">v1.58<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -2780,14 +2780,19 @@ function showToast(t){
   clearTimeout(showToast.t);showToast.t=setTimeout(()=>e.classList.remove('on'),2600);
 }
 // um acorde é o conjunto de notas com até 350 ms entre uma e outra; uma nota sozinha vale como nota
+/* Uma nota só vale de novo depois que a tecla é solta. Alguns teclados mandam cada nota duas vezes (duas portas ou canais), com pequeno atraso entre elas:
+   a repetição é ignorada com a tecla ainda pressionada, até 500 ms, para uma "nota solta" perdida não travar a tecla; já solta, só até 30 ms. */
+const notaOn=new Map();
+function repetida(n,now){const a=notaOn.get(n),r=!!a&&now-a.t<(a.seg?500:30);if(!r)notaOn.set(n,{t:now,seg:true});return r;}
+function soltou(n){const a=notaOn.get(n);if(a)a.seg=false;}
 function onMidi(e){
   noteSignal(e);
   const d=e.data;if(!d||d.length<3)return;
   const m=st.midi,now=performance.now(),cmd=d[0]&0xf0;
-  if(cmd===0x80||(cmd===0x90&&d[2]===0)){m.held.delete(d[1]);return}
+  if(cmd===0x80||(cmd===0x90&&d[2]===0)){m.held.delete(d[1]);soltou(d[1]);return}
   if(cmd!==0x90)return;                       // daqui em diante, só "nota ligada"
-  if(d[1]===m.lastN&&now-m.lastT<30)return;   // mesma nota recebida em dobro (duas conexões abertas)
-  m.lastN=d[1];m.lastT=now;m.ts=e.timeStamp;
+  if(repetida(d[1],now))return;
+  m.ts=e.timeStamp;
   if(st.view==='siga'){sigaNote(d[1],e.timeStamp,now);return}
   if(st.round&&st.round.scale&&!st.round.answered&&!st.round.ver){scaleKey(d[1]);return}   // escala: nota a nota, sem espera
   TL.nota(d[1],{ts:e.timeStamp,ok:tlOk(d[1]),pend:st.view==='game'});
