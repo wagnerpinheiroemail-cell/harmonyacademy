@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.41 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.42 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -586,7 +586,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.41 — 30/12/2026">v1.41<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.42 — 30/12/2026">v1.42<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1051,7 +1051,7 @@ function criaGravacoes(o){
     }
   }
   async function baixa(x,it){
-    try{salva(await arquivo(x));diz('O arquivo vai para a pasta Downloads.',0,it);}
+    try{const f=await arquivo(x);salva(f);diz('O arquivo vai para a pasta Downloads com o nome “'+f.name+'”.',0,it);}
     catch(e){diz('Não foi possível preparar o arquivo.',1,it);}
   }
 
@@ -1062,6 +1062,7 @@ function criaGravacoes(o){
     const era=som&&it.contains(som);cala();if(era)return;
     if(!g.on&&!g.ocupado)fechaEntrada();
     const a=som=el('audio');a.controls=true;a.src=URL.createObjectURL(x.r.blob);
+    a.setAttribute('controlslist','nodownload'); // o Baixar do menu do tocador salvaria com um código no lugar do nome: o certo é o nosso botão Baixar
     a.onerror=()=>{if(som===a)diz('Não foi possível tocar esta gravação.',1,it);};
     a.addEventListener('loadedmetadata',()=>{ // alguns formatos não trazem a duração: ir ao fim uma vez faz o navegador descobrir
       const toca=()=>a.play().catch(()=>{});
