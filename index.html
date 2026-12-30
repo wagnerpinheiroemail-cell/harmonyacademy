@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.43 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.44 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -73,6 +73,10 @@ body.study .sw{display:block}
 .opt:disabled{cursor:default}
 .opt:disabled:not(.ok):not(.bad){opacity:.45}
 .fb{flex:none;font-size:clamp(13px,min(2.2vw,2.8vh),22px);text-align:center;min-height:1.3em;line-height:1.3}
+.selfm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;color:var(--muted)}
+.selfm button{padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:15px;font-weight:700}
+.selfm button[data-self="1"]{background:var(--ok);border-color:var(--ok);color:#04210f}
+.selfm button[data-self="0"]{background:var(--bad);border-color:var(--bad);color:#fff}
 .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
 .field{flex:none;display:flex;gap:clamp(3px,.8vw,12px);justify-content:center;width:100%;max-width:1100px}
 .field.hid{visibility:hidden}
@@ -587,7 +591,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.43 — 30/12/2026">v1.43<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.44 — 30/12/2026">v1.44<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -745,7 +749,8 @@ const exDate=e=>dayKey(new Date(e.t)).split('-').reverse().join('/');
 // guarda o exercício e devolve o que mostrar no fim: o anterior igual e o melhor até então
 function saveEx(res){
   const c=exConfig();
-  if(JSON.stringify(c)!==st.ex0)c.x=1;                    // opções trocadas no meio: fica à parte, sem comparar com os outros
+  if(JSON.stringify(c)!==st.ex0)c.x=1;   // opções trocadas no meio: fica à parte, sem comparar com os outros
+  if(c.m==='game'&&st.selfU)c.v=1;                        // marcado pelo aluno, sem MIDI: comparado só com os iguais
   const e={t:Date.now(),c,...res},list=loadEx(),key=JSON.stringify(c),same=list.filter(x=>JSON.stringify(x.c)===key);
   list.push(e);exMem[aluno]=list.slice(-EX_MAX);
   try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
@@ -769,6 +774,7 @@ function exTxt(c){
   if(c.m==='game')d.push(c.n&&c.n+' possibilidades',c.q+(c.q===1?' pergunta':' perguntas'));
   else if(c.m==='siga')d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória'}[c.a],secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min',!c.k&&'sem click');
   if(c.x)d.push('opções trocadas no meio');
+  if(c.v)d.push('marcado pelo aluno');
   return {t:`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`,d:d.filter(Boolean).join(' · ')};
 }
 let exGroups=[];
@@ -1813,7 +1819,7 @@ function stopAuto(){TL.fim();GV.resultado(recRes(tallyTxt()));clearInterval(st.t
 // rodada da Avaliação: começa, avança pergunta a pergunta e termina na tela de resultado
 function startSession(){
   st.score=0;st.total=0;st.streak=0;st.totalMs=0;
-  st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.ex0=JSON.stringify(exConfig());
+  st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.selfU=false;st.ex0=JSON.stringify(exConfig());
   TL.inicia({tipo:'janela',tit:tlTit(),pxs:90});
   newRound();tlRound();render();
 }
@@ -1827,7 +1833,6 @@ function gameAction(){
 function playAction(){
   if(st.view==='estudo'){st.playing?stopAuto():startAuto()}
   else if(st.view==='siga'){st.playing?sigaStop():sigaStart()}
-  else if(isProg()&&!st.midi.ok&&!st.round)showToast(needMidi('a Avaliação de progressões'));
   else gameAction();
 }
 
@@ -1944,7 +1949,7 @@ function renderStage(){
   if(st.finished){renderResult();return}
   const s=$('#stage'),r=st.round;
   if(!r){
-    const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(isChords()&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?'Escolha a escala.':isProg()&&!st.midi.ok?needMidi('a Avaliação de progressões'):'Tudo pronto. Clique em Iniciar.';
+    const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(isChords()&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?'Escolha a escala.':'Tudo pronto. Clique em Iniciar.'+(!st.midi.ok&&!isChordQuiz()?' Sem o MIDI, você mesmo marca se acertou.':'');
     s.innerHTML=`<p class="hint">${msg}</p>`;return;
   }
   if(r.scale){renderScaleRound(r);return}
@@ -1974,9 +1979,9 @@ function renderStage(){
 
 // Avaliação de progressões: a pergunta traz só os graus; o nome de cada acorde aparece quando ele é tocado certo
 function renderProgRound(r){
-  const f=r.field,m=r.answered?{c:r.errs?'bad':'ok',t:`${r.errs?`Progressão completa, com ${r.errs} ${r.errs===1?'erro':'erros'}.`:'Correto!'} Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}:st.midi.msg;
+  const f=r.field,m=r.answered?r.self!==undefined?selfTxt(r):{c:r.errs?'bad':'ok',t:`${r.errs?`Progressão completa, com ${r.errs} ${r.errs===1?'erro':'erros'}.`:'Correto!'} Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}:st.midi.msg;
   $('#stage').innerHTML=`<p class="q"><span class="qn">${st.qIdx}/${st.qSess}</span>Toque <b>${prog().txt}</b> em <b>${keyTxt(f)}</b></p><div class="prg"><div class="field${barsCls()}">${
-    r.degs.map((d,i)=>`<div class="chip${i<r.pos?' hit':i===r.pos?' cur':''}"><small>${f.chords[d].roman}</small><strong>${i<r.pos?chordText(f.chords[d]):'·'}</strong></div>`).join('')}</div></div>${m?`<p class="fb ${m.c}">${m.t}</p>`:'<p class="fb">&nbsp;</p>'}`;
+    r.degs.map((d,i)=>`<div class="chip${i<r.pos?' hit':i===r.pos&&!r.ver?' cur':''}"><small>${f.chords[d].roman}</small><strong>${i<r.pos||r.ver?chordText(f.chords[d]):'·'}</strong></div>`).join('')}</div></div>${selfHTML(r)?`<div class="fb selfm">${selfHTML(r)}</div>`:m?`<p class="fb ${m.c}">${m.t}</p>`:'<p class="fb">&nbsp;</p>'}`;
 }
 // um acorde tocado: certo, avança; as mesmas notas em outra posição, ou uma mão só, dão a dica e não contam como erro
 function progPlay(pl){
@@ -2049,10 +2054,26 @@ function fingeringShort(hand,abs,len){
 }
 
 const bothSides=()=>st.side==='ambas';
+/* Sem o MIDI, o aplicativo não ouve o teclado: em escalas e progressões, o aluno confere a resposta e marca se acertou.
+   r.ver: a resposta está na tela (no Estudo, sempre está); r.self: o que o aluno marcou */
+const isChordQuiz=()=>st.view==='game'&&st.game==='acordes';
+function selfHTML(r){
+  if(r.answered||(st.midi.ok&&!r.ver))return '';
+  return st.view==='estudo'||r.ver?'<span>Tocou certo?</span><button data-self="1">Acertei</button><button data-self="0">Errei</button>'
+    :'<span>Toque no seu teclado e confira.</span><button data-self="ver">Conferir</button>';
+}
+function selfMark(v){
+  const r=st.round;if(!r||r.answered)return;
+  if(v==='ver'){r.ver=true;r.tVer=performance.now();r.msg=null;r.wrong=[];r.half=null;st.midi.msg=null;renderStage();return}
+  r.self=v==='1';r.errs=r.self?0:1;r.wrong=[];r.half=null;r.pos=r.prog?r.degs.length:r.abs.length;
+  if(st.view==='game')st.selfU=true;
+  finishRound(r.self);
+}
+const selfTxt=r=>({c:r.self?'ok':'bad',t:`Você marcou: ${r.self?'acertei':'errei'}. Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`});
 // Escalas (Avaliação e Estudo): o teclado mostra uma oitava a mais que a escala, porque ela pode começar em qualquer nota.
 // Com as duas mãos, mostra o dobro: esquerda na primeira metade, direita na outra. As teclas certas ficam verdes e as erradas, vermelhas
 function renderScaleRound(r){
-  const f=r.field,s=$('#stage'),study=st.view==='estudo',sides=bothSides()?['esq','dir']:[st.side],oct=r.span/12*sides.length;
+  const f=r.field,s=$('#stage'),estudo=st.view==='estudo',study=estudo||!!r.ver,sides=bothSides()?['esq','dir']:[st.side],oct=r.span/12*sides.length;
   // na descida, as teclas certas ficam em azul-céu, contadas de novo a partir da nota mais aguda, e o teclado mostra as notas (e os dedos) da descida
   const down=r.pos>r.top,from=down&&r.top>0&&!r.answered?r.top:0,keys=down?r.dn:r.up,mode=down&&classic()?'nat':st.mode;
   const fing=study?sides.map(h=>CURTAS[mode]?fingeringShort(h,keys,f.pcs.length):fingering(h,mode,(down?r.low:f).pcs,r.deg,keys.length)):null;   // só o Estudo mostra os dedos
@@ -2067,13 +2088,14 @@ function renderScaleRound(r){
   };
   const short=CURTAS[st.mode],len=f.pcs.length;
   const title=short?`<b>${MODE_CAP[st.mode]}</b> de <b>${solfa(f.tonicName)}</b>`:`do <b>${ROMAN[r.deg]}</b> grau de <b>${solfa(f.tonicName)} ${MODE_CAP[st.mode]}</b>`;
-  let h=`<p class="q"><span class="qn">${study?st.tally.tot+(r.answered?0:1):st.qIdx+'/'+st.qSess}</span>Faça a escala ${title}</p><div class="skeys${down?' down':''}${oct>4?' tiny':oct>2?' small':''}" style="--bw:${(64.4/(7*oct)).toFixed(3)}%">`;
+  let h=`<p class="q"><span class="qn">${estudo?st.tally.tot+(r.answered?0:1):st.qIdx+'/'+st.qSess}</span>Faça a escala ${title}</p><div class="skeys${down?' down':''}${oct>4?' tiny':oct>2?' small':''}" style="--bw:${(64.4/(7*oct)).toFixed(3)}%">`;
   for(let o=0;o<oct;o++)MK_W.forEach(k=>{h+=key(o*12+k,false,'')});
   for(let o=0;o<oct;o++)MK_B.forEach(([k,li])=>{h+=key(o*12+k,true,` style="left:${((o*7+li+1)/(7*oct)*100).toFixed(3)}%"`)});
   h+='</div>';
-  const m=r.answered?(r.errs?{c:'bad',t:`Escala completa, com ${r.errs} ${r.errs===1?'erro':'erros'}. Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}:{c:'ok',t:`Correto! Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}):r.msg;
+  const m=r.answered?r.self!==undefined?selfTxt(r):(r.errs?{c:'bad',t:`Escala completa, com ${r.errs} ${r.errs===1?'erro':'erros'}. Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}:{c:'ok',t:`Correto! Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}):r.msg;
   const turn=Math.min(Math.floor(r.pos/len),(down?r.abs.length-1:r.top)/len-1);   // os quadros de baixo mostram a oitava que está sendo tocada
-  h+=m?`<p class="fb ${m.c}">${m.t}</p>`:`<p class="fb">${down?'Descendo'+(classic()?' como menor natural':''):'Subindo'}${r.octs>1?`, oitava ${turn%r.octs+1} de ${r.octs}`:''}</p>`;
+  const sf=selfHTML(r),dir=`${down?'Descendo'+(classic()?' como menor natural':''):'Subindo'}${r.octs>1?`, oitava ${turn%r.octs+1} de ${r.octs}`:''}`;
+  h+=sf?`<div class="fb selfm">${m?`<span class="fb ${m.c}">${m.t}</span>`:(r.pos||down)&&!r.ver?`<span>${dir}.</span>`:''}${sf}</div>`:m?`<p class="fb ${m.c}">${m.t}</p>`:`<p class="fb">${dir}</p>`;
   h+=`<div class="field${down?' down':''}">`+r.seq.map((d,i)=>i<turn*len||i>turn*len+len?'':`<div class="chip${i<r.pos?' hit':''}"><small>${short?short.n[d]:ROMAN[d]}</small><strong>${study||i<r.pos?nameAt(i):'·'}</strong>${fing?fing.map((x,k)=>`<em>${sides.length>1?(k?'dir ':'esq '):''}${x[r.path[i]]}</em>`).join(''):''}</div>`).join('')+'</div>';
   s.innerHTML=h;
   if(focus!==null){const b=s.querySelector(`.sk[data-n="${focus}"]`);if(b)b.focus()}
@@ -2198,12 +2220,10 @@ function sigaLabel(it){
   const short=CURTAS[st.mode];
   return {t:(it.down?fallField({tone:it.tone,field:f}):f).names[it.d],g:short?short.n[it.d]:ROMAN[it.d]};
 }
-const needMidi=what=>NO_MIDI?`Para usar ${what}, é preciso o teclado MIDI, que não funciona no iPhone e no iPad. Use um Android ou um computador.`:`Conecte o teclado MIDI para usar ${what}.`;
 function sigaStart(){
-  if(!st.midi.ok){showToast(needMidi('o Siga-me'));return}
   const iv=sigaIv(),items=sigaItems(),now=performance.now();
   clickOpen();clickStop();click.next=-COUNT_IN;
-  st.siga={items,iv,t0:now+LEAD+COUNT_IN*iv,notes:[],res:null,done:false,beat:-COUNT_IN};
+  st.siga={items,iv,t0:now+LEAD+COUNT_IN*iv,notes:[],res:null,done:false,beat:-COUNT_IN,mudo:!st.midi.ok};
   const t0=st.siga.t0,esc=st.game==='escala';
   TL.inicia({tipo:'pulso',tit:tlTit(),zero:t0,pxs:(esc?70:115)/iv*1000});
   for(let i=-COUNT_IN;i<0;i++)TL.marca({t:t0+i*iv,iv,ent:true,rot:String(-i)});
@@ -2220,7 +2240,7 @@ function sigaStart(){
 }
 function sigaTick(){
   const g=st.siga,now=performance.now(),x=(now-g.t0)/g.iv,beat=Math.max(-COUNT_IN,Math.floor(x)),n=g.items.length;
-  if(!st.midi.ok){sigaCancel();showToast('Teclado desconectado. A rodada foi cancelada.');return}
+  if(!st.midi.ok&&!g.mudo){sigaCancel();showToast('Teclado desconectado. A rodada foi cancelada.');return}
   if(x>=n){sigaEnd(n);return}
   clickTick({t0:g.t0,iv:g.iv,n,on:st.click},now);
   if(beat!==g.beat){g.beat=beat;renderStage()}
@@ -2339,7 +2359,7 @@ function sigaTimeline(g){
 function renderSiga(){
   const s=$('#stage'),g=st.siga,esc=st.game==='escala';
   if(!g){
-    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':!st.midi.ok?needMidi('o Siga-me'):`Tudo pronto. Clique em Iniciar e toque cada ${esc?'nota':'acorde'} no tempo.`}</p>`;return;
+    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':`Tudo pronto. Clique em Iniciar e toque cada ${esc?'nota':'acorde'} no tempo.${st.midi.ok?'':' Sem o MIDI, a rodada funciona, mas a precisão não é medida.'}`}</p>`;return;
   }
   if(g.done){renderSigaResult(g);return}
   const it=g.items[g.beat],nx=g.items[g.beat+1],show=it||nx||g.items[0];
@@ -2355,6 +2375,10 @@ function renderSiga(){
     <div class="sgbar"><i></i></div>${keys?`<div class="sgkeys">${keys}</div>`:''}</div>`;
 }
 function renderSigaResult(g){
+  if(g.mudo&&!g.notes.length){                            // sem o MIDI não há o que medir
+    const n=g.items.length;
+    $('#stage').innerHTML=`<div class="sgres"><p class="rtitle">Fim da rodada</p><p class="rline">${n} ${st.game==='escala'?(n===1?'nota':'notas'):(n===1?'acorde':'acordes')} em ${fmtTime(n*g.iv).replace(/^0/,'')} min</p><p class="rhint">Sem o MIDI, a precisão não é medida e a rodada não entra no histórico.</p></div>`;return;
+  }
   const ev=g.res.ev,n=ev.length,cnt=k=>k==='extra'?g.res.extra.length:ev.filter(e=>e.s===k).length;
   const ok=cnt('ok'),pct=Math.round(ok/n*100),d=ev.filter(e=>e.hit&&e.hit.right).map(e=>e.d),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
   const bias=d.length?Math.round(avg(d)):0,what=st.game==='escala'?(n===1?'nota':'notas'):(n===1?'acorde':'acordes');
@@ -2379,9 +2403,9 @@ function answer(i){
   r.picked=i;finishRound(i===r.correct);
 }
 // encerra a pergunta: tempo, placar e desempenho do grau
-function finishRound(ok){
+function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não conta
   const r=st.round;
-  r.tEnd=performance.now();r.ms=r.tEnd-r.t0;record(ok);
+  r.tEnd=performance.now();r.ms=(r.tVer||r.tEnd)-r.t0;record(ok);
   TL.resp(ok,r.options.length?chordText(r.options[r.correct]):'');
   if(st.view==='game'){if(st.qIdx>=st.qSess)TL.fim();else TL.pausa(true)}   // o tempo entre uma pergunta e outra não entra
   if(st.view==='estudo'){r.answered=true;st.tally.tot++;if(ok)st.tally.ok++;renderStage();updateMidiUI();return}   // o Estudo não entra no placar da Avaliação
@@ -2471,7 +2495,7 @@ hold($('#aPlus'),()=>setAuto(1));
 hold($('#qMinus'),()=>setQ(-1));
 hold($('#qPlus'),()=>setQ(1));
 
-$('#stage').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);const k=e.target.closest('.sk');if(k&&st.round&&!st.round.answered)scaleKey(+k.dataset.n,+k.dataset.n)});
+$('#stage').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);const k=e.target.closest('.sk');const sf=e.target.closest('[data-self]');if(sf)selfMark(sf.dataset.self);if(k&&st.round&&!st.round.answered&&!st.round.ver)scaleKey(+k.dataset.n,+k.dataset.n)});
 document.addEventListener('keydown',e=>{
   if($('#resumo').open||$('#alunoDlg').open)return;
   const r=st.round;
@@ -2547,7 +2571,7 @@ function onMidi(e){
   if(d[1]===m.lastN&&now-m.lastT<30)return;   // mesma nota recebida em dobro (duas conexões abertas)
   m.lastN=d[1];m.lastT=now;m.ts=e.timeStamp;
   if(st.view==='siga'){sigaNote(d[1],e.timeStamp,now);return}
-  if(st.round&&st.round.scale&&!st.round.answered){scaleKey(d[1]);return}   // escala: nota a nota, sem espera
+  if(st.round&&st.round.scale&&!st.round.answered&&!st.round.ver){scaleKey(d[1]);return}   // escala: nota a nota, sem espera
   TL.nota(d[1],{ts:e.timeStamp,ok:tlOk(d[1]),pend:st.view==='game'});
   if(!m.att.length)m.before=[...m.held];      // o que já estava seguro quando este grupo começou
   m.held.add(d[1]);
@@ -2611,7 +2635,7 @@ const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navi
 const NO_MIDI=APPLE&&!navigator.requestMIDIAccess;
 const MIDI_INFO={
   off:['Conectar MIDI','','Toque para conectar o teclado (MIDI via USB).'],
-  nosupport:NO_MIDI?['Sem MIDI','O MIDI não está disponível no iPhone e no iPad','Nesses aparelhos, nenhum navegador recebe as notas do teclado, nem o Chrome. Para usar o teclado MIDI, abra a página em um Android ou em um computador, com Chrome ou Edge. Aqui, a Avaliação e o Estudo de escalas funcionam com toque na tela. O Siga-me e a Avaliação de progressões precisam do teclado.']
+  nosupport:NO_MIDI?['Sem MIDI','O MIDI não está disponível no iPhone e no iPad','Nesses aparelhos, nenhum navegador recebe as notas do teclado, nem o Chrome. Para usar o teclado MIDI, abra a página em um Android ou em um computador, com Chrome ou Edge. Aqui, a Avaliação e o Estudo de escalas funcionam com toque na tela. Nas progressões, você mesmo marca se acertou, e o Siga-me funciona sem medir a precisão.']
     :['Sem MIDI','Este navegador não oferece MIDI','Abra a página no Chrome ou no Edge, por um endereço https.'],
   denied:['Bloqueado','O navegador está bloqueando o MIDI','Nas configurações do Chrome, abra “Configurações do site”, depois “Todos os sites”, toque neste site e redefina as permissões. Se o Chrome só oferecer apagar os dados junto, o desempenho por grau salvo aqui também será apagado. Depois recarregue a página, tente de novo e escolha “Permitir”.'],
   dismissed:['Sem permissão','A permissão de MIDI não foi concedida','O pedido foi fechado ou não chegou a aparecer. Toque em “Tentar de novo” e escolha “Permitir”.'],
@@ -2625,7 +2649,7 @@ function updateMidiUI(){
   const short=m.ok?((m.names[0]||'MIDI').split(/\s+(?:Port|MIDI|\d)/i)[0]||'MIDI'):(MIDI_INFO[m.status]||['MIDI'])[0];
   $('#midiTxt').textContent=m.ok?`${short} ♪${m.diag.notes}`:short;   // o contador mostra se as notas chegam
   b.title=m.ok?'Teclado conectado: '+m.names.join(', '):(MIDI_INFO[m.status]||[])[2]||'';
-  if((st.view==='siga'?!st.siga:st.view==='game'&&isProg()&&!st.round)&&m.ok!==document.body.classList.contains('midi'))renderStage();   // o aviso inicial depende do teclado
+  if((st.view==='siga'?!st.siga:st.view==='game'&&!st.round||st.round&&!st.round.answered&&(st.round.scale||st.round.prog))&&m.ok!==document.body.classList.contains('midi'))renderStage();   // o aviso inicial depende do teclado
   document.body.classList.toggle('midi',m.ok);
   $('#hits').textContent='✓ '+st.tally.ok+'/'+st.tally.tot;
 }
