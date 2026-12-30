@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.39 (29/12/2026) -->
+<!-- Keyboard Harmony Academy v1.40 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -38,7 +38,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .step b{min-width:26px;text-align:center;font-size:17px}
 .step input{width:3.2em;text-align:center;background:none;border:0;color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:0;-moz-appearance:textfield;appearance:textfield}
 .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-#segAcc button[data-v="sharp"],#segAcc button[data-v="flat"]{font-size:17px;line-height:1}
 .step button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .playbox{margin-left:auto;display:flex;align-items:center;gap:12px}
 .sw{display:none;font-variant-numeric:tabular-nums;font-size:clamp(18px,2.2vw,26px);font-weight:700;color:var(--muted);min-width:3.2em;text-align:right}
@@ -289,7 +288,7 @@ body.study.midi .hits,body.study.scales .hits{display:block}
 .blk.nokeys .mini{display:none}
 #grpMini{display:none}
 body.study #grpMini{display:flex}
-#grpMini>span{display:inline}
+#grpMini>span,#grpAcc>span{display:inline}
 
 @media (max-width:640px){
   .grp>span{display:none}
@@ -499,10 +498,10 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
     </select>
   </div>
   <div class="grp" id="grpMini" title="Mostrar um pequeno teclado dentro de cada quadro"><span>Exibir teclado</span>
-    <div class="seg" id="segMini">
-      <button data-v="0">Não</button>
-      <button data-v="1">Sim</button>
-    </div>
+    <select class="sel" id="selMini" aria-label="Exibir teclado" autocomplete="off">
+      <option value="1">Sim</option>
+      <option value="0">Não</option>
+    </select>
   </div>
   <div class="grp" id="grpS" title="Intervalo, em segundos, entre as trocas automáticas de acorde"><span id="sLbl">Trocar de acorde a cada</span>
     <div class="step">
@@ -558,12 +557,12 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
     </div>
     <span id="aLbl" data-s="s">segundos</span>
   </div>
-  <div class="grp" title="Como escrever as notas e os acordes"><span>Acidentes</span>
-    <div class="seg" id="segAcc">
-      <button data-v="auto" title="Automático: evita nomes raros como E♯ ou C♭">Auto</button>
-      <button data-v="sharp" title="Sempre sustenidos">♯</button>
-      <button data-v="flat" title="Sempre bemóis">♭</button>
-    </div>
+  <div class="grp" id="grpAcc" title="Como escrever as notas e os acordes. Auto evita nomes raros como E♯ ou C♭"><span>Acidentes</span>
+    <select class="sel" id="selAcc" aria-label="Acidentes" autocomplete="off">
+      <option value="auto">Auto</option>
+      <option value="sharp" title="Sempre sustenidos">♯</option>
+      <option value="flat" title="Sempre bemóis">♭</option>
+    </select>
   </div>
   <div class="grp" id="grpAluno" title="O Resumo e o Desempenho por grau são de cada aluno"><span>Aluno</span>
     <select class="sel" id="selAluno" aria-label="Aluno" autocomplete="off"></select>
@@ -587,7 +586,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.39 — 29/12/2026">v1.39<span class="vd"> · 29/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.40 — 30/12/2026">v1.40<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1715,9 +1714,9 @@ function updateControls(){
   $('#grpOct').style.display=st.game==='escala'?'':'none';
   $('#grpLeft').style.display=isChords()&&st.hands===2?'':'none';
   $('#selOrder').value=st.order;
-  document.querySelectorAll('#segAcc button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.acc));
+  $('#selAcc').value=st.acc;
   document.querySelectorAll('#segClick button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===st.click));
-  document.querySelectorAll('#segMini button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===st.mini));
+  $('#selMini').value=st.mini?1:0;
   renderAlunos();
   $('#selView').value=st.view;
   document.body.classList.toggle('study',st.view==='estudo');
@@ -2378,10 +2377,10 @@ $('#selGame').addEventListener('change',e=>{st.game=e.target.value;if(isChords()
 $('#selProg').addEventListener('change',e=>{st.prog=+e.target.value;settingsChanged()});
 $('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq&&st.playing&&st.view==='estudo')startAuto();else render()});
 $('#selView').addEventListener('change',e=>{st.view=e.target.value;settingsChanged()});
-$('#segAcc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.acc=b.dataset.v;st.midi.msg=null;respellRound();render()}});
+$('#selAcc').addEventListener('change',e=>{st.acc=e.target.value;st.midi.msg=null;respellRound();render()});
 $('#segAuto').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.auto=b.dataset.v==='1';if(st.round&&st.round.answered)st.round.tEnd=performance.now();updateControls()}});
 $('#segClick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.click=b.dataset.v==='1';if(!st.click)clickStop();updateControls()}});   // não interrompe a rodada
-$('#segMini').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mini=b.dataset.v==='1';updateControls();renderStage()}});
+$('#selMini').addEventListener('change',e=>{st.mini=e.target.value==='1';updateControls();renderStage()});
 $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type==='tri'&&st.inv===3)st.inv=0;settingsChanged()});
 $('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selHands').addEventListener('change',e=>{st.hands=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
