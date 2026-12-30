@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.40 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.41 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -586,7 +586,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.40 — 30/12/2026">v1.40<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.41 — 30/12/2026">v1.41<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -2061,7 +2061,7 @@ function renderScaleRound(r){
   };
   const short=CURTAS[st.mode],len=f.pcs.length;
   const title=short?`<b>${MODE_CAP[st.mode]}</b> de <b>${solfa(f.tonicName)}</b>`:`do <b>${ROMAN[r.deg]}</b> grau de <b>${solfa(f.tonicName)} ${MODE_CAP[st.mode]}</b>`;
-  let h=`<p class="q"><span class="qn">${study?st.tally.tot+(r.answered?0:1):st.qIdx+'/'+st.qSess}</span>${study?`Escala ${title}`:`Qual é a escala ${title}?`}</p><div class="skeys${down?' down':''}${oct>4?' tiny':oct>2?' small':''}" style="--bw:${(64.4/(7*oct)).toFixed(3)}%">`;
+  let h=`<p class="q"><span class="qn">${study?st.tally.tot+(r.answered?0:1):st.qIdx+'/'+st.qSess}</span>Faça a escala ${title}</p><div class="skeys${down?' down':''}${oct>4?' tiny':oct>2?' small':''}" style="--bw:${(64.4/(7*oct)).toFixed(3)}%">`;
   for(let o=0;o<oct;o++)MK_W.forEach(k=>{h+=key(o*12+k,false,'')});
   for(let o=0;o<oct;o++)MK_B.forEach(([k,li])=>{h+=key(o*12+k,true,` style="left:${((o*7+li+1)/(7*oct)*100).toFixed(3)}%"`)});
   h+='</div>';
