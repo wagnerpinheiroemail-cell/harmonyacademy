@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.44 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.45 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -170,7 +170,7 @@ body.study #grpS,body.study #grpB{display:flex}
 #alOk.del{background:var(--bad);border-color:var(--bad)}
 #selAluno{max-width:200px;text-overflow:ellipsis}
 #grpT,#grpDur{display:none}
-#grpT>span,#grpBpm>span,#grpDur>span{display:inline}
+#grpT>span,#grpDur>span{display:inline}
 #tVal{min-width:8.2em;white-space:nowrap}
 #dVal{min-width:4.6em;white-space:nowrap}
 body.siga #grpT,body.siga #grpDur,body.siga #grpMini{display:flex}
@@ -378,6 +378,25 @@ body.study #grpMini{display:flex}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
 @media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
+/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-* e o formato .lt-par. Mude nos três juntos. ===== */
+.lt-par .mt-btn{display:flex;align-items:center;gap:7px;border-left:0;border-radius:9px}
+.lt-par.mt.som{border-color:var(--gv-pri);box-shadow:inset 0 0 0 1px var(--gv-pri)}
+.mt-btn b{min-width:3ch;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.mt-btn i{width:0;height:0;border:5px solid transparent;border-top:6px solid currentColor;border-bottom:0}
+.mt-btn[aria-expanded="true"] i{border-top:0;border-bottom:6px solid currentColor}
+.mt-pan{position:fixed;z-index:60;box-sizing:border-box;width:min(360px,calc(100vw - 16px));display:grid;gap:10px;padding:12px 14px;border:1px solid var(--gv-line);border-radius:12px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.25;box-shadow:0 10px 30px #0006}
+.mt-pan[hidden]{display:none}
+.mt-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.mt-l label,label.mt-l{margin:0;color:inherit;font-size:15px;font-weight:600;white-space:normal;overflow:visible}
+.mt-l small{display:block;font-size:12px;font-weight:400;color:var(--gv-mute)}
+.mt-n{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);overflow:hidden}
+.mt-n button{width:40px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mt-n input{width:54px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.mt-n input::-webkit-outer-spin-button,.mt-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mt-n :disabled{opacity:.45;cursor:default}
+.mt-s{cursor:pointer}.mt-s input{flex:none;width:24px;height:24px;margin:0 8px 0 0;accent-color:var(--gv-pri)}
+.mt-pan :focus-visible{outline:3px solid var(--gv-foco);outline-offset:-2px}
+/* ===== fim do bloco Metrônomo ===== */
 /* tela estreita: Resumo, Gravações, Timeline e Iniciar ocupam as sobras das linhas das configurações, sem criar outra linha */
 @media (max-width:900px){.playbox{display:contents}.playbox .go{margin-left:auto}}
 /* campos mais estreitos, para a caixa e o botão da Timeline caberem sem tomar altura das respostas */
@@ -529,13 +548,6 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
       <button id="dPlus" aria-label="Mais duração">+</button>
     </div>
   </div>
-  <div class="grp" id="grpBpm" title="Velocidade do click, de 30 a 240 batidas por minuto"><span>Click (BPM)</span>
-    <div class="step">
-      <button id="bMinus" aria-label="Diminuir a velocidade do click">−</button>
-      <input type="number" id="bVal" inputmode="numeric" min="30" max="240" autocomplete="off" aria-label="Velocidade do click, em BPM">
-      <button id="bPlus" aria-label="Aumentar a velocidade do click">+</button>
-    </div>
-  </div>
   <div class="grp" id="grpN" title="Quantas opções aparecem a cada pergunta"><span data-s="Opções">N. de possibilidades</span>
     <div class="step">
       <button id="nMinus" aria-label="Menos opções">−</button>
@@ -573,7 +585,13 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
     <select class="sel" id="selAluno" aria-label="Aluno" autocomplete="off"></select>
   </div>
   <span class="cfgtxt" id="cfgTxt"></span>
-  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><div class="lt-par" id="clkPar"><label class="lt-op" title="Som de metrônomo durante o exercício"><input type="checkbox" id="clkOn" autocomplete="off">Ativar click</label></div><span class="go" id="go"><button class="play" id="play">Iniciar</button><button class="sumbtn" id="cfgBtn"><span id="cfgLbl">Recolher</span> <i aria-hidden="true"></i></button></span></div>
+  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><span class="sw" id="sw" title="Tempo de estudo">00:00</span><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan">Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div><span class="go" id="go"><button class="play" id="play">Iniciar</button><button class="sumbtn" id="cfgBtn"><span id="cfgLbl">Recolher</span> <i aria-hidden="true"></i></button></span></div>
+</div>
+
+<div class="mt-pan" id="mtPan" role="group" aria-label="Metrônomo" hidden>
+  <div class="mt-l"><label for="bVal">BPM</label><div class="mt-n"><button type="button" id="bMinus" aria-label="Diminuir 5 BPM">−</button><input type="number" id="bVal" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="30" max="240" step="1" value="80"><button type="button" id="bPlus" aria-label="Aumentar 5 BPM">+</button></div></div>
+  <div class="mt-l"><label for="comp">Cliques por compasso</label><div class="mt-n"><button type="button" id="compMenos" aria-label="Menos cliques por compasso">−</button><input type="number" id="comp" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="12" step="1" value="4"><button type="button" id="compMais" aria-label="Mais cliques por compasso">+</button></div></div>
+  <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clkOn" autocomplete="off"></label>
 </div>
 
 <main class="stage" id="stage" aria-live="polite"></main>
@@ -591,7 +609,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.44 — 30/12/2026">v1.44<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.45 — 30/12/2026">v1.45<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1403,13 +1421,49 @@ function criaTimeline(o){
   return api;
 }
 /* ===== fim do bloco Timeline ===== */
+/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+   O botão recolhe e expande o quadro, que sempre começa recolhido. o = {bpm(): velocidade em uso, som: a caixa "Som ativado"}.
+   compasso(): cliques por compasso, de 1 a 12; o primeiro de cada compasso soa mais agudo e mais forte (com 1, todos soam iguais).
+   mostra(): atualiza o botão; o aplicativo chama quando a velocidade ou o som mudam por outro caminho */
+function criaMetronomo(o){
+  const q=id=>document.getElementById(id),cx=q('mt'),bt=q('mtBtn'),pan=q('mtPan'),cp=q('comp');let n=4;
+  const mostra=()=>{
+    const v=Math.round(+cp.value);if(v>=1&&v<=12)n=v;
+    q('mtVal').textContent=o.bpm();cx.classList.toggle('som',o.som.checked);
+    bt.title=`${o.bpm()} BPM, ${n} ${n===1?'clique':'cliques'} por compasso, som ${o.som.checked?'ativado':'desativado'}`;
+  };
+  function lugar(){
+    const r=bt.getBoundingClientRect(),w=pan.offsetWidth,h=pan.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight;
+    pan.style.left=Math.max(8,Math.min(r.left,W-w-8))+'px';
+    pan.style.top=(r.bottom+6+h<=H-4?r.bottom+6:r.top-6-h>=4?r.top-6-h:Math.max(4,H-h-4))+'px';
+  }
+  function abre(v){pan.hidden=!v;bt.setAttribute('aria-expanded',String(v));if(v){mostra();lugar();}}
+  const comp=v=>{cp.value=Math.min(12,Math.max(1,v));mostra();};
+  bt.addEventListener('click',()=>abre(pan.hidden));
+  document.addEventListener('pointerdown',e=>{if(!pan.hidden&&!pan.contains(e.target)&&!cx.contains(e.target))abre(false);},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){abre(false);bt.focus();}},true);
+  addEventListener('resize',()=>{if(!pan.hidden)lugar();});
+  addEventListener('scroll',e=>{if(!pan.hidden&&e.target.contains&&e.target.contains(cx))lugar();},true);
+  pan.addEventListener('keydown',e=>{   // o que é digitado aqui não vale como atalho do exercício
+    e.stopPropagation();
+    if(e.key==='Enter'&&e.target.type==='number')e.target.blur();
+  });
+  [['compMenos',-1],['compMais',1]].forEach(([id,d])=>q(id).addEventListener('click',()=>{comp(n+d);cp.dispatchEvent(new Event('change',{bubbles:true}));}));
+  cp.addEventListener('input',mostra);cp.addEventListener('change',()=>comp(n));cp.addEventListener('focus',()=>cp.select());
+  o.som.addEventListener('change',mostra);
+  mostra();
+  return {mostra,compasso:()=>n};
+}
+/* ===== fim do bloco Metrônomo ===== */
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
 const TL=criaTimeline({
   chave:'harmonyAcademy.timeline',antesDe:$('#go'),poe:p=>$('#stage').after(p),nome:n=>pcName(n%12),
   mudou:()=>{if(st.round||st.view!=='game')renderStage()}
 });
-$('#ltAtiva').closest('.lt-par').before($('#clkPar'));   // Ativar click ao lado de Ativar timeline
+$('#ltAtiva').closest('.lt-par').before($('#mt'));   // Metrônomo ao lado de Ativar timeline
+const bpmUso=()=>st.view==='siga'?Math.round(60000/sigaIv()):st.bpm;   // no Siga-me, o click marca o tempo da rodada
+const MT=criaMetronomo({bpm:bpmUso,som:$('#clkOn')});
 const tlTit=()=>recEx().tit+(st.view==='siga'?` · ${secTxt(sigaIv())} s por ${st.game==='escala'?'nota':'acorde'}`:'');
 // marcador da pergunta ou da escala que acabou de aparecer; na Avaliação, o acorde só é escrito depois da resposta
 function tlRound(){
@@ -1725,8 +1779,9 @@ function updateControls(){
   $('#selOrder').value=st.order;
   $('#selAcc').value=st.acc;
   $('#clkOn').checked=st.view==='siga'?st.click:st.clk;
-  $('#grpBpm').style.display=st.clk&&st.view!=='siga'?'':'none';
-  if(document.activeElement!==$('#bVal'))$('#bVal').value=st.bpm;
+  const lim=st.view==='siga'?[6,200]:[30,240];$('#bVal').min=lim[0];$('#bVal').max=lim[1];
+  if(document.activeElement!==$('#bVal'))$('#bVal').value=bpmUso();
+  MT.mostra();
   metroSync();
   $('#selMini').value=st.mini?1:0;
   renderAlunos();
@@ -2165,8 +2220,9 @@ function clickTick(g,now){
     const at=audioTime(t);
     if(at<c.currentTime-.02)continue;   // já passou da hora: melhor calar que marcar errado
     const o=c.createOscillator(),v=c.createGain(),b=Math.max(at,c.currentTime);
-    o.frequency.value=click.next<0?1500:1000;                // a contagem de entrada é mais aguda
-    v.gain.setValueAtTime(.6,b);v.gain.exponentialRampToValueAtTime(.001,b+.05);
+    const n=MT.compasso(),forte=n>1?click.next>=0&&click.next%n===0:click.next<0;   // o primeiro clique de cada compasso; sem compasso, a contagem de entrada
+    o.frequency.value=forte?1500:1000;
+    v.gain.setValueAtTime(forte?.7:.5,b);v.gain.exponentialRampToValueAtTime(.001,b+.05);
     o.connect(v);v.connect(c.destination);o.start(b);o.stop(b+.06);
     click.on.push(o);o.onended=()=>{click.on=click.on.filter(x=>x!==o)};
   }
@@ -2423,17 +2479,22 @@ $('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq&&
 $('#selView').addEventListener('change',e=>{st.view=e.target.value;settingsChanged()});
 $('#selAcc').addEventListener('change',e=>{st.acc=e.target.value;st.midi.msg=null;respellRound();render()});
 $('#segAuto').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.auto=b.dataset.v==='1';if(st.round&&st.round.answered)st.round.tEnd=performance.now();updateControls()}});
-// "Ativar click": no Siga-me começa ligado e marca o tempo da rodada; no Estudo e na Avaliação começa desligado e tem a própria velocidade
+// "Som ativado", do Metrônomo: no Siga-me começa ligado e marca o tempo da rodada; no Estudo e na Avaliação começa desligado e tem a própria velocidade
 $('#clkOn').addEventListener('change',e=>{   // não interrompe o exercício
   if(st.view==='siga'){st.click=e.target.checked;if(!st.click)clickStop()}
   else{st.clk=e.target.checked;if(st.clk)clickOpen()}
   updateControls();
 });
-function setBpm(v){st.bpm=Math.min(240,Math.max(30,Math.round(v)||st.bpm));$('#bVal').value=st.bpm;if(metro.on)metroStart()}
-hold($('#bMinus'),()=>setBpm((Math.ceil(st.bpm/5)-1)*5));
-hold($('#bPlus'),()=>setBpm((Math.floor(st.bpm/5)+1)*5));
+function setBpm(v){
+  v=Math.round(v)||bpmUso();
+  if(st.view==='siga'){                                   // é o mesmo tempo do campo "Tempo por acorde"
+    v=Math.min(200,Math.max(6,v));if(v!==bpmUso()){st.sigaMs[st.game]=Math.round(60000/v);sigaReset()}
+  }else{v=Math.min(240,Math.max(30,v));if(v!==st.bpm){st.bpm=v;if(metro.on)metroStart()}}
+  $('#bVal').value=bpmUso();MT.mostra();
+}
+hold($('#bMinus'),()=>setBpm((Math.ceil(bpmUso()/5)-1)*5));
+hold($('#bPlus'),()=>setBpm((Math.floor(bpmUso()/5)+1)*5));
 $('#bVal').addEventListener('change',e=>setBpm(+e.target.value));
-$('#bVal').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur()});   // os números digitados aqui não respondem a pergunta
 $('#selMini').addEventListener('change',e=>{st.mini=e.target.value==='1';updateControls();renderStage()});
 $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type==='tri'&&st.inv===3)st.inv=0;settingsChanged()});
 $('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
