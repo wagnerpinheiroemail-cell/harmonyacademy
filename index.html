@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.79 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.80 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -210,6 +210,7 @@ body.siga .sw{display:block}
 .sgpair .nx strong{font-size:clamp(20px,min(6vh,7vw),48px);color:var(--muted)}
 .sgpair em{font-style:normal;color:#b9adff;font-weight:700;font-size:clamp(12px,2vh,17px)}
 /* Siga-me de acordes e progressões: letras do maior tamanho que cabe (sigaFonte); a largura fixa não deixa os nomes andarem de um acorde para outro */
+.sgpair .st-ok small,.sgpair .st-ok strong{color:var(--ok)}.sgpair .st-bad small{color:var(--bad);font-weight:700}.sgpair .st-ok small{font-weight:700}.sgpair small{white-space:nowrap}
 .sgpair.gr strong{font-size:var(--sf)}
 .sgpair.gr .nx strong{font-size:calc(var(--sf)*.72);color:#c3c6ea}
 .sgpair.gr div{min-width:calc(var(--sw)*var(--sf))}
@@ -478,7 +479,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .controls .step button{width:29px}.controls .seg button{padding-left:7px;padding-right:7px}
 .playbox{gap:8px}.go{gap:8px}
 #play{min-width:100px;padding-left:14px;padding-right:14px}
-.playbox .play.prox{min-width:0;padding-left:12px;padding-right:12px;background:var(--accent);color:#fff}.play.prox[hidden],#sPorSel[hidden],#sPorNum[hidden]{display:none}
+.playbox .play.prox{min-width:0;padding-left:12px;padding-right:12px;background:var(--accent);color:#fff}.play.prox[hidden]{display:none}
 @media (max-width:480px){.go:has(#prox:not([hidden])) .sw{display:none}}   /* celular: o botão Próximo fica no lugar do relógio */
 .playbox .sumbtn{padding-left:10px;padding-right:10px;font-size:14px}
 @media (max-width:1240px){.playbox .gv-btn,.playbox .lt-par{font-size:14px}.playbox .gv-btn{padding:0 9px}.playbox .lt-op{padding:0 8px;gap:5px}.playbox .lt-btn{padding:0 9px}.playbox .sw{font-size:20px}}
@@ -657,7 +658,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
   <div class="mt-l"><label for="bVal">BPM</label><div class="mt-n"><button type="button" id="bMinus" aria-label="Diminuir 5 BPM">−</button><input type="number" id="bVal" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="30" max="240" step="1" value="80"><button type="button" id="bPlus" aria-label="Aumentar 5 BPM">+</button></div></div>
   <div class="mt-l"><label for="comp">Cliques por compasso</label><div class="mt-n"><button type="button" id="compMenos" aria-label="Menos cliques por compasso">−</button><input type="number" id="comp" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="12" step="1" value="4"><button type="button" id="compMais" aria-label="Mais cliques por compasso">+</button></div></div>
   <div class="mt-l"><label for="cont">Countdown<small>cliques antes de começar</small></label><div class="mt-n"><select id="cont" autocomplete="off"><option value="0">OFF</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></div></div>
-  <div class="mt-l" id="grpS"><label for="sVal"><span id="sTit">Avançar acorde a cada</span><small id="sLbl"></small></label><div class="mt-n" id="sPorSel"><select id="sSel" aria-label="Avançar acorde a cada" autocomplete="off"><option value="off">OFF</option><option value="auto">AUTO</option></select></div><div class="mt-n" id="sPorNum"><button type="button" id="sMinus" aria-label="Menos cliques">−</button><input type="number" id="sVal" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="20" step="1" value="8"><button type="button" id="sPlus" aria-label="Mais cliques">+</button></div></div>
+  <div class="mt-l" id="grpS"><label for="sSel"><span id="sTit">Avançar acorde a cada</span><small id="sLbl"></small></label><div class="mt-n" id="sPorSel"><select id="sSel" aria-label="Avançar acorde a cada" autocomplete="off"><option value="off">OFF</option><option value="auto">AUTO</option></select></div></div>
   <div class="mt-l" id="grpCic"><label for="cicl">Ciclos<small id="cicN"></small></label><div class="mt-n"><select id="cicl" autocomplete="off"><option value="0" selected>Sem parar</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option><option value="100">100</option></select></div></div>
   <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clkOn" autocomplete="off"></label>
 </div>
@@ -677,7 +678,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.79 — 31/12/2026">v1.79<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.80 — 31/12/2026">v1.80<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -744,7 +745,7 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',beatsE:1,trocaE:'auto',beatsAvE:1,trocaAvE:'auto',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',beatsE:1,trocaE:'auto',beatsAvE:1,trocaAvE:'auto',trocaS:'tempo',trocaN:'tempo',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 const isChords=()=>st.game!=='escala',isProg=()=>st.game==='prog';
 const prog=()=>PROGS[st.prog],isBlues=()=>isProg()&&prog().blues;
@@ -848,7 +849,7 @@ function exConfig(){
   if(esc)Object.assign(c,{h:st.side,o:st.octs,s:st.dir},st.mode==='mel'&&st.dir!=='asc'?{f:st.fall}:{});
   else Object.assign(c,{t:chordType(),i:invIni(),...(encOn()?{en:1}:{}),h:st.hands},st.hands===2?{l:st.left}:{});
   if(st.view==='game')Object.assign(c,{q:st.qSess},st.game==='acordes'?{n:st.n}:{});
-  else if(st.view==='siga')Object.assign(c,{b:bts(),bp:st.bpm,cy:MT.ciclos(),k:st.click},st.game==='acordes'?{a:!st.sigaSeq?'aleatoria':st.sigaSeq===true?st.order:'ciclo '+st.sigaSeq}:{});
+  else if(st.view==='siga')Object.assign(c,semTempo()?{tr:trocaAt(),cy:MT.ciclos()}:{b:bts(),bp:st.bpm,cy:MT.ciclos(),k:st.click},st.game==='acordes'?{a:!st.sigaSeq?'aleatoria':st.sigaSeq===true?st.order:'ciclo '+st.sigaSeq}:{});
   return c;
 }
 const exPct=e=>Math.round(e.ok/e.n*100);
@@ -870,6 +871,7 @@ function exCompare(x){
   const now=exPct(x.e),was=exPct(x.prev),d=now-was;
   return `<p class="excmp">${d?`${points(Math.abs(d))} ${d>0?'acima':'abaixo'} do`:'Igual ao'} resultado anterior, de ${was}% em ${exDate(x.prev)}. ${now>x.best?'É o seu melhor até agora!':`Melhor: ${x.best}%.`}${aluno?'':' Sem usuário, este resultado não fica salvo.'}</p>`;
 }
+const LIVRE={off:'avança pelo botão Próximo',auto:'avança ao acertar'};
 const trocaTxt=(b,esc)=>`${esc?'nota':'acorde'} a cada ${b===1?'clique':b+' cliques'}`;
 // descrição da configuração (no Siga-me, os exercícios antigos têm c.iv e c.d no lugar de cliques e ciclos). O tom é escrito sempre na mesma grafia, qualquer que seja a opção em Acidentes
 function exTxt(c){
@@ -880,7 +882,7 @@ function exTxt(c){
   if(esc)d.push({dir:'mão direita',esq:'mão esquerda',ambas:'duas mãos'}[c.h],c.o===1?'1 oitava':c.o+' oitavas',{asc:'subindo',desc:'descendo',ambas:'subindo e descendo'}[c.s],c.f==='classica'&&'descida clássica');
   else d.push(!(p&&p.blues)&&(c.t==='tri'?'tríades':'tétrades'),c.en?'encadeado, começando em '+INV[c.i]:c.i<0?'livre':INV[c.i],c.h===2?'duas mãos ('+{acorde:'acorde completo',oitavas:'baixo em duas oitavas',quinta:'baixo 1 5 8'}[c.l]+')':'uma mão');
   if(c.m==='game')d.push(c.n?c.n+' possibilidades':c.n===0&&'sem opções',c.q+(c.q===1?' pergunta':' perguntas'));
-  else if(c.m==='siga')d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória','ciclo quartas':'ciclo de 4ªs','ciclo quintas':'ciclo de 5ªs'}[c.a],...(c.b?[trocaTxt(c.b,esc),c.bp+' BPM',c.cy?c.cy+(c.cy===1?' ciclo':' ciclos'):'sem parar']:[secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min']),!c.k&&'sem click');
+  else if(c.m==='siga')d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória','ciclo quartas':'ciclo de 4ªs','ciclo quintas':'ciclo de 5ªs'}[c.a],...(c.tr?[LIVRE[c.tr],c.cy?c.cy+(c.cy===1?' ciclo':' ciclos'):'sem parar']:c.b?[trocaTxt(c.b,esc),c.bp+' BPM',c.cy?c.cy+(c.cy===1?' ciclo':' ciclos'):'sem parar']:[secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min']),!c.tr&&!c.k&&'sem click');
   if(c.x)d.push('opções trocadas no meio');
   if(c.v)d.push('marcado pelo usuário');
   return {t:`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`,d:d.filter(Boolean).join(' · ')};
@@ -898,7 +900,7 @@ function exListHTML(){
 }
 // evolução de um exercício: percentual por tentativa, da mais antiga para a mais nova, e a tabela com os números
 function exDetail(box,g){
-  const siga=g[0].c.m==='siga',num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):secTxt(e.ms)+' s';
+  const siga=g[0].c.m==='siga'&&!g[0].c.tr,num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):Number.isFinite(e.ms)?secTxt(e.ms)+' s':'–';
   const rows=g.slice().reverse();
   box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
     +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>`;
@@ -1648,7 +1650,7 @@ criaAjuda({
     ['Modos',[
       ['Estudo','A resposta fica na tela. Em Acordes e Progressões, um acorde fica em destaque por vez e muda no tempo do metrônomo, quando você acerta (AUTO) ou só pelo botão Próximo (OFF), conforme o campo Avançar acorde a cada, do Metrônomo. Ele fica verde quando você toca certo. Em Escalas, o campo se chama Avançar nota a cada. Em AUTO, a nota avança quando você acerta e, no fim, vem a próxima escala. Em OFF e com um número de cliques, um contorno amarelo mostra a nota da vez. O teclado mostra o número dos dedos, se Exibir dedos estiver em Sim.'],
       ['Avaliação','Faz perguntas sem mostrar a resposta. Em Acordes, escolha o acorde do grau pedido tocando na opção ou tocando o acorde no teclado. Para responder só tocando, deixe N. de possibilidades em Nenhuma. No fim, mostra acertos e tempo médio.'],
-      ['Siga-me','Mostra o que tocar agora e o que vem a seguir, para você acompanhar no tempo. No fim, mostra quanto ficou no tempo e o desvio médio.']]],
+      ['Siga-me','Mostra o que tocar agora e o que vem a seguir, para você acompanhar no tempo. No fim, mostra quanto ficou no tempo e o desvio médio. Em Avançar, no Metrônomo, escolha OFF ou AUTO para seguir sem tempo marcado: aí o resultado mostra quantos você acertou de primeira e o tempo médio até acertar.']]],
     ['Modalidades',[
       ['Acordes','Os acordes do campo harmônico do tom.'],
       ['Escalas','A escala a partir de um grau, como “Faça a escala do II grau de Dó Maior”. As pentatônicas e a blues são pedidas direto pelo tom.'],
@@ -1680,7 +1682,7 @@ criaAjuda({
       ['Próxima pergunta','Só em Progressões. Em OFF, só muda quando você toca em Próximo. Em AUTO, muda sozinha quando você acerta; se errar, fica na tela para você ver a resposta. Em segundos, espera esse tempo depois da resposta, certa ou errada. Em Acordes e Escalas, use o campo Avançar, no Metrônomo.'],
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
-  troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela.'],
+  troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela. O Siga-me também tem OFF e AUTO: a sequência espera por você, em vez de andar no tempo.'],
   resultados:['Resumo','Acertos e erros por modo e por dia, e a evolução de cada exercício repetido com as mesmas opções. Só as rodadas completas entram na comparação.'],
   semMidi:'Dá para estudar normalmente. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. No Siga-me, a precisão não é medida.'
 });
@@ -1694,7 +1696,7 @@ const TL=criaTimeline({
 $('#ltAtiva').closest('.lt-par').before($('#mt'));   // Metrônomo ao lado de Ativar timeline
 // o Metrônomo volta como foi deixado
 const MET_KEY='harmonyAcademy.metronomo';
-const BTS=['beats','beatsN','beatsAv','beatsE','beatsAvE'],TROCAS=['troca','trocaAv','trocaE','trocaAvE'];   // Av: Avaliação de Acordes; E: cada nota do Estudo de Escalas; AvE: da Avaliação de Escalas; N: cada nota das escalas do Siga-me
+const BTS=['beats','beatsN','beatsAv','beatsE','beatsAvE'],TROCAS=['troca','trocaAv','trocaE','trocaAvE','trocaS','trocaN'];   // Av: Avaliação de Acordes; E: cada nota do Estudo de Escalas; AvE: da Avaliação de Escalas; S: Siga-me; N: cada nota das escalas do Siga-me
 try{
   const o=JSON.parse(localStorage.getItem(MET_KEY))||{},num=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
   if(num(o.bpm,30,240))st.bpm=o.bpm;for(const k of BTS)if(num(o[k],1,64))st[k]=Math.min(20,o[k]);
@@ -1705,7 +1707,7 @@ try{
 function salvaMet(){try{localStorage.setItem(MET_KEY,JSON.stringify({bpm:st.bpm,...Object.fromEntries([...BTS,...TROCAS].map(k=>[k,st[k]])),comp:MT.compasso(),cont:MT.contagem(),cic:MT.ciclos(),som:st.clk,somSiga:st.click}))}catch(err){}}
 const MT=criaMetronomo({bpm:()=>st.bpm,som:$('#clkOn'),ciclos:'cicl'});
 ['#comp','#cont','#cicl'].forEach(q=>$(q).addEventListener('change',salvaMet));
-const tlTit=()=>recEx().tit+(st.view==='siga'?` · ${trocaTxt(bts(),st.game==='escala')}`:'');
+const tlTit=()=>recEx().tit+(st.view==='siga'?` · ${semTempo()?LIVRE[trocaAt()]:trocaTxt(bts(),st.game==='escala')}`:'');
 // marcador da pergunta ou da escala que acabou de aparecer; na Avaliação, o acorde só é escrito depois da resposta
 function tlRound(){
   const r=st.round;if(!r)return;
@@ -2076,8 +2078,7 @@ function updateControls(){
   $('#selType').value=st.type||'';
   $('#selMode').value=st.mode||'';
   $('#selN').value=st.n;
-  if(document.activeElement!==$('#sVal'))$('#sVal').value=bts();
-  const sel=st.view!=='siga',tr=trocaAt();$('#sPorSel').hidden=!sel;$('#sPorNum').hidden=sel;$('#sSel').value=tr==='tempo'?bts():tr;$('#grpS>label').htmlFor=sel?'sSel':'sVal';
+  const tr=trocaAt();$('#sSel').value=tr==='tempo'?bts():tr;
   $('#prox').hidden=!(st.playing&&semTempo());   // na Avaliação, o Próximo é o botão principal
   $('#cicN').textContent=st.tones.length?`em cada um, ${st.view==='siga'?sigaLen():cicLen()} ${st.game!=='escala'?'acordes':st.view==='siga'?'notas':cicLen()===1?'escala':'escalas'}`:'quantas vezes o exercício se repete';
   $('#sTit').textContent=`Avançar ${noEsc()?'nota':'acorde'} a cada`;$('#sSel').setAttribute('aria-label',$('#sTit').textContent);
@@ -2086,9 +2087,9 @@ function updateControls(){
   $('#selAuto').value=!st.auto?'off':st.auto==='auto'?'auto':st.autoS;
   updateMidiUI();
   if(!st.playing)$('#sw').textContent=fmtTime(st.view==='siga'?sigaMsTot():st.swMs);
-  $('#sw').title=st.view!=='siga'?'Tempo de estudo':MT.ciclos()?'Tempo que falta na rodada':'Tempo da rodada';
+  $('#sw').title=st.view!=='siga'?'Tempo de estudo':MT.ciclos()&&!semTempo()?'Tempo que falta na rodada':'Tempo da rodada';
   $('#sw').classList.toggle('run',st.playing);
-  $('#cd').classList.toggle('on',avTempo()&&(!noEsc()||bts()>1&&!st.round.fimN)||st.playing&&(st.view==='estudo'?!semTempo()&&(!noEsc()||bts()>1):st.view==='siga'&&bts()>1));
+  $('#cd').classList.toggle('on',avTempo()&&(!noEsc()||bts()>1&&!st.round.fimN)||st.playing&&(st.view==='estudo'?!semTempo()&&(!noEsc()||bts()>1):st.view==='siga'&&!semTempo()&&bts()>1));
   $('#grpProg').style.display=isProg()?'':'none';
   $('#selProg').value=st.prog;
   $('#selGame').value=st.game;
@@ -2218,16 +2219,17 @@ function studyDraw(){
 // a Avaliação tem as suas próprias escolhas (menos em Progressões, que usam Próxima pergunta), e nas Escalas a troca é de nota
 const noEsc=()=>st.game==='escala',avEsc=()=>st.view==='game'&&noEsc(),avMet=()=>st.view==='game'&&!isProg();
 const rodando=()=>st.playing||avEsc()&&!!st.round&&!st.finished;
-const kTroca=()=>avMet()?noEsc()?'trocaAvE':'trocaAv':noEsc()?'trocaE':'troca';
+const kTroca=()=>st.view==='siga'?noEsc()?'trocaN':'trocaS':avMet()?noEsc()?'trocaAvE':'trocaAv':noEsc()?'trocaE':'troca';
 const kBts=()=>noEsc()?st.view==='siga'?'beatsN':avMet()?'beatsAvE':'beatsE':avMet()?'beatsAv':'beats',bts=()=>st[kBts()];
-const trocaAt=()=>avMet()||st.view==='estudo'?st[kTroca()]:'tempo';
+const trocaAt=()=>avMet()||st.view!=='game'?st[kTroca()]:'tempo';
 const avTempo=()=>avMet()&&trocaAt()==='tempo'&&!!st.round&&!st.finished;
 const beatMs=()=>60000/st.bpm,ivMs=()=>bts()*beatMs(),nextAt=()=>st.g0+st.nextBeat*beatMs();
 const batida=()=>Math.floor((performance.now()-st.g0)/beatMs())+1;   // o próximo clique
 const emGrade=()=>!!st.pre||avTempo()||st.view==='estudo'&&st.playing;
 // Estudo com a troca em OFF (só pelo botão Próximo) ou em AUTO (também ao acertar): o relógio não muda o acorde
-const semTempo=()=>(st.view==='estudo'||avEsc())&&trocaAt()!=='tempo',AUTO_MS=500;   // AUTO_MS: quanto o acerto fica na tela
+const semTempo=()=>(st.view!=='game'||avEsc())&&trocaAt()!=='tempo',AUTO_MS=500;   // AUTO_MS: quanto o acerto fica na tela
 function proximo(){if(!rodando()||!semTempo())return;
+  if(st.view==='siga'){sigaPassa();return}
   if(noEsc()&&!st.round.answered&&!st.round.fimN){passaNota();return}
   if(avEsc()){if(st.round.answered)gameAction();return}
   if(cicFim())estudoFim();else studyDraw()}
@@ -2665,7 +2667,8 @@ function scaleKey(note,key){
 
 /* ---------- Siga-me: tocar no tempo ----------
    A sequência anda sozinha, um acorde (ou nota) a cada bts() cliques do Metrônomo, até completar os Ciclos ou, em "Sem parar", até o Parar, depois do countdown escolhido no Metrônomo. O que chega do teclado MIDI é guardado com
-   o horário de chegada e comparado com o esperado. st.siga = {items, tot (quantos ao todo; Infinity em "Sem parar"), len (quantos por ciclo), bt (ms por clique), iv, t0, notes:[{n,t}], res (só no fim), done, beat} */
+   o horário de chegada e comparado com o esperado. st.siga = {items, tot (quantos ao todo; Infinity em "Sem parar"), len (quantos por ciclo), bt (ms por clique), iv, t0, notes:[{n,t}], res (só no fim), done, beat}.
+   Em OFF e AUTO (livre) não há tempo marcado: cada item espera o Próximo ou o acerto, e os cliques só acompanham. g.pos: o item da vez; g.log: {t0, tOk, ms, errs, ok} de cada um; g.att: notas à espera de formar um acorde */
 const secTxt=ms=>(ms/1000).toFixed(1).replace('.',',');
 const sigaTol=iv=>Math.min(200,Math.max(60,iv*.1));   // "no tempo": até 10% do intervalo para cada lado, entre 60 e 200 ms
 const SIGA_ST={ok:['no tempo','No tempo'],early:['adiantado','Adiantados'],late:['atrasado','Atrasados'],bad:['errado','Errados'],miss:['não tocado','Não tocados'],extra:['a mais','A mais']};
@@ -2748,14 +2751,16 @@ function sigaCiclo(){
 const sigaLen=()=>isChords()?cicLen():sigaPass().length-(sigaVolta()?1:0);
 const sigaTot=()=>st.tones.length?MT.ciclos()?MT.ciclos()*sigaLen()+(sigaVolta()?1:0):Infinity:0;   // o último ciclo termina na tônica
 // tempo mostrado com a rodada parada: o que ela vai durar ou, em "Sem parar", o que durou
-function sigaMsTot(){const n=sigaTot(),g=st.siga;return n<Infinity?Math.ceil(n*ivMs()/1000)*1000:g&&g.done?g.items.length*g.iv:0}
+function sigaMsTot(){
+  if(semTempo())return st.siga&&st.siga.done?st.swMs:0;
+  const n=sigaTot(),g=st.siga;return n<Infinity?Math.ceil(n*ivMs()/1000)*1000:g&&g.done?g.items.length*g.iv:0}
 // monta a rodada aos poucos, um ciclo por vez, até ter n itens
 function sigaMais(g,n){
   n=Math.min(n,g.tot);
   while(g.items.length<n){
     const c=g.passe||sigaCiclo();if(st.game!=='acordes'||st.sigaSeq)g.passe=c;
     c.slice(0,g.tot-g.items.length).forEach(it=>{
-      if(TL.ativa()){
+      if(TL.ativa()&&!g.livre){
         const k=it.tone+'|'+it.d+'|'+!!it.down;           // o nome de cada item é montado uma vez só
         if(!g.visto.has(k)){const l=sigaLabel(it);g.visto.set(k,{rot:l.t,pcs:l.c?chordPcs(l.c):[it.pc]})}
         TL.marca({t:g.t0+g.items.length*g.iv,iv:g.iv,...g.visto.get(k)});
@@ -2764,7 +2769,7 @@ function sigaMais(g,n){
     });
   }
 }
-const sigaFrente=g=>Math.max(0,g.beat)+3+Math.ceil(60000/g.iv);   // sempre com um minuto pronto adiante, para a Timeline
+const sigaFrente=g=>g.livre?Math.max(0,g.beat)+3:Math.max(0,g.beat)+3+Math.ceil(60000/g.iv);   // sempre com um minuto pronto adiante, para a Timeline
 // nome e grau do item, na grafia atual
 function sigaLabel(it){
   const f=buildField(it.tone);
@@ -2775,8 +2780,8 @@ function sigaLabel(it){
 function sigaStart(){
   const iv=ivMs(),bt=beatMs(),now=performance.now(),ci=MT.contagem();
   clickOpen();clickStop();click.next=-ci;st.bolsa=[];
-  const g=st.siga={items:[],tot:sigaTot(),len:sigaLen(),iv,bt,nb:bts(),t0:now+LEAD+ci*bt,ci,notes:[],res:null,done:false,beat:-ci,mudo:!st.midi.ok,visto:new Map()};
-  TL.inicia({tipo:'pulso',tit:tlTit(),zero:g.t0,pxs:Math.max(20,(st.game==='escala'?70:115)/iv*1000)});
+  const g=st.siga={items:[],tot:sigaTot(),len:sigaLen(),iv,bt,nb:bts(),t0:now+LEAD+ci*bt,ci,notes:[],res:null,done:false,beat:-ci,mudo:!st.midi.ok,visto:new Map(),livre:semTempo()&&trocaAt(),pos:-1,log:[],att:[],msg:null};
+  TL.inicia(g.livre?{tipo:'janela',tit:tlTit(),pxs:90}:{tipo:'pulso',tit:tlTit(),zero:g.t0,pxs:Math.max(20,(st.game==='escala'?70:115)/iv*1000)});
   for(let i=-ci;i<0;i++)TL.marca({t:g.t0+i*bt,iv:bt,ent:true,rot:String(-i)});
   sigaMais(g,sigaFrente(g));
   st.g0=g.t0;                                             // a contagem de cliques até a troca usa a mesma conta do Estudo
@@ -2784,15 +2789,78 @@ function sigaStart(){
   st.ex0=JSON.stringify(exConfig());
   clearInterval(st.sigaT);st.sigaT=setInterval(sigaTick,25);
   render();sigaTick();
+  if(g.livre==='auto'&&g.mudo)showToast('Sem o teclado MIDI, toque em Próximo para seguir.');
 }
 function sigaTick(){
   const g=st.siga,now=performance.now(),d=now-g.t0,u=d<0&&g.ci?g.bt:g.iv,x=d/u,beat=Math.max(-g.ci,Math.floor(x)),n=g.tot;   // no countdown, um passo é um clique
   if(!st.midi.ok&&!g.mudo){sigaCancel();showToast('Teclado desconectado. A rodada foi cancelada.');return}
+  if(g.livre){
+    clickTick({t0:g.t0,iv:g.bt,n:Infinity,on:st.click},now);
+    if(d>=0){if(g.pos<0)sigaAbre(now)}
+    else{const b=Math.max(-g.ci,Math.floor(d/g.bt));if(b!==g.beat&&b<0){g.beat=b;renderStage();barraCic()}}
+    $('#sw').textContent=fmtTime(Math.max(0,d));return;
+  }
   if(x>=n){sigaEnd(n);return}
   clickTick({t0:g.t0,iv:g.bt,n:n*g.nb,on:st.click},now);
   if(beat!==g.beat){g.beat=beat;sigaMais(g,sigaFrente(g));renderStage();barraCic()}
   if(g.nb>1){st.nextBeat=(Math.max(0,beat)+1)*g.nb;showCount(now)}
   $('#sw').textContent=fmtTime(n<Infinity?Math.ceil(Math.min(n*g.iv,g.t0+n*g.iv-now)/1000)*1000:Math.max(0,d));
+}
+/* OFF e AUTO: sigaAbre mostra o próximo item, sigaPassa sai do atual e sigaJulga confere o que foi tocado */
+function sigaAbre(now){
+  const g=st.siga;g.pos++;g.beat=g.pos;g.att=[];g.msg=null;clearTimeout(g.tm);
+  sigaMais(g,sigaFrente(g));g.log.push({t0:now,errs:0,ok:false});
+  TL.marca({rot:sigaLabel(g.items[g.pos]).t});
+  renderStage();barraCic();
+}
+function sigaPassa(){
+  const g=st.siga;if(!g||g.done||!g.livre||g.pos<0)return;
+  if(g.pos+1>=g.tot)sigaFimLivre(g.pos+1);else sigaAbre(performance.now());
+}
+const sigaPcs=it=>isChords()?chordPcs(buildField(it.tone).chords[it.d]):[it.pc];
+function sigaToque(g,n,ts,t){                             // uma nota do teclado, em OFF ou AUTO
+  st.midi.held.add(n);
+  if(g.pos<0)return;
+  const it=g.items[g.pos],r=g.log[g.pos],ant=g.items[g.pos-1],certa=sigaPcs(it).includes(n%12);
+  TL.nota(n,{ts,ok:certa||null});
+  if(r.ok)return;                                         // OFF: já acertou, e espera o Próximo
+  if(!certa&&ant&&t-r.t0<(isChords()?300:Infinity)&&sigaPcs(ant).includes(n%12)&&!g.att.length)return;   // sobra do anterior: não é erro
+  g.notes.push({n,t});g.tN=t;if(!g.att.includes(n))g.att.push(n);
+  clearTimeout(g.tm);
+  if(isChords())g.tm=setTimeout(()=>sigaJulga(g),sigaCerto(g,it)?120:350);else sigaJulga(g);
+}
+// o que chegou agora, sozinho ou junto com o que continua seguro (a mão que entrou antes, a nota comum com o acorde anterior)
+const sigaCerto=(g,it)=>[g.att,[...new Set([...g.att,...st.midi.held])]].some(a=>sigaRight(it,{notes:a}));
+function sigaJulga(g){
+  if(st.siga!==g||g.done||!g.att.length)return;
+  const it=g.items[g.pos],r=g.log[g.pos],pcs=sigaPcs(it);
+  if(sigaCerto(g,it)){
+    r.ok=true;r.tOk=g.tN;g.att=[];g.msg={c:'ok',t:'Certo!'};TL.resp(true);
+    if(g.livre==='auto')sigaPassa();else renderStage();
+    return;
+  }
+  const seg=[...new Set([...g.att,...st.midi.held])],so=g.att.every(n=>pcs.includes(n%12));
+  if(so&&(!isChords()||pcs.some(p=>!seg.some(n=>n%12===p))||st.hands===2&&missingHand(pcs,played(seg)))){   // por enquanto está certo, mas incompleto: espera o resto
+    g.att=isChords()?g.att.filter(n=>st.midi.held.has(n)):g.att;
+    g.msg={c:'',t:isChords()?'Incompleto':'Falta a outra mão'};renderStage();return;
+  }
+  r.errs++;g.msg={c:'bad',t:'Tocou '+sigaPlayedTxt(it,{notes:g.att})};g.att=[];renderStage();
+}
+function sigaFimLivre(n){
+  const g=st.siga;
+  clearTimeout(g.tm);TL.fim();g.beat=n-1;sigaLast();
+  if(n>=g.tot)GV.fimExercicio();
+  clickStop();clearInterval(st.sigaT);st.playing=false;st.swMs=Math.max(0,performance.now()-g.t0);
+  g.cut=n<(g.tot<Infinity?g.tot:g.len);g.items=g.items.slice(0,n);g.log=g.log.slice(0,n);g.done=true;
+  const ok=g.log.filter(r=>r.ok&&!r.errs).length,ms=g.log.filter(r=>r.ok).map(r=>Math.max(0,r.tOk-r.t0));
+  g.med=ms.length?Math.round(ms.reduce((a,b)=>a+b,0)/ms.length):null;
+  if(g.notes.length){                                     // ninguém tocou nada: não entra no histórico
+    if(ok)record(true,ok);
+    if(n-ok)record(false,n-ok);
+    if(!g.cut)g.ex=saveEx({ok,n,ms:g.med});
+    GV.resultado(recRes(`${ok} de ${n} certos de primeira (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`));
+  }
+  render();
 }
 // a rodada é sorteada um ciclo por vez, com antecedência: ao terminar, o que vale como "último pedido" é o acorde em que ela parou
 function sigaLast(){
@@ -2800,9 +2868,14 @@ function sigaLast(){
   const it=g.items[Math.min(g.items.length-1,Math.max(0,g.beat))];
   if(it.keys)st.recent=[it.keys];
 }
-function sigaCancel(){TL.fim();sigaLast();clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
+function sigaCancel(){if(st.siga)clearTimeout(st.siga.tm);TL.fim();sigaLast();clickStop();clearInterval(st.sigaT);st.playing=false;st.siga=null;st.swMs=0;render()}
 // Parar no meio: avalia só o que já passou
 function sigaStop(){
+  if(st.siga.livre){
+    const g=st.siga,r=g.log[g.pos],k=g.pos+(r&&(r.ok||r.errs)?1:0);
+    if(k<1||!g.notes.length)sigaCancel();else sigaFimLivre(k);
+    return;
+  }
   const g=st.siga,n=Math.min(g.items.length,Math.floor((performance.now()-g.t0)/g.iv+.5));
   if(n<1||!g.notes.length)sigaCancel();else sigaEnd(n);
 }
@@ -2827,8 +2900,10 @@ function sigaEnd(n){
 }
 function sigaNote(n,ts,now){
   const g=st.siga;if(!g||g.done)return;
+  const t=ts>0&&Math.abs(now-ts)<5000?ts:now;
+  if(g.livre){sigaToque(g,n,ts,t);return}
   TL.nota(n,{ts});
-  g.notes.push({n,t:ts>0&&Math.abs(now-ts)<5000?ts:now});   // horário em que a nota chegou ao navegador; a conta e o resultado ficam para o fim
+  g.notes.push({n,t});   // horário em que a nota chegou ao navegador; a conta e o resultado ficam para o fim
 }
 // junta em um só toque as notas do mesmo acorde (ou da mesma nota nas duas mãos); o horário do toque é a média delas
 function sigaGroups(g){
@@ -2934,7 +3009,7 @@ function sigaFonte(s){
 function renderSiga(){
   const s=$('#stage'),g=st.siga,esc=st.game==='escala';
   if(!g){
-    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':`Tudo pronto. Clique em Iniciar e toque cada ${esc?'nota':'acorde'} no tempo.${st.midi.ok?'':' Sem o MIDI, a rodada funciona, mas a precisão não é medida.'}`}</p>`;return;
+    s.innerHTML=`<p class="hint">${!st.tones.length?'Escolha um ou mais tons no teclado.':`Tudo pronto. Clique em Iniciar e toque cada ${esc?'nota':'acorde'}${semTempo()?trocaAt()==='off'?'. Para seguir, toque em Próximo.':'. Ao acertar, vem o seguinte.':' no tempo.'}${st.midi.ok?'':semTempo()?' Sem o MIDI, use o botão Próximo: o aplicativo não confere.':' Sem o MIDI, a rodada funciona, mas a precisão não é medida.'}`}</p>`;return;
   }
   if(g.done){renderSigaResult(g);return}
   const it=g.items[g.beat],nx=g.items[g.beat+1],show=it||nx||g.items[0];
@@ -2947,12 +3022,26 @@ function renderSiga(){
     else{const f=x=>st.hands===2?bothHands(x):voicing(x),oct=Math.max(...acordesDe(field).map(x=>Math.floor(Math.max(...f(x))/12)+1)),c=field.chords[show.d];keys=sigaTeclado(new Map(f(c).map(n=>[n,{root:n%12===c.rootPc}])),oct)}
   }
   s.innerHTML=`<p class="q">${esc?'Escala de':isProg()?`Progressão <b>${prog().txt}</b> em`:campoBlues()?'Acordes de':'Campo harmônico de'} <b>${keyTxt(field)}</b></p><div class="sgnow"><div class="sgpair">${
-    g.beat<0?`<div><small>Prepare-se</small><strong>${-g.beat}</strong><em>&nbsp;</em></div>${cell(first,'nx','Começa com')}`:cell(it,'','Agora')+cell(nx,'nx','A seguir')}</div>${keys}</div>`;
+    g.beat<0?`<div><small>Prepare-se</small><strong>${-g.beat}</strong><em>&nbsp;</em></div>${cell(first,'nx','Começa com')}`:cell(it,g.msg?'st-'+(g.msg.c||'meio'):'',g.msg?g.msg.t:'Agora')+cell(nx,'nx','A seguir')}</div>${keys}</div>`;
   if(!esc)sigaFonte(s);
   const a=s.getBoundingClientRect(),y=Math.max(a.top+4,s.querySelector('.sgpair').getBoundingClientRect().top+8);
   $('#cd').style.setProperty('--sgt',y+40<a.bottom?Math.round(y)+'px':'-99px');   // sem lugar na tela (celular com a Timeline aberta), o contador some
 }
+function renderSigaLivre(g){
+  const n=g.items.length,esc=st.game==='escala',nome=k=>esc?(k===1?'nota':'notas'):(k===1?'acorde':'acordes');
+  if(!g.notes.length){
+    $('#stage').innerHTML=`<div class="sgres"><p class="rtitle">Fim da rodada</p><p class="rline">${n} ${nome(n)} em ${fmtTime(st.swMs).replace(/^0/,'')} min</p><p class="rhint">${g.mudo?'Sem o MIDI, o aplicativo não confere o que você toca, e':'Nenhuma nota chegou do teclado, e'} a rodada não entra no histórico.</p></div>`;return;
+  }
+  const ok=g.log.filter(r=>r.ok&&!r.errs).length,dep=g.log.filter(r=>r.ok&&r.errs).length,nao=n-ok-dep,pct=Math.round(ok/n*100),rever=new Map();
+  g.log.forEach((r,i)=>{if(!r.ok||r.errs){const t=sigaLabel(g.items[i]).t;rever.set(t,(rever.get(t)||0)+1)}});
+  const lista=[...rever].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,k])=>t+(k>1?` (${k} vezes)`:'')).join(', ');
+  $('#stage').innerHTML=`<div class="sgres"><div class="rpct ${pct>=80?'g':pct>=50?'a':'r'}">${pct}%</div><p class="rline">${esc?'certas':'certos'} de primeira: ${ok} de ${n} ${nome(n)}</p>
+    ${dep||nao?`<p class="rline">${[dep&&`Depois de errar: ${dep}`,nao&&`Sem acertar: ${nao}`].filter(Boolean).join(' · ')}</p><p class="rline">Para rever: ${lista}</p>`:''}
+    <p class="rline">${g.med!==null?`Tempo médio até acertar: ${secTxt(g.med)} s`:''}</p>
+    ${exCompare(g.ex)}${g.cut?`<p class="rhint">Rodada interrompida${g.tot<Infinity?'':' antes de completar um ciclo'}: conta no histórico, mas não entra na comparação de exercícios.</p>`:''}</div>`;
+}
 function renderSigaResult(g){
+  if(g.livre){renderSigaLivre(g);return}
   if(g.mudo&&!g.notes.length){                            // sem o MIDI não há o que medir
     const n=g.items.length;
     $('#stage').innerHTML=`<div class="sgres"><p class="rtitle">Fim da rodada</p><p class="rline">${n} ${st.game==='escala'?(n===1?'nota':'notas'):(n===1?'acorde':'acordes')} em ${fmtTime(n*g.iv).replace(/^0/,'')} min</p><p class="rhint">Sem o MIDI, a precisão não é medida e a rodada não entra no histórico.</p></div>`;return;
@@ -3066,15 +3155,20 @@ function setBeats(v){
   v=Math.min(20,Math.max(1,Math.round(v)||bts()));
   if(st.view==='siga'){
     if(v!==bts()){st[kBts()]=v;sigaReset()}
-    $('#sVal').value=v;updateControls();salvaMet();return;
+    updateControls();salvaMet();return;
   }
   if(emGrade())st.nextBeat=Math.max(st.nextBeat-bts()+v,batida());
-  st[kBts()]=v;$('#sVal').value=v;if(emGrade())showCount(performance.now());updateControls();salvaMet();
+  st[kBts()]=v;if(emGrade())showCount(performance.now());updateControls();salvaMet();
 }
-// Estudo e Avaliação: OFF, AUTO ou o número de cliques. Ao voltar para os cliques no meio do exercício, o acorde da tela dura um tempo inteiro
+// OFF, AUTO ou o número de cliques. No Siga-me, mudar encerra a rodada. Ao voltar para os cliques no meio do exercício, o acorde da tela dura um tempo inteiro
 for(let i=1;i<=20;i++)$('#sSel').add(new Option(i,i));
 $('#sSel').addEventListener('change',e=>{
   const v=e.target.value,k=kTroca(),antes=st[k];
+  if(st.view==='siga'){
+    const novo=v==='off'||v==='auto'?v:'tempo';if(novo!==antes){st[k]=novo;sigaReset()}
+    if(novo==='tempo')setBeats(+v);else{updateControls();salvaMet()}
+    return;
+  }
   if(avMet()&&st.round&&st.round.answered)st.round.tEnd=performance.now();
   if(v==='off'||v==='auto'){st[k]=v;if(v==='auto'&&noEsc()&&rodando()&&st.round.lit)passaNota();updateControls();salvaMet();return}
   if(antes!=='tempo'&&avMet()&&!st.pre)st.g0=metro.on?metro.t0:performance.now();   // segue os cliques que já estão soando
@@ -3091,10 +3185,6 @@ function hold(btn,fn){
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
   btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});
 }
-hold($('#sMinus'),()=>setBeats(bts()-1));
-hold($('#sPlus'),()=>setBeats(bts()+1));
-$('#sVal').addEventListener('change',e=>setBeats(+e.target.value));
-$('#sVal').addEventListener('focus',e=>e.target.select());
 // no Siga-me, mudar o exercício encerra a rodada e limpa o resultado
 function sigaReset(){if(st.view==='siga')sigaCancel()}
 ['#selInv','#selHands','#selLeft','#selOrder','#selSide','#selDir','#selFall','#selOct','#cicl'].forEach(q=>$(q).addEventListener('change',sigaReset));
