@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.80 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.81 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -257,7 +257,7 @@ body.siga .stage{overflow-y:auto}
 .prg .bars .chip{padding:clamp(3px,.9vh,10px) 2px}
 .prg .bars .chip small{font-size:clamp(12px,2.4vh,20px)}
 .prg .bars .chip strong{font-size:clamp(13px,min(3vw,3.6vh),30px)}
-#selProg{max-width:270px;text-overflow:ellipsis}
+#selProg{max-width:100%;text-overflow:ellipsis}
 .field.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .prg .chip{padding:clamp(8px,2.4vh,26px) 2px}
 .prg .chip small{font-size:clamp(14px,min(3vw,4vh),30px);color:var(--ink)}
@@ -384,7 +384,7 @@ body.study #grpMini{display:flex}
 .gv-dlg button:disabled{opacity:.5;cursor:default}
 .gv-dlg button.pri{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
 .gv-dlg button.del{background:#c23434;border-color:#c23434;color:#fff}
-.gv-dlg input,.gv-dlg select{flex:1;width:auto;min-width:0;height:42px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:16px;font-weight:400}
+.gv-dlg select{max-width:100%}.gv-dlg input{flex:1}.gv-dlg input,.gv-dlg select{width:auto;min-width:0;height:42px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:16px;font-weight:400}
 .gv-btn:focus-visible{position:relative;z-index:1}
 .gv-btn:focus-visible,.gv-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .gv-row{display:flex;gap:6px}
@@ -437,7 +437,7 @@ body.study #grpMini{display:flex}
 .mt-n{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);overflow:hidden}
 .mt-n button{width:40px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mt-n input{width:54px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;text-align:center;-moz-appearance:textfield;appearance:textfield}
-.mt-n select{width:134px;margin:0;padding:0 10px;border:0;border-radius:9px;background:var(--gv-bg);color:inherit;font:inherit;font-size:17px;font-weight:800}
+.mt-n select{width:auto;margin:0;padding:0 10px;border:0;border-radius:9px;background:var(--gv-bg);color:inherit;font:inherit;font-size:17px;font-weight:800}
 .mt-n input::-webkit-outer-spin-button,.mt-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mt-n :disabled{opacity:.45;cursor:default}
 .mt-s{cursor:pointer}.mt-s input{flex:none;width:24px;height:24px;margin:0 8px 0 0;accent-color:var(--gv-pri)}
@@ -678,7 +678,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.80 — 31/12/2026">v1.80<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.81 — 31/12/2026">v1.81<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
