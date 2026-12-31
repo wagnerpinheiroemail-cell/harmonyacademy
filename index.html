@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.75 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.76 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyboard Harmony Academy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{
   --bg:#14162a; --panel:#1d2040; --line:#34386a; --ink:#eef0ff; --muted:#9aa0cf;
   --key:#f3f0e8; --keytext:#1a1b2e; --accent:#8b7dff; --ok:#35c27a; --sky:#4cc3f7; --bad:#ee5a5a;
-  --font:ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;   /* a letra dos três aplicativos */
 }
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
@@ -27,15 +28,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* Controles */
 .controls{flex:none;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:clamp(6px,1.2vh,12px) 12px;border-bottom:1px solid var(--line)}
 .grp{display:flex;align-items:center;gap:6px}
-.grp>span{color:var(--muted);font-size:13px}
+.grp>span{color:var(--muted);font-size:.72rem}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .seg button{padding:clamp(5px,.9vh,9px) 9px;border-radius:9px;font-size:clamp(13px,1.5vw,15px);color:var(--muted)}
 .seg button.on{background:var(--accent);color:#fff;font-weight:700}
-.sel{font:inherit;font-size:clamp(13px,1.5vw,15px);font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(8px,1.2vh,12px) 8px;cursor:pointer}
+.sel{font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(8px,1.2vh,12px) 8px;cursor:pointer}
 .sel:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .step{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .step button{width:36px;height:34px;font-size:20px}
-.step b{min-width:26px;text-align:center;font-size:17px}
+.step b{min-width:26px;text-align:center;font-size:1.05rem;font-weight:800}
 .step input{width:3.2em;text-align:center;background:none;border:0;color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:0;-moz-appearance:textfield;appearance:textfield}
 .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .step button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -43,7 +44,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sw{display:none;font-variant-numeric:tabular-nums;font-size:clamp(18px,2.2vw,26px);font-weight:700;color:var(--muted);min-width:3.2em;text-align:right}
 body.study .sw{display:block}
 .sw.run{color:var(--ink)}
-.play{min-width:8.4em;text-align:center;background:var(--ok);color:#06210f;font-weight:800;font-size:17px;padding:clamp(7px,1.2vh,12px) 26px;border-radius:14px}
+.play{min-width:8.4em;text-align:center;background:var(--ok);color:#06210f;font-weight:800;font-size:1.05rem;padding:clamp(7px,1.2vh,12px) 26px;border-radius:14px}
 .play:disabled{background:var(--panel);color:#5d6396;cursor:not-allowed}
 
 /* Palco: ocupa o espaço que sobra e se ajusta, sem rolagem */
@@ -132,7 +133,7 @@ body.study #grpB{display:flex}
 .cd.on{display:grid}
 .ver{position:fixed;top:11px;right:18px;z-index:5;font-size:11px;font-weight:700;color:#1a1b2e;opacity:.65;pointer-events:none;letter-spacing:.02em}
 @media (max-width:640px){.ver{right:14px}.vd{display:none}}
-.midibtn{position:fixed;top:11px;left:20px;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(11,12,24,.9);color:#fff;border:1px solid #3d4172;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;max-width:150px}
+.midibtn{position:fixed;top:11px;left:20px;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(11,12,24,.9);color:#fff;border:1px solid #3d4172;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:600;max-width:150px}
 .midibtn .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#7b7fa8}
 .midibtn.on .dot{background:var(--ok);box-shadow:0 0 6px var(--ok)}
 .midibtn.err .dot{background:var(--bad)}
@@ -147,7 +148,7 @@ body.study #grpB{display:flex}
 .midihelp .acts button{padding:9px 16px;border-radius:10px;font-weight:700;background:#eceefa}
 .midihelp .acts #mhRetry{background:var(--accent);color:#fff}
 .midihelp button:focus-visible{outline-color:#14162a}
-.sumbtn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px}
+.sumbtn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:.9rem}
 .resumo{margin:auto;width:min(620px,94vw);max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .resumo::backdrop{background:#000a}
 /* Estudo: o acorde ampliado, ao tocar no quadro dele */
@@ -296,7 +297,7 @@ body.siga .stage{overflow-y:auto}
 @media (max-width:900px){.cfgoff .cfgtxt{flex-basis:100%}.cfgoff .playbox{width:100%}}
 @media (max-width:480px){
   .playbox{gap:8px}
-  .playbox .sumbtn{padding-left:9px;padding-right:9px;font-size:14px}
+  .playbox .sumbtn{padding-left:9px;padding-right:9px}
 }
 @media (max-width:1100px){.vd{display:none}}
 .playbox{flex-wrap:wrap;justify-content:flex-end}
@@ -354,7 +355,7 @@ body.study #grpMini{display:flex}
 }
 @media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
 :root{--gv-bg:var(--panel);--gv-card:var(--bg);--gv-ink:var(--ink);--gv-mute:var(--muted);--gv-line:var(--line);--gv-pri:var(--accent);--gv-pri-ink:#fff;--gv-foco:#fff}
-/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. ===== */
+/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. ===== */
 .gv-par{flex:none;display:flex}
 .gv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;margin:0;padding:0 13px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
 .gv-btn:first-child{border-radius:10px 0 0 10px}
@@ -394,7 +395,7 @@ body.study #grpMini{display:flex}
 .gv-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media (max-width:480px){.gv-row{flex-wrap:wrap}.gv-row input{flex-basis:100%}.gv-ini{flex:1}}
 /* ===== fim do bloco Gravações ===== */
-/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
 .lt-par{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font-size:15px;font-weight:600;line-height:1;white-space:nowrap}
 .lt-par .lt-op{display:flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:0 11px;color:inherit;font:inherit;cursor:pointer}
 .lt-par .lt-op input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
@@ -416,7 +417,7 @@ body.study #grpMini{display:flex}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
 @media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
-/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-* e o formato .lt-par. Mude nos três juntos. ===== */
+/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-* e o formato .lt-par. Mude nos três juntos. ===== */
 .lt-par .mt-btn{display:flex;align-items:center;gap:7px;border-left:0;border-radius:9px}
 .lt-par.mt.som{border-color:var(--gv-pri);box-shadow:inset 0 0 0 1px var(--gv-pri)}
 .mt-btn b{min-width:3ch;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
@@ -438,7 +439,7 @@ body.study #grpMini{display:flex}
 .mt-num[hidden]{display:none}
 .mt-pan :focus-visible{outline:3px solid var(--gv-foco);outline-offset:-2px}
 /* ===== fim do bloco Metrônomo ===== */
-/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
 button.aj-bt{flex:none;box-sizing:border-box;display:inline-grid;place-items:center;width:34px;height:34px;min-width:0;margin:0;padding:0;border:1px solid var(--gv-line);border-radius:50%;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
 button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .aj-dlg{margin:auto;box-sizing:border-box;width:min(760px,96vw);max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;padding:0 18px 18px;border:1px solid var(--gv-line);border-radius:14px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.5;text-align:left}
@@ -465,7 +466,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 @media (max-width:900px){.playbox{display:contents}.playbox .go{margin-left:auto}}
 /* campos mais estreitos, para a caixa e o botão da Timeline caberem sem tomar altura das respostas */
 .controls{column-gap:9px;padding-left:10px;padding-right:10px}
-.controls .grp{gap:5px}.controls .grp>span{font-size:12px}
+.controls .grp{gap:5px}.controls .grp>span{font-size:.72rem}
 .controls .sel{padding-left:5px;padding-right:3px}
 .controls .step button{width:29px}.controls .seg button{padding-left:7px;padding-right:7px}
 .playbox{gap:8px}.go{gap:8px}
@@ -669,7 +670,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.75 — 30/12/2026">v1.75<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.76 — 31/12/2026">v1.76<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -917,7 +918,7 @@ function exDetail(box,g){
   el.addEventListener('pointerleave',()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')});
 }
 
-/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    "Gravar" abre direto a nova gravação, que pede o nome e a entrada; "Gravações" abre o histórico, com "Nova gravação" dentro.
    "Começar a gravar" grava na hora, até o botão Gravar (que vira "Parar gravação") ser tocado ou o exercício chegar ao fim (fimExercicio). O MIDI traz só as notas: o som vem de uma entrada de áudio, o teclado pelo USB ou o microfone.
    Fica no IndexedDB do aplicativo: {v:2,id,aluno,t,dur (ms),mime,blob,nome,tit,det,res:[{tit,det,txt}],entrada}. nome vazio = automático.
@@ -1275,7 +1276,7 @@ const GV=criaGravacoes({
   antiga:r=>({tit:r.tit,det:r.det,res:r.res?[{tit:r.tit,det:r.det,txt:r.res}]:[],dur:r.dur,entrada:''})
 });
 
-/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    Mostra os marcadores de tempo do exercício e onde cada nota caiu. Só funciona com a caixa "Ativar timeline" marcada:
    desmarcada (o padrão), nada é registrado nem desenhado. Marcada, tudo é guardado mesmo com o painel fechado, até começar outro exercício.
    Dois tipos de exercício:
@@ -1541,7 +1542,7 @@ function criaTimeline(o){
   return api;
 }
 /* ===== fim do bloco Timeline ===== */
-/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    O botão recolhe e expande o quadro, que sempre começa recolhido. o = {bpm(): velocidade em uso, som: a caixa "Som ativado"}.
    compasso(): cliques por compasso, de 1 a 12; o primeiro de cada compasso soa mais agudo e mais forte (com 1, todos soam iguais).
    contagem(): cliques do countdown, de 0 (OFF) a 16; numero(n): mostra o número grande no meio da tela; 0 esconde.
@@ -1578,7 +1579,7 @@ function criaMetronomo(o){
   return {mostra,ciclos:()=>+q(o.ciclos).value||0,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
 }
 /* ===== fim do bloco Metrônomo ===== */
-/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    O que muda de um aplicativo para outro vem em "o":
    app; depoisDe: o botão "?" fica à direita deste elemento; objetivo: [parágrafos]; faz: [itens]; passos: [itens];
    funcoes: [[título, [[nome, texto], ...]], ...]; troca: o campo do Metrônomo que só este aplicativo tem, [nome, texto] ou null; extras: outros campos do Metrônomo só dele;
@@ -2995,6 +2996,8 @@ $('#resetStats').addEventListener('click',e=>{
 });
 if(innerWidth<=640||innerHeight<700)$('#statsBox').open=false;
 addEventListener('resize',()=>{if(st.round||st.view!=='game')renderStage()});
+// a letra chega da internet depois da página: ao chegar, o que é medido por ela se ajusta de novo
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>dispatchEvent(new Event('resize')));
 $('#play').addEventListener('click',playAction);
 // no meio do exercício, o acorde da tela passa a durar o novo número de cliques, contado de quando ele apareceu
 function setBeats(v){
