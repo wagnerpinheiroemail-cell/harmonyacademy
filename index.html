@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.85 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.86 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -683,7 +683,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.85 — 31/12/2026">v1.85<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.86 — 31/12/2026">v1.86<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -993,7 +993,8 @@ let exGroups=[],exSel='';   // exSel: a configuração do exercício escolhido n
 function exListHTML(){
   const by=new Map();
   loadEx().forEach(e=>{const k=JSON.stringify(e.c);by.has(k)?by.get(k).push(e):by.set(k,[e])});
-  exGroups=[...by.values()].sort((a,b)=>b[b.length-1].t-a[a.length-1].t);   // o mais recente primeiro
+  const nome=new Map([...by.values()].map(g=>{const x=exTxt(g[0].c);return [g,x.t+': '+x.d]}));
+  exGroups=[...by.values()].sort((a,b)=>nome.get(a).localeCompare(nome.get(b),'pt-BR',{numeric:true}));   // em ordem alfabética
   if(!exGroups.length)return '';
   return '<h3>Todos os exercícios</h3><div class="exs">'+exGroups.map((g,i)=>{
     const x=exTxt(g[0].c),l=g[g.length-1],p=g[g.length-2],d=p?exPct(l)-exPct(p):0;
@@ -1004,7 +1005,7 @@ function exListHTML(){
 function exMostra(){
   exListHTML();const box=$('#exBox'),sel=$('#sumEx');$('#sumFilter').hidden=!exGroups.length;$('#sumLimpa').replaceChildren();
   if(!exGroups.length){if(box)box.innerHTML='<p>Cada rodada completa de Avaliação ou Siga-me fica salva aqui, para comparar com as próximas iguais.</p>';return}
-  let i=exGroups.findIndex(g=>JSON.stringify(g[0].c)===exSel);if(i<0){i=0;exSel=JSON.stringify(exGroups[0][0].c)}
+  let i=exGroups.findIndex(g=>JSON.stringify(g[0].c)===exSel);if(i<0){i=exGroups.reduce((m,g,k)=>g[g.length-1].t>exGroups[m][exGroups[m].length-1].t?k:m,0);exSel=JSON.stringify(exGroups[i][0].c)}   // ao abrir, o feito por último
   sel.replaceChildren(...exGroups.map((g,k)=>{const x=exTxt(g[0].c);return new Option(x.t+': '+x.d+' ('+g.length+')',k)}));sel.value=i;
   exDetail(box,exGroups[i]);
   $('#sumA').insertAdjacentHTML('beforeend',exListHTML());
