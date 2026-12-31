@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.83 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.84 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -679,7 +679,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.83 — 31/12/2026">v1.83<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.84 — 31/12/2026">v1.84<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -854,6 +854,19 @@ function record(ok,n=1){
   c[ok?0:1]+=n;if(aluno)saveHist();
   if($('#resumo').open&&!$('.exs details[open]'))renderSummary();   // com um exercício aberto, espera a próxima abertura
 }
+// tira das somas por modo e por dia o que veio de exercícios apagados. Uma rodada que passou da meia-noite tem parte no dia anterior
+function histTira(lista){
+  const days=loadHist();
+  lista.forEach(e=>{
+    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let ok=e.ok,bad=e.n-e.ok;
+    [dayKey(d),dayKey(ant)].forEach(k=>{
+      const c=days[k]&&days[k][row];if(!c)return;
+      const a=Math.min(ok,c[0]),b=Math.min(bad,c[1]);c[0]-=a;c[1]-=b;ok-=a;bad-=b;
+      if(!c[0]&&!c[1]){delete days[k][row];if(!Object.keys(days[k]).length)delete days[k]}
+    });
+  });
+  if(aluno)saveHist();
+}
 function renderSummary(){
   const days=loadHist(),keys=Object.keys(days).sort().reverse();
   const sum=(ds,rows)=>ds.reduce((a,d)=>{rows.forEach(r=>{const c=days[d][r];if(c){a[0]+=c[0];a[1]+=c[1]}});return a},[0,0]);
@@ -864,9 +877,13 @@ function renderSummary(){
     return `<td>${ok}</td><td>${bad}</td><td class="${n?p>=80?'g':p>=50?'a':'r':''}">${n?p+'%':'–'}</td>`;
   };
   const head=t=>`<thead><tr><th>${t}</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead>`;
-  $('#sumBody').innerHTML=semUHTML()+(!keys.length?'<p>Ainda não há respostas registradas. O histórico começa na próxima que você der.</p>':
-    `<h3>Exercícios e evolução</h3>${exListHTML()}<h3>Por modo e modalidade</h3><table id="sumModes">${head('Modo')}<tbody>${HIST_ROWS.map(([r,t])=>`<tr><td>${t}</td>${cells(sum(keys,[r]))}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
-    <h3>Por dia</h3><table id="sumDays">${head('Dia')}<tbody>${keys.map(k=>`<tr><td>${k.split('-').reverse().join('/')}</td>${cells(sum([k],all))}</tr>`).join('')}</tbody></table>`);
+  $('#sumBody').innerHTML=semUHTML()+(!keys.length&&!loadEx().length?'<p>Ainda não há respostas registradas. O histórico começa na próxima que você der.</p>':
+    `<h3>Exercícios e evolução</h3>${exListHTML()}`+(!keys.length?'':`<h3>Por modo e modalidade</h3><table id="sumModes">${head('Modo')}<tbody>${HIST_ROWS.map(([r,t])=>`<tr><td>${t}</td>${cells(sum(keys,[r]))}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
+    <h3>Por dia</h3><table id="sumDays">${head('Dia')}<tbody>${keys.map(k=>`<tr><td>${k.split('-').reverse().join('/')}</td>${cells(sum([k],all))}</tr>`).join('')}</tbody></table>`));
+  // as somas também contam o Estudo e as rodadas interrompidas, que não aparecem na lista de exercícios
+  if(keys.length)$('#sumBody').append(limpaEx(0,()=>{
+    loadHist();if(aluno){hist.alunos[aluno]={};saveHist()}else histMem={};
+    renderSummary();$('#sumClose').focus()},'Limpar estas duas tabelas','Apagar os totais por modo e por dia? Os exercícios da lista acima ficam.'));
 }
 const semUHTML=()=>aluno?'':`<p class="semu"><span>Você está sem usuário: estes resultados somem ao fechar a página. ${antigos()?'Há resultados salvos antes neste aparelho, e você pode trazê-los ao criar um usuário.':'Para guardar os próximos, crie um usuário.'}</span><button type="button" class="sumbtn" data-novo>Criar usuário</button></p>`;
 
@@ -935,11 +952,11 @@ function exListHTML(){
   }).join('')+'</div>';
 }
 // "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
-function limpaEx(n,apaga){
+function limpaEx(n,apaga,rot='Limpar este exercício',perg='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício?'){
   const d=document.createElement('div');d.className='limpar';
   const bt=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className='sumbtn'+c;b.textContent=t;b.addEventListener('click',f);return b;};
-  const ini=()=>d.replaceChildren(bt('Limpar este exercício','',pede));
-  const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
+  const ini=()=>d.replaceChildren(bt(rot,'',pede));
+  const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent=perg+' Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
   ini();return d;
 }
 // evolução de um exercício: percentual por tentativa, da mais antiga para a mais nova, e a tabela com os números
@@ -948,8 +965,8 @@ function exDetail(box,g){
   const rows=g.slice().reverse();
   box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
     +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>`;
-  box.prepend(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Os totais por modo e por dia não mudam
-    const k=JSON.stringify(g[0].c);exMem[aluno]=loadEx().filter(e=>JSON.stringify(e.c)!==k);
+  box.prepend(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Sai também dos totais por modo e por dia
+    const k=JSON.stringify(g[0].c),l=loadEx(),sai=e=>JSON.stringify(e.c)===k;histTira(l.filter(sai));exMem[aluno]=l.filter(e=>!sai(e));
     if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
     renderSummary();($('.exs summary')||$('#sumClose')).focus()}));
   const el=box.querySelector('.evo');if(!el)return;
@@ -1731,7 +1748,7 @@ criaAjuda({
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela. O Siga-me também tem OFF e AUTO: a sequência espera por você, em vez de andar no tempo.'],
-  resultados:['Resumo','Acertos e erros por modo e por dia, e a evolução de cada exercício repetido com as mesmas opções. Só as rodadas completas entram na comparação. Abra um exercício e toque em Limpar este exercício para apagar só os resultados dele. Os totais por modo e por dia não mudam.'],
+  resultados:['Resumo','Acertos e erros por modo e por dia, e a evolução de cada exercício repetido com as mesmas opções. Só as rodadas completas entram na comparação. Abra um exercício e toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda o Estudo e as rodadas interrompidas, e têm um botão próprio para limpar.'],
   semMidi:'Dá para estudar normalmente. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. No Siga-me, a precisão não é medida.'
 });
 
