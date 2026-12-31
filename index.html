@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.61 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.65 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -154,17 +154,23 @@ body.study #grpB{display:flex}
 .resumo::backdrop{background:#000a}
 /* Estudo: o acorde ampliado, ao tocar no quadro dele */
 .blk .chip{cursor:pointer}
+.chip small.iv{color:#f0b84a}
 .blk .chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .acg{width:min(980px,96vw);max-width:none;max-height:96vh;text-align:center}
 .acg .nav button{white-space:nowrap}
 .acg header{text-align:left}
 .acg .acn{margin:clamp(4px,2vh,18px) 0 clamp(8px,2.5vh,22px);font-size:clamp(56px,min(16vw,17vh),150px);font-weight:800;line-height:1.05;color:var(--ink)}
 .acg .sgnow{display:block}
+.acg .invs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.acg .invs button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+@media (max-width:480px){.acg .invs button{padding:6px 9px;font-size:13px}}
+@media (max-height:700px){.acg .invs button{padding:6px 14px}.acg .invs{margin-top:4px}}
+.acg .invs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .acg .sgnow .skeys{height:clamp(110px,32vh,300px);max-height:none;min-height:0;margin:0 auto}
 .acg .sgnow .skeys .sk{font-size:clamp(11px,2.4vw,24px)}
 .acg .sgnow .skeys .skb{font-size:clamp(9px,1.8vw,18px)}
 .acg .sgnow .skeys .fg{font-size:inherit}
-.acg .notas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:clamp(10px,2.5vh,20px)}
+.acg .notas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:clamp(8px,1.6vh,18px)}
 .acg .notas span{min-width:92px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .acg .notas b{display:block;font-size:24px;line-height:1.2}
 .acg .notas small{color:var(--muted);font-size:13px}
@@ -511,6 +517,8 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
       <option value="pentM">Pentatônica maior</option>
       <option value="pentm">Pentatônica menor</option>
       <option value="blues">Blues</option>
+      <option value="bluesM">Blues maior</option>
+      <option value="bluesm">Blues menor</option>
     </select>
   </div>
   <div class="grp" id="grpOct" title="Quantas oitavas da escala tocar em cada pergunta"><span>Oitavas</span>
@@ -533,8 +541,14 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
       <option value="classica">Clássica (menor natural)</option>
     </select>
   </div>
-  <div class="grp" id="grpInv" title="Qual nota do acorde fica mais grave: vale para os mini teclados do Estudo e para o que você toca no teclado MIDI. Em Livre, vale qualquer inversão"><span>Encadeamento</span>
-    <select class="sel" id="selInv" aria-label="Encadeamento" autocomplete="off">
+  <div class="grp" id="grpEnc" title="Cada acorde na inversão mais próxima do anterior: as notas em comum ficam e as outras andam o mínimo"><span>Encadeamento</span>
+    <select class="sel" id="selEnc" aria-label="Encadeamento" autocomplete="off">
+      <option value="0">Não</option>
+      <option value="1">Sim</option>
+    </select>
+  </div>
+  <div class="grp" id="grpInv" title="Qual nota do acorde fica mais grave: vale para os mini teclados do Estudo e para o que você toca no teclado MIDI. Em Livre, vale qualquer inversão"><span>Inversão</span>
+    <select class="sel" id="selInv" aria-label="Inversão" autocomplete="off">
       <option value="0">Root</option>
       <option value="1">1ª inversão</option>
       <option value="2">2ª inversão</option>
@@ -553,7 +567,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
       <option value="ambas">Ambas</option>
     </select>
   </div>
-  <div class="grp" id="grpLeft" title="O que a mão esquerda toca nos acordes; a direita toca o acorde completo, no encadeamento escolhido"><span>Mão esquerda</span>
+  <div class="grp" id="grpLeft" title="O que a mão esquerda toca nos acordes; a direita toca o acorde completo, na inversão escolhida"><span>Mão esquerda</span>
     <select class="sel" id="selLeft" aria-label="Mão esquerda" autocomplete="off">
       <option value="acorde">Acorde completo</option>
       <option value="oitavas">Baixo em duas oitavas</option>
@@ -646,7 +660,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.61 — 30/12/2026">v1.61<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.65 — 30/12/2026">v1.65<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -655,6 +669,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 </dialog>
 <dialog class="resumo acg" id="acDlg" aria-labelledby="acTit">
   <header><h2 id="acTit"></h2><button class="sumbtn" id="acFecha">Fechar</button></header>
+  <div class="invs" id="acInvs" role="group" aria-label="Inversão do acorde"></div>
   <div id="acBody"></div>
   <div class="nav"><button class="sumbtn" id="acAnt">‹ Anterior</button><span id="acInv"></span><button class="sumbtn" id="acProx">Próximo ›</button></div>
 </dialog>
@@ -678,7 +693,7 @@ const SCALE={maior:[0,2,4,5,7,9,11],nat:[0,2,3,5,7,8,10],harm:[0,2,3,5,7,8,11],m
 // escalas de 5 e 6 notas: só na modalidade Escalas (não formam campo harmônico) e sempre a partir da tônica.
 // l = letra de cada nota, contada da tônica; n = nome de cada grau
 const CURTAS={pentM:{l:[0,1,2,4,5],n:['1','2','3','5','6']},pentm:{l:[0,2,3,4,6],n:['1','♭3','4','5','♭7']},blues:{l:[0,2,3,4,4,6],n:['1','♭3','4','♭5','5','♭7']}};
-const MODE_CAP={maior:'Maior',nat:'Menor natural',harm:'Menor harmônica',mel:'Menor melódica',pentM:'Pentatônica maior',pentm:'Pentatônica menor',blues:'Blues'};
+const MODE_CAP={maior:'Maior',nat:'Menor natural',harm:'Menor harmônica',mel:'Menor melódica',pentM:'Pentatônica maior',pentm:'Pentatônica menor',blues:'Blues',bluesM:'Blues maior',bluesm:'Blues menor'};
 const SOLFA={C:'Dó',D:'Ré',E:'Mi',F:'Fá',G:'Sol',A:'Lá',B:'Si'};
 const solfa=n=>SOLFA[n[0]]+n.slice(1);
 // grafia do tom: [índice da letra, acidente]
@@ -712,15 +727,22 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 const isChords=()=>st.game!=='escala',isProg=()=>st.game==='prog';
 const prog=()=>PROGS[st.prog],isBlues=()=>isProg()&&prog().blues;
-const chordType=()=>isBlues()?'tet':st.type;
-const fieldDegs=()=>isProg()?prog().g.map((_,i)=>i):ORDERS[st.order];   // índices dos acordes mostrados e pedidos, na ordem da tela
+// Blues na modalidade Acordes: só os acordes que o estilo usa (I, IV, V e, no menor, VI), sempre com sétima. A lista de acordes do campo
+// continua indexada pelo grau, com lugares vazios: para percorrê-la, use acordesDe(campo)
+const BLUES={bluesM:[0,3,4],bluesm:[0,3,4,5]},campoBlues=()=>st.game==='acordes'&&!!BLUES[st.mode];
+const temGrau=d=>!campoBlues()||BLUES[st.mode].includes(d),acordesDe=f=>f.chords.filter(Boolean);
+// Encadeamento, nas progressões e, no Estudo e no Siga-me, no campo de cada tom: a inversão escolhida é a do primeiro acorde, e a dos outros sai do
+// caminho mais curto (encadeia). Precisa de uma ordem fixa: em Acordes, a Ordem não pode ser Aleatória, e a tela mostra os acordes na ordem em que são pedidos
+const encPode=()=>isProg()||st.game==='acordes'&&st.view!=='game',encOn=()=>st.enc&&encPode(),invIni=()=>encOn()?Math.max(0,st.inv):st.inv;
+const chordType=()=>isBlues()||campoBlues()?'tet':st.type;
+const fieldDegs=()=>isProg()?prog().g.map((_,i)=>i):(encOn()&&ORDERS[ordem()]||ORDERS[st.order]).filter(temGrau);   // índices dos acordes mostrados e pedidos, na ordem da tela
 // Ordem: false (aleatória), true (na ordem da tela), 'quartas' ou 'quintas'; o Estudo (st.seq) e o Siga-me (st.sigaSeq) têm cada um a sua
 const ordem=()=>st.view==='siga'?st.sigaSeq:st.seq;
-const pedeDegs=()=>!isProg()&&ORDERS[ordem()]||fieldDegs();                // graus na ordem em que são pedidos
+const pedeDegs=()=>!isProg()&&ORDERS[ordem()]?.filter(temGrau)||fieldDegs();                // graus na ordem em que são pedidos
 // tons na ordem em que são pedidos: do mais grave ao mais agudo ou, nos ciclos, também por 4ªs ou 5ªs, a partir de Dó
 const pedeTons=()=>{const k=st.game!=='acordes'?1:{quartas:5,quintas:7}[ordem()]||1;return st.tones.slice().sort((a,b)=>a*k%12-b*k%12)};
 const seqOn=()=>isProg()||!!st.seq;                                        // a progressão é sempre pedida em sequência
@@ -807,7 +829,7 @@ function exConfig(){
   const c={m:st.view,g:st.game,to:st.tones.slice().sort((a,b)=>a-b)},esc=st.game==='escala';
   if(isProg())c.p=prog().m+':'+prog().g.join(' ');else c.e=st.mode;
   if(esc)Object.assign(c,{h:st.side,o:st.octs,s:st.dir},st.mode==='mel'&&st.dir!=='asc'?{f:st.fall}:{});
-  else Object.assign(c,{t:chordType(),i:st.inv,h:st.hands},st.hands===2?{l:st.left}:{});
+  else Object.assign(c,{t:chordType(),i:invIni(),...(encOn()?{en:1}:{}),h:st.hands},st.hands===2?{l:st.left}:{});
   if(st.view==='game')Object.assign(c,{q:st.qSess},st.game==='acordes'?{n:st.n}:{});
   else if(st.view==='siga')Object.assign(c,{b:bts(),bp:st.bpm,cy:MT.ciclos(),k:st.click},st.game==='acordes'?{a:!st.sigaSeq?'aleatoria':st.sigaSeq===true?st.order:'ciclo '+st.sigaSeq}:{});
   return c;
@@ -834,12 +856,12 @@ function exCompare(x){
 const trocaTxt=(b,esc)=>`${esc?'nota':'acorde'} a cada ${b===1?'clique':b+' cliques'}`;
 // descrição da configuração (no Siga-me, os exercícios antigos têm c.iv e c.d no lugar de cliques e ciclos). O tom é escrito sempre na mesma grafia, qualquer que seja a opção em Acidentes
 function exTxt(c){
-  const esc=c.g==='escala',p=c.p&&PROGS.find(x=>x.m+':'+x.g.join(' ')===c.p),minor=p?p.m==='menor'||p.m==='bluesm':!['maior','pentM'].includes(c.e);
+  const esc=c.g==='escala',p=c.p&&PROGS.find(x=>x.m+':'+x.g.join(' ')===c.p),minor=p?p.m==='menor'||p.m==='bluesm':!['maior','pentM','bluesM'].includes(c.e);
   const tom=t=>{const [l,a]=(minor?TONIC_MIN:TONIC_MAJ)[t]||[0,0];return SOLFA[LETTERS[l]]+acc(a)};
   const d=[c.to.length===12?'Todos os tons':c.to.map(tom).join(', '),
     p?p.txt+(p.blues?'':p.m==='menor'?', menor':', maior'):MODE_CAP[c.e]];
   if(esc)d.push({dir:'mão direita',esq:'mão esquerda',ambas:'duas mãos'}[c.h],c.o===1?'1 oitava':c.o+' oitavas',{asc:'subindo',desc:'descendo',ambas:'subindo e descendo'}[c.s],c.f==='classica'&&'descida clássica');
-  else d.push(!(p&&p.blues)&&(c.t==='tri'?'tríades':'tétrades'),c.i<0?'livre':INV[c.i],c.h===2?'duas mãos ('+{acorde:'acorde completo',oitavas:'baixo em duas oitavas',quinta:'baixo 1 5 8'}[c.l]+')':'uma mão');
+  else d.push(!(p&&p.blues)&&(c.t==='tri'?'tríades':'tétrades'),c.en?'encadeado, começando em '+INV[c.i]:c.i<0?'livre':INV[c.i],c.h===2?'duas mãos ('+{acorde:'acorde completo',oitavas:'baixo em duas oitavas',quinta:'baixo 1 5 8'}[c.l]+')':'uma mão');
   if(c.m==='game')d.push(c.n&&c.n+' possibilidades',c.q+(c.q===1?' pergunta':' perguntas'));
   else if(c.m==='siga')d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória','ciclo quartas':'ciclo de 4ªs','ciclo quintas':'ciclo de 5ªs'}[c.a],...(c.b?[trocaTxt(c.b,esc),c.bp+' BPM',c.cy?c.cy+(c.cy===1?' ciclo':' ciclos'):'sem parar']:[secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min']),!c.k&&'sem click');
   if(c.x)d.push('opções trocadas no meio');
@@ -1617,17 +1639,19 @@ criaAjuda({
     ['O que estudar',[
       ['Tons','O teclado do alto da tela. Toque em uma tecla para incluir ou tirar o tom.'],
       ['Tipo','Tríades, com três notas, ou tétrades, com quatro.'],
-      ['Campo Harmônico ou Escala','A escala de origem. Em Acordes: maior, menor natural, menor harmônica e menor melódica. Em Escalas, também as pentatônicas e a blues.'],
+      ['Campo Harmônico ou Escala','A escala de origem. Em Acordes: maior, menor natural, menor harmônica, menor melódica e os acordes de blues. Em Escalas, também as pentatônicas e a blues.'],
+      ['Blues','Em Acordes, Blues maior tem I7, IV7 e V7, e Blues menor tem Im7, IVm7, V7 e VI7, sempre com sétima. Os 12 compassos ficam em Progressões.'],
       ['Progressão','A sequência de acordes a treinar.'],
       ['Oitavas, Sentido e Descida','Só em Escalas: o tamanho, se sobe, desce ou os dois, e como a menor melódica desce.']]],
     ['Como tocar',[
-      ['Encadeamento','A nota mais grave do acorde: a fundamental (Root) ou a 1ª, 2ª ou 3ª inversão. Em Livre, vale qualquer uma.'],
+      ['Encadeamento','Em Progressões e, no Estudo e no Siga-me, também em Acordes, com a Ordem em sequência ou nos ciclos de 4ªs e 5ªs. Cada acorde vem na inversão mais próxima do anterior: as notas em comum ficam e as outras andam o mínimo. Você escolhe a inversão do primeiro acorde, e o aplicativo confere a nota mais grave dos outros. No Estudo, toque em um acorde para ver o caminho de cada nota.'],
+      ['Inversão','A nota mais grave do acorde: a fundamental (Root) ou a 1ª, 2ª ou 3ª inversão. Em Livre, vale qualquer uma.'],
       ['Mãos','Uma ou duas mãos. Em Escalas, direita, esquerda ou ambas.'],
       ['Mão esquerda','Com duas mãos: acorde completo, baixo em duas oitavas ou baixo 1 5 8.']]],
     ['O que aparece na tela',[
       ['Exibição','A ordem dos acordes na tela: a da escala, em 4ªs ou em 5ªs.'],
       ['Ordem','A ordem em que os acordes são pedidos: aleatória, em sequência ou pelos ciclos de 4ªs e de 5ªs.'],
-      ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Anterior e Próximo passam pelos outros acordes do tom.'],
+      ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
       ['Exibir teclado','Mostra ou esconde o desenho do teclado com as notas.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
       ['Recolher e Expandir','Esconde os campos para sobrar mais espaço.']]],
@@ -1758,18 +1782,51 @@ function spell(name,pc,flat){
 
 // progressão no tom: os mesmos campos de buildField, com um acorde por posição (deg = posição; g = grau, de 0 a 6)
 const KEY_OF=Object.fromEntries([...Object.entries(TRI),...Object.entries(TET)].map(([k,suf])=>[suf,k]));
-function progField(tone){
-  const p=prog(),[tl,ta]=(/menor|bluesm/.test(p.m)?TONIC_MIN:TONIC_MAJ)[tone],flat=ta<0||(tl===3&&ta===0);
+function progField(tone,p=prog()){
+  const [tl,ta]=(/menor|bluesm/.test(p.m)?TONIC_MIN:TONIC_MAJ)[tone],flat=ta<0||(tl===3&&ta===0);
   const name=(semi,l)=>{const pc=(tone+semi)%12,k=(tl+l)%7;let v=((pc-LPC[k])%12+12)%12;if(v>6)v-=12;return spell(LETTERS[k]+acc(v),pc,flat)};
   const chords=p.g.map((r,i)=>{
     const [semi,l,tri,tet]=ACORDES[p.m][r],suf=chordType()==='tri'?tri:tet,key=KEY_OF[suf];
     return {deg:i,g:l,root:name(semi,l),rootPc:(tone+semi)%12,key,suf,minor:key.split(',')[1]==='3',roman:r.replace('m','')+suf};
   });
+  if(isProg()&&encOn())encadeia(chords);
   return {chords,names:chords.map(c=>c.root),pcs:chords.map(c=>c.rootPc),tonicName:name(0,0),flat};
 }
+/* Condução de vozes: cada acorde ganha v (teclas, da mais grave à mais aguda) e inv (inversão). Entre todas as inversões, perto do acorde anterior,
+   fica a que move as notas menos semitons no total; empate: a de menor salto e, depois, a mais perto do começo. Longe do começo, custa um pouco mais,
+   para a mão não fugir em progressões longas */
+function encadeia(chords){
+  const media=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  let ant=null,ini=0;
+  chords.forEach(c=>{
+    if(!ant){c.inv=invIni();c.v=voicing(c,c.inv);ant=c.v;ini=media(ant);return}
+    let melhor=null;
+    for(let k=0;k<ant.length;k++){
+      const b=voicing(c,k);
+      for(let o=-36;o<=36;o+=12){
+        const v=b.map(n=>n+o),d=v.map((n,i)=>Math.abs(n-ant[i])),longe=Math.abs(media(v)-ini);
+        const nota=[d.reduce((x,y)=>x+y,0)+2*Math.max(0,longe-6),Math.max(...d),longe];
+        const i=melhor?nota.findIndex((x,j)=>Math.abs(x-melhor.nota[j])>1e-9):0;
+        if(!melhor||(i>=0&&nota[i]<melhor.nota[i]))melhor={nota,v,inv:k};
+      }
+    }
+    c.v=melhor.v;c.inv=melhor.inv;ant=c.v;
+  });
+  const sobe=-12*Math.floor(Math.min(...chords.map(c=>c.v[0]))/12);   // a nota mais grave de todas fica na 1ª oitava
+  chords.forEach(c=>{c.v=c.v.map(n=>n+sobe)});
+  // duas mãos: a direita sobe o mesmo tanto em todos, para o caminho continuar visível
+  if(st.hands===2){const up=Math.max(...chords.map(c=>{const a=bothHands(c);return a[a.length-1]-c.v[c.v.length-1]}));chords.forEach(c=>{c.up=up})}
+}
+const invCurta=c=>c.inv===undefined?'':c.inv?c.inv+'ª inv.':'Root';
 
 function buildField(tone,mode=st.mode){
   if(isProg())return progField(tone);
+  if(BLUES[mode]){
+    const f=progField(tone,{m:mode,g:['I','IV','V','VI'].filter(r=>ACORDES[mode][r])}),chords=[],names=[],pcs=[];
+    f.chords.forEach(c=>{chords[c.g]={...c,deg:c.g};names[c.g]=c.root;pcs[c.g]=c.rootPc});
+    if(encOn())encadeia(fieldDegs().map(d=>chords[d]));
+    return {...f,chords,names,pcs};
+  }
   const [tl,ta]=(['maior','pentM'].includes(mode)?TONIC_MAJ:TONIC_MIN)[tone];
   const flat=ta<0||(tl===3&&ta===0);
   const S=SCALE[mode], size=st.type==='tri'?3:4, Q=st.type==='tri'?TRI:TET;
@@ -1786,6 +1843,7 @@ function buildField(tone,mode=st.mode){
     const key=ints.join(',');
     chords.push({deg:d,root:names[d],rootPc:pcs[d],key,suf:Q[key]??'?',minor:ints[1]===3,roman:ROMAN[d]+(Q[key]??'?')});
   }
+  if(encOn())encadeia(fieldDegs().map(d=>chords[d]));
   return {chords,Q,names,pcs,tonicName:names[0],flat};
 }
 const chordHTML=c=>`<span class="r">${c.root}</span><span class="s">${c.suf}</span>`;
@@ -1829,7 +1887,8 @@ function pickTarget(){
   let cand=[];
   st.tones.forEach(t=>{
     const f=buildField(t);
-    for(let d=0;d<(CURTAS[st.mode]||isProg()?1:7);d++){
+    for(let d=0;d<(scale&&(CURTAS[st.mode]||isProg())?1:7);d++){
+      if(!temGrau(d))continue;
       const id=scale?t+'.'+d:f.chords[d].rootPc+'|'+f.chords[d].key;
       cand.push({t,d,id,keys:scale?id:keysOf(f.chords[d])});
     }
@@ -1895,7 +1954,7 @@ function newRound(){
   while(dis.length<st.n-1&&tries++<3000){
     let o;
     // metade do próprio campo; metade o mesmo grau em outros tons
-    if(Math.random()<.5){o=f.chords[rand(7)];if(o.deg===deg)continue;o={...o,src:[tone,o.deg]}}
+    if(Math.random()<.5){o=f.chords[rand(7)];if(!o||o.deg===deg)continue;o={...o,src:[tone,o.deg]}}
     else{let t2;do{t2=rand(12)}while(t2===tone);o={...buildField(t2).chords[deg],src:[t2,deg]}}
     const id=o.rootPc+'|'+o.key;
     if(taken.has(keysOf(o))||(tries<1500&&avoid.has(keysOf(o))))continue;   // nem na mesma pergunta aparecem dois enarmônicos
@@ -1988,21 +2047,25 @@ function updateControls(){
   $('#selProg').value=st.prog;
   $('#selGame').value=st.game;
   $('#grpInv').style.display=st.game==='escala'?'none':'';
-  $('#grpType').style.display=st.game==='escala'||isBlues()?'none':'';   // o blues é sempre com sétima
+  $('#grpType').style.display=st.game==='escala'||isBlues()||campoBlues()?'none':'';   // o blues é sempre com sétima
   $('#grpN').style.display=st.game!=='acordes'?'none':'';                                  // na Avaliação, escalas e progressões são tocadas, sem opções
   $('#grpMode').style.display=isProg()?'none':'';
   const nomeEsc=st.game==='acordes'?'Campo Harmônico':'Escala';$('#grpMode>span').textContent=nomeEsc;$('#selMode').setAttribute('aria-label',nomeEsc);
   $('#selHands').style.display=st.game==='escala'?'none':'';
   $('#grpS').style.display=st.game==='escala'&&st.view!=='siga'?'none':'';
-  $('#grpOrder').style.display=st.game==='acordes'?'':'none';
+  $('#grpOrder').style.display=st.game==='acordes'&&!(encOn()&&ORDERS[ordem()])?'':'none';   // encadeado num ciclo, a tela já segue a ordem dele
   $('#selSide').style.display=st.game==='escala'?'':'none';
   $('#selSide').value=st.side;
   $('#grpMini').style.display=st.game==='escala'&&st.view!=='siga'?'none':'';
   $('#grpSeq').style.display=st.view!=='game'&&st.game==='acordes'?'':'none';
   $('#selSeq').value=ORDERS[ordem()]?ordem():ordem()?1:0;
   const i3=$('#selInv').options[3];i3.hidden=i3.disabled=chordType()!=='tet'; // tríade não tem 3ª inversão
-  document.querySelectorAll('#selMode option').forEach(o=>{if(CURTAS[o.value])o.hidden=o.disabled=st.game!=='escala'});
-  $('#selInv').value=st.inv;
+  document.querySelectorAll('#selMode option').forEach(o=>{if(CURTAS[o.value])o.hidden=o.disabled=st.game!=='escala';if(BLUES[o.value])o.hidden=o.disabled=st.game==='escala'});
+  $('#grpEnc').style.display=encPode()?'':'none';$('#selEnc').value=st.enc?1:0;
+  const nomeInv=encOn()?'Inversão inicial':'Inversão',livre=$('#selInv').options[4];
+  $('#grpInv>span').textContent=nomeInv;$('#selInv').setAttribute('aria-label',nomeInv);livre.hidden=livre.disabled=encOn();
+  const alea=$('#selSeq').options[0];alea.hidden=alea.disabled=encOn();
+  $('#selInv').value=invIni();
   $('#selHands').value=st.hands;
   $('#selLeft').value=st.left;
   $('#selOct').value=st.octs;
@@ -2029,7 +2092,7 @@ function updateControls(){
   $('#sOk').textContent=st.score+'/'+st.total;
   $('#sStreak').textContent=st.streak;
   $('#sAvg').textContent=st.total?(st.totalMs/st.total/1000).toFixed(1).replace('.',',')+' s':'–';
-  const ready=st.tones.length>0&&(st.game==='escala'||st.type)&&st.mode;
+  const ready=st.tones.length>0&&(st.game==='escala'||chordType())&&st.mode;
   const p=$('#play');
   const r=st.round;
   p.disabled=!ready||(st.view==='game'&&r&&!r.answered);
@@ -2042,7 +2105,7 @@ function updateControls(){
 
 function degHTML(c,r,hide){
   return '<span class="deg'+(hide?' hid':'')+'">'+r.all.map(f=>{
-    const m=f.chords.find(x=>x.rootPc===c.rootPc&&x.key===c.key);
+    const m=acordesDe(f).find(x=>x.rootPc===c.rootPc&&x.key===c.key);
     const lab=f.tonicName+': ';
     return m?`<span class="in">${lab}<b>${m.roman}</b></span>`:`<span>${lab}—</span>`;
   }).join('')+'</span>';
@@ -2065,7 +2128,7 @@ function barraCic(){
   $('#cyc').hidden=!n;$('#cyc i').style.width=n?Math.min(100,Math.max(0,x)/n*100)+'%':'0';
 }
 // Ciclos do Estudo: um ciclo tem todos os acordes (ou as escalas) dos tons marcados, uma vez cada. st.feitos: quantos já saíram
-const cicLen=()=>st.tones.length*(isProg()?fieldDegs().length:st.game==='escala'&&CURTAS[st.mode]?1:7);
+const cicLen=()=>st.tones.length*(isChords()?fieldDegs().length:CURTAS[st.mode]?1:7);
 const cicFim=()=>MT.ciclos()>0&&st.feitos>=MT.ciclos()*cicLen();
 function contaLit(){const p=st.lit;if(st.playing&&st.midi.ok&&p&&!p.ok){st.tally.tot++;if(p.tried)record(false)}}   // trocou sem acertar; no histórico, só é erro se o usuário tentou
 function estudoFim(){
@@ -2160,7 +2223,7 @@ function playAction(){
 function renderStudy(){
   const s=$('#stage'),esc=st.game==='escala';
   if(esc&&st.round){renderScaleRound(st.round);return}
-  const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(!esc&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?(isChords()?'Escolha o campo harmônico.':'Escolha a escala.'):esc?'Tudo pronto. Clique em Iniciar.':'';
+  const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(!esc&&!chordType())?'Escolha tríades ou tétrades.':!st.mode?(isChords()?'Escolha o campo harmônico.':'Escolha a escala.'):esc?'Tudo pronto. Clique em Iniciar.':'';
   if(msg){s.innerHTML=`<p class="hint">${msg}</p>`;return}
   const tones=st.tones.slice().sort((a,b)=>a-b);
   const n=tones.length,wide=innerWidth>=700;
@@ -2168,11 +2231,11 @@ function renderStudy(){
   let h=`<div class="studyGrid" style="--cols:${cols};--rows:${rows}${barsCls()?';--blkh:420px':''}">`;
   tones.forEach(t=>{
     const f=buildField(t);
-    const items=f.chords;
+    const items=f.chords;   // indexado pelo grau
     const absOf=x=>st.hands===2?bothHands(x):voicing(x);
-    const oct=Math.max(...items.map(x=>Math.floor(Math.max(...absOf(x))/12)+1));
+    const oct=Math.max(...acordesDe(f).map(x=>Math.floor(Math.max(...absOf(x))/12)+1));
     h+=`<section class="blk${st.mini?' withkeys':''}"><h3>${keyTxt(f)}</h3><div class="field${barsCls()}">`;
-    fieldDegs().map(d=>items[d]).forEach((x,i)=>{h+=`<div role="button" tabindex="0" title="Ver o acorde ampliado" data-ac="${t}.${i}" class="chip${st.lit&&st.lit.tone===t&&st.lit.deg===x.deg?' lit'+(st.lit.ok?' ok':''):st.seqOk.has(t+'.'+x.deg)?' done':''}${st.ident&&st.ident.some(i=>i.tone===t&&i.deg===x.deg)?' ident':''}"><small>${x.roman}</small><strong>${chordText(x)}</strong>${st.mini?miniKeys(absOf(x),x.rootPc,oct):''}</div>`});
+    fieldDegs().map(d=>items[d]).forEach((x,i)=>{h+=`<div role="button" tabindex="0" title="Ver o acorde ampliado" data-ac="${t}.${i}" class="chip${st.lit&&st.lit.tone===t&&st.lit.deg===x.deg?' lit'+(st.lit.ok?' ok':''):st.seqOk.has(t+'.'+x.deg)?' done':''}${st.ident&&st.ident.some(i=>i.tone===t&&i.deg===x.deg)?' ident':''}"><small>${x.roman}</small><strong>${chordText(x)}</strong>${x.v?`<small class="iv">${invCurta(x)}</small>`:''}${st.mini?miniKeys(absOf(x),x.rootPc,oct):''}</div>`});
     h+='</div></section>';
   });
   h+='</div>';
@@ -2181,38 +2244,50 @@ function renderStudy(){
   fitStudy();
 }
 
-/* Acorde ampliado: ac={t: tom, i: lugar no campo, na ordem da tela}. O exercício em andamento continua por trás */
+/* Acorde ampliado: ac={t: tom, i: lugar no campo, na ordem da tela, inv: inversão mostrada}. A inversão da janela começa na da tela e não muda o exercício. O exercício em andamento continua por trás */
 const AC_IV={0:'Fundamental',3:'3ª menor',4:'3ª maior',6:'5ª diminuta',7:'5ª justa',8:'5ª aumentada',9:'7ª diminuta',10:'7ª menor',11:'7ª maior'};
 let ac=null;
-function acMostra(t,i){
-  const f=buildField(t),ds=fieldDegs(),n=ds.length;i=(i+n)%n;ac={t,i};
-  const c=f.chords[ds[i]],l=LETTERS.indexOf(c.root[0]),ints=c.key.split(',').map(Number);
+function acMostra(t,i,inv){
+  const f=buildField(t),ds=fieldDegs(),n=ds.length;i=(i+n)%n;
+  const c=f.chords[ds[i]],ints=c.key.split(',').map(Number);
+  inv??=c.inv??Math.max(0,st.inv);
+  if(inv>=ints.length)inv=0;
+  ac={t,i,inv};
   // cada nota do acorde pula uma letra: 1, 3, 5 e 7
-  const nota=new Map(ints.map((iv,k)=>{const pc=(c.rootPc+iv)%12,L=(l+2*k)%7;let v=((pc-LPC[L])%12+12)%12;if(v>6)v-=12;return [pc,{n:k?spell(LETTERS[L]+acc(v),pc,f.flat):c.root,iv}]}));
-  const abs=st.hands===2?bothHands(c):voicing(c),oct=Math.floor(Math.max(...abs)/12)+1;
+  const notasDe=c=>{const l=LETTERS.indexOf(c.root[0]);return new Map(c.key.split(',').map(Number).map((iv,k)=>{const pc=(c.rootPc+iv)%12,L=(l+2*k)%7;let v=((pc-LPC[L])%12+12)%12;if(v>6)v-=12;return [pc,{n:k?spell(LETTERS[L]+acc(v),pc,f.flat):c.root,iv}]}))},nota=notasDe(c);
+  // o teclado tem o tamanho da inversão mais larga, para não mudar de uma para outra
+  const absDe=k=>st.hands===2?bothHands(c,k):voicing(c,k),abs=absDe(inv),oct=Math.max(...ints.map((_,k)=>Math.floor(Math.max(...absDe(k))/12)+1));
   $('#acTit').textContent=`${c.roman} em ${keyTxt(f)}`;
   $('#acBody').innerHTML=`<div class="acn">${chordText(c)}</div><div class="sgnow">${sigaTeclado(new Map(abs.map(x=>[x,{t:nota.get(x%12).n,root:x%12===c.rootPc}])),oct)}</div><div class="notas">${
-    voicing(c).map(x=>nota.get(x%12)).map(x=>`<span${x.iv?'':' class="f"'}><b>${x.n}</b><small>${AC_IV[x.iv]||''}</small></span>`).join('')}</div>`;
-  $('#acInv').textContent=(st.inv>0&&st.inv<ints.length?INV[st.inv]:'Posição fundamental')+(st.hands===2?', duas mãos':'');
+    voicing(c,inv).map(x=>nota.get(x%12)).map(x=>`<span${x.iv?'':' class="f"'}><b>${x.n}</b><small>${AC_IV[x.iv]||''}</small></span>`).join('')}</div>`;
+  const bx=$('#acInvs');
+  if(bx.children.length!==ints.length)bx.innerHTML=ints.map((_,k)=>`<button type="button" data-inv="${k}">${INV[k]}</button>`).join('');
+  [...bx.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===inv));
+  if(c.v&&inv===c.inv&&i){   // encadeamento: o caminho de cada nota desde o acorde anterior
+    const a=f.chords[ds[i-1]],na=notasDe(a),m=c.v.map((n,k)=>[n===a.v[k],na.get(a.v[k]%12).n,nota.get(n%12).n]);
+    $('#acInv').textContent=`De ${chordText(a)}: `+(m.every(x=>x[0])?'nada muda':m.map(x=>x[0]?x[2]+' fica':x[1]+' vai para '+x[2]).join(', '));
+  }else $('#acInv').textContent=(inv?`${chordText(c)}, com ${nota.get(voicing(c,inv)[0]%12).n} no baixo`:'Posição fundamental')+(st.hands===2?', duas mãos':'');
 }
+const acVai=d=>acMostra(ac.t,ac.i+d,encOn()?undefined:ac.inv);   // encadeado, cada acorde abre na sua inversão
 function acAbre(e){
   const q=e.target.closest('[data-ac]');if(!q)return false;
   const [t,i]=q.dataset.ac.split('.').map(Number);acMostra(t,i);$('#acDlg').showModal();$('#acDlg').scrollTop=0;return true;
 }
 
-// notas do acorde, da mais grave à mais aguda, no encadeamento escolhido (a mais grave fica na 1ª oitava)
-function voicing(c){
+// notas do acorde, da mais grave à mais aguda, na inversão inv (a mais grave fica na 1ª oitava). Sem inv: a do encadeamento ou a escolhida na tela
+function voicing(c,inv){
+  if(inv===undefined){if(c.v)return c.v;inv=st.inv}
   const a=c.key.split(',').map(i=>c.rootPc+ +i);
-  const k=Math.max(0,st.inv);   // Livre (-1): mostra a posição fundamental
+  const k=Math.max(0,inv);   // Livre (-1): mostra a posição fundamental
   const v=[...a.slice(k),...a.slice(0,k).map(n=>n+12)];
   return v[0]>=12?v.map(n=>n-12):v;
 }
 
 // Duas mãos: notas da esquerda e, logo acima, as da direita
-function bothHands(c){
-  const right=voicing(c),l=leftOf(right.map(n=>n%12));
+function bothHands(c,inv){
+  const right=voicing(c,inv),l=leftOf(Object.assign(right.map(n=>n%12),{inv:inv??c.inv??st.inv}));
   const left=l?l.reduce((a,pc)=>{let n=pc;while(a.length&&n<=a[a.length-1])n+=12;return [...a,n]},[]):right;
-  let up=0;while(right[0]+up<=left[left.length-1])up+=12;
+  let up=inv===undefined&&c.up||0;while(right[0]+up<=left[left.length-1])up+=12;
   return [...left,...right.map(n=>n+up)];
 }
 
@@ -2289,7 +2364,7 @@ function renderStage(){
   if(st.finished){renderResult();return}
   const s=$('#stage'),r=st.round;
   if(!r){
-    const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(isChords()&&!st.type)?'Escolha tríades ou tétrades.':!st.mode?(isChords()?'Escolha o campo harmônico.':'Escolha a escala.'):'Tudo pronto. Clique em Iniciar.'+(!st.midi.ok&&!isChordQuiz()?' Sem o MIDI, você mesmo marca se acertou.':'');
+    const msg=!st.tones.length?'Escolha um ou mais tons no teclado.':(isChords()&&!chordType())?'Escolha tríades ou tétrades.':!st.mode?(isChords()?'Escolha o campo harmônico.':'Escolha a escala.'):'Tudo pronto. Clique em Iniciar.'+(!st.midi.ok&&!isChordQuiz()?' Sem o MIDI, você mesmo marca se acertou.':'');
     s.innerHTML=`<p class="hint">${msg}</p>`;return;
   }
   if(r.scale){renderScaleRound(r);return}
@@ -2309,7 +2384,7 @@ function renderStage(){
   } else h+=st.midi.msg?`<p class="fb ${st.midi.msg.c}">${st.midi.msg.t}</p>`:'<p class="fb">&nbsp;</p>';
   // o campo harmônico ocupa o espaço desde o início (oculto até responder), assim nada se move
   h+=`<div class="field${r.answered?'':' hid'}">`;
-  ORDERS[st.order].map(d=>f.chords[d]).forEach(x=>{
+  fieldDegs().map(d=>f.chords[d]).forEach(x=>{
     h+=`<div class="chip${x.deg===r.deg?' hit':''}"><small>${x.roman}</small><strong>${chordText(x)}</strong></div>`;
   });
   h+='</div>';
@@ -2320,8 +2395,8 @@ function renderStage(){
 // Avaliação de progressões: a pergunta traz só os graus; o nome de cada acorde aparece quando ele é tocado certo
 function renderProgRound(r){
   const f=r.field,m=r.answered?r.self!==undefined?selfTxt(r):{c:r.errs?'bad':'ok',t:`${r.errs?`Progressão completa, com ${r.errs} ${r.errs===1?'erro':'erros'}.`:'Correto!'} Tempo: ${(r.ms/1000).toFixed(1).replace('.',',')} s.`}:st.midi.msg;
-  $('#stage').innerHTML=`<p class="q"><span class="qn">${st.qIdx}/${st.qSess}</span>Toque <b>${prog().txt}</b> em <b>${keyTxt(f)}</b></p><div class="prg"><div class="field${barsCls()}">${
-    r.degs.map((d,i)=>`<div class="chip${i<r.pos?' hit':i===r.pos&&!r.ver?' cur':''}"><small>${f.chords[d].roman}</small><strong>${i<r.pos||r.ver?chordText(f.chords[d]):'·'}</strong></div>`).join('')}</div></div>${selfHTML(r)?`<div class="fb selfm">${selfHTML(r)}</div>`:m?`<p class="fb ${m.c}">${m.t}</p>`:'<p class="fb">&nbsp;</p>'}`;
+  $('#stage').innerHTML=`<p class="q"><span class="qn">${st.qIdx}/${st.qSess}</span>Toque <b>${prog().txt}</b> em <b>${keyTxt(f)}</b>${encOn()?`, encadeado, começando em ${INV[invIni()]}`:''}</p><div class="prg"><div class="field${barsCls()}">${
+    r.degs.map((d,i)=>`<div class="chip${i<r.pos?' hit':i===r.pos&&!r.ver?' cur':''}"><small>${f.chords[d].roman}</small><strong>${i<r.pos||r.ver?chordText(f.chords[d]):'·'}</strong>${f.chords[d].v?`<small class="iv">${!i||i<r.pos||r.ver?invCurta(f.chords[d]):'&nbsp;'}</small>`:''}</div>`).join('')}</div></div>${selfHTML(r)?`<div class="fb selfm">${selfHTML(r)}</div>`:m?`<p class="fb ${m.c}">${m.t}</p>`:'<p class="fb">&nbsp;</p>'}`;
 }
 // um acorde tocado: certo, avança; as mesmas notas em outra posição, ou uma mão só, dão a dica e não contam como erro
 function progPlay(pl){
@@ -2574,7 +2649,7 @@ const sigaFrente=g=>Math.max(0,g.beat)+3+Math.ceil(60000/g.iv);   // sempre com 
 // nome e grau do item, na grafia atual
 function sigaLabel(it){
   const f=buildField(it.tone);
-  if(isChords()){const c=f.chords[it.d];return {t:chordText(c),g:c.roman,c}}
+  if(isChords()){const c=f.chords[it.d];return {t:chordText(c),g:c.roman+(c.v?' · '+invCurta(c):''),c}}
   const short=CURTAS[st.mode];
   return {t:(it.down?fallField({tone:it.tone,field:f}):f).names[it.d],g:short?short.n[it.d]:ROMAN[it.d]};
 }
@@ -2685,7 +2760,7 @@ function sigaEval(g){
 function sigaPlayedTxt(it,q){
   if(q.right)return sigaLabel(it).t;
   if(isChords()){
-    const pl=played(q.notes),c=buildField(it.tone).chords.find(x=>sameSet(chordPcs(x),pl.pcs));
+    const pl=played(q.notes),c=acordesDe(buildField(it.tone)).find(x=>sameSet(chordPcs(x),pl.pcs));
     if(c&&chordText(c)!==sigaLabel(it).t)return chordText(c);
   }
   return [...new Set(q.notes.slice().sort((a,b)=>a-b).map(n=>pcName(n%12)))].join(' ')+(st.game==='escala'&&bothSides()&&q.notes.length===1?' (uma mão)':'');
@@ -2735,9 +2810,9 @@ function renderSiga(){
   if(st.mini){
     // escalas: a nota da vez, com o dedo; com duas mãos, a metade esquerda do teclado é da mão esquerda
     if(esc){const span=show.oct*12;keys=sigaTeclado(new Map(show.fs.map((t,m)=>[m*span+show.key,{t,root:show.pc===show.tone}])),show.oct*show.fs.length,show.down,span)}
-    else{const f=x=>st.hands===2?bothHands(x):voicing(x),oct=Math.max(...field.chords.map(x=>Math.floor(Math.max(...f(x))/12)+1)),c=field.chords[show.d];keys=sigaTeclado(new Map(f(c).map(n=>[n,{root:n%12===c.rootPc}])),oct)}
+    else{const f=x=>st.hands===2?bothHands(x):voicing(x),oct=Math.max(...acordesDe(field).map(x=>Math.floor(Math.max(...f(x))/12)+1)),c=field.chords[show.d];keys=sigaTeclado(new Map(f(c).map(n=>[n,{root:n%12===c.rootPc}])),oct)}
   }
-  s.innerHTML=`<p class="q">${esc?'Escala de':isProg()?`Progressão <b>${prog().txt}</b> em`:'Campo harmônico de'} <b>${keyTxt(field)}</b></p><div class="sgnow"><div class="sgpair">${
+  s.innerHTML=`<p class="q">${esc?'Escala de':isProg()?`Progressão <b>${prog().txt}</b> em`:campoBlues()?'Acordes de':'Campo harmônico de'} <b>${keyTxt(field)}</b></p><div class="sgnow"><div class="sgpair">${
     g.beat<0?`<div><small>Prepare-se</small><strong>${-g.beat}</strong><em>&nbsp;</em></div>${cell(first,'nx','Começa com')}`:cell(it,'','Agora')+cell(nx,'nx','A seguir')}</div>${keys}</div>`;
   const a=s.getBoundingClientRect(),y=Math.max(a.top+4,s.querySelector('.sgpair').getBoundingClientRect().top+8);
   $('#cd').style.setProperty('--sgt',y+40<a.bottom?Math.round(y)+'px':'-99px');   // sem lugar na tela (celular com a Timeline aberta), o contador some
@@ -2760,11 +2835,12 @@ function renderSigaResult(g){
 function render(){updateControls();renderStage()}
 
 function settingsChanged(){
+  if(encOn()&&!isProg()&&!ordem()){if(st.view==='siga')st.sigaSeq=true;else st.seq=true}   // encadeamento não combina com a ordem aleatória
   preLimpa();
   TL.fim();
   sigaLast();
   if(st.inv===3&&chordType()!=='tet')st.inv=0;
-  delete st.bags.tone;delete st.bags.stone;st.recent=st.recent.slice(-1);st.shown={};st.ans={};st.cTone={};st.midi.msg=null;st.ident=null;st.seqOk.clear();st.tally={ok:0,tot:0};st.lit=null;clearInterval(st.timer);clearInterval(st.sigaT);clickStop();st.siga=null;st.playing=false;st.swMs=0;st.round=null;st.qIdx=0;st.qSess=0;st.finished=false;st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.lastPos=-1;st.lastDeg=-1;
+  delete st.bags.tone;delete st.bags.stone;st.recent=st.recent.slice(-1);st.shown={};st.ans={};st.cDeg=[0,0,0,0,0,0,0];st.cTone={};st.midi.msg=null;st.ident=null;st.seqOk.clear();st.tally={ok:0,tot:0};st.lit=null;clearInterval(st.timer);clearInterval(st.sigaT);clickStop();st.siga=null;st.playing=false;st.swMs=0;st.round=null;st.qIdx=0;st.qSess=0;st.finished=false;st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.lastPos=-1;st.lastDeg=-1;
   render();
 }
 
@@ -2787,7 +2863,7 @@ function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não 
   render();
 }
 
-$('#selGame').addEventListener('change',e=>{st.game=e.target.value;if(isChords()&&CURTAS[st.mode])st.mode='maior';st.deg=st.sets[st.game];settingsChanged()});
+$('#selGame').addEventListener('change',e=>{st.game=e.target.value;if(isChords()&&CURTAS[st.mode])st.mode='maior';else if(!isChords()&&BLUES[st.mode])st.mode='blues';st.deg=st.sets[st.game];settingsChanged()});
 $('#selProg').addEventListener('change',e=>{st.prog=+e.target.value;settingsChanged()});
 $('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq===true&&st.playing&&st.view==='estudo')startAuto();else render()});
 $('#selView').addEventListener('change',e=>{st.view=e.target.value;settingsChanged()});
@@ -2814,7 +2890,8 @@ hold($('#bPlus'),()=>setBpm((Math.floor(st.bpm/5)+1)*5));
 $('#bVal').addEventListener('change',e=>setBpm(+e.target.value));
 $('#selMini').addEventListener('change',e=>{st.mini=e.target.value==='1';updateControls();renderStage()});
 $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type==='tri'&&st.inv===3)st.inv=0;settingsChanged()});
-$('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
+$('#selEnc').addEventListener('change',e=>{st.enc=e.target.value==='1';settingsChanged()});
+$('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;if(encOn()){settingsChanged();return}st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selHands').addEventListener('change',e=>{st.hands=+e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selSeq').addEventListener('change',e=>{const x=e.target.value,v=ORDERS[x]?x:x==='1';if(st.view==='siga'){st.sigaSeq=v;sigaReset();return}st.seq=v;st.seqOk.clear();if(st.playing)startAuto();else render()});
 $('#selSide').addEventListener('change',e=>{st.side=e.target.value;if(st.round&&st.round.scale)Object.assign(st.round,{half:null,pair:null,wrong:[],msg:null});render()}); // não zera a rodada
@@ -2883,15 +2960,15 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- MIDI: o teclado responde ao jogo ---------- */
 const pcName=pc=>(st.acc==='flat'?PC_F:PC_S)[pc];
-const chordPcs=c=>voicing(c).map(n=>n%12);   // a primeira é a mais grave
+const chordPcs=c=>Object.assign(voicing(c).map(n=>n%12),{inv:c.inv??st.inv});   // a primeira é a mais grave; inv: a inversão pedida, -1 em Livre
 const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
-// uma mão tocou certo: todas as notas pedidas, com a mais grave do encadeamento escolhido (em Livre, qualquer uma)
+// uma mão tocou certo: todas as notas pedidas, com a mais grave da inversão escolhida (em Livre, qualquer uma)
 const handOk=(want,notes)=>{
   const pcs=[...new Set(notes.map(n=>n%12))];
-  return sameSet(want,pcs)&&(st.inv<0||want[0]===pcs[0]);
+  return sameSet(want,pcs)&&(want.inv<0||want[0]===pcs[0]);
 };
-// nota do acorde contada da fundamental (0 fundamental, 2 quinta), qualquer que seja o encadeamento de want
-const chordTone=(want,i)=>want[(want.length-Math.max(0,st.inv)+i)%want.length];
+// nota do acorde contada da fundamental (0 fundamental, 2 quinta), qualquer que seja a inversão de want
+const chordTone=(want,i)=>want[(want.length-Math.max(0,want.inv)+i)%want.length];
 // baixos da mão esquerda, da nota mais grave à mais aguda; a quinta é a do próprio acorde (diminuta em B°)
 const LEFT={
   oitavas:want=>[chordTone(want,0),chordTone(want,0)],
@@ -2917,7 +2994,7 @@ const missingHand=(want,pl)=>{
   return null;
 };
 const invTxt=want=>{
-  const right=`${st.inv<0?'qualquer inversão':INV[st.inv]} (${want.map(pcName).join(' ')})`,l=st.hands===2&&leftOf(want);
+  const right=`${want.inv<0?'qualquer inversão':INV[want.inv]} (${want.map(pcName).join(' ')})`,l=st.hands===2&&leftOf(want);
   return l?`${right} na mão direita e ${l.map(pcName).join(' ')} na esquerda`:right+(st.hands===2?' nas duas mãos':'');
 };
 // nome do acorde a partir das notas (a mais grave tem prioridade como fundamental; aceita inversões)
@@ -2983,7 +3060,7 @@ function evalPlay(att,before=[]){
     showToast('Você tocou '+pl.text);return;
   }
   if(st.game==='escala'){if(!st.round)showToast('Você tocou '+pl.text);return}   // nas escalas, as notas do exercício vão por scaleKey
-  if(!st.tones.length||!st.type||!st.mode){showToast('Você tocou '+pl.text);return}
+  if(!st.tones.length||!chordType()||!st.mode){showToast('Você tocou '+pl.text);return}
   if(st.playing&&st.lit&&!st.lit.ok){            // valida o alvo aceso
     const f=buildField(st.lit.tone),c=f.chords[st.lit.deg];
     const want=chordPcs(c);
@@ -3002,6 +3079,7 @@ function evalPlay(att,before=[]){
   st.tones.slice().sort((a,b)=>a-b).forEach(t=>{
     const f=buildField(t);
     for(let d=0;d<f.chords.length;d++){
+      if(!f.chords[d])continue;
       const x=chordPcs(f.chords[d]);
       if(!sameChord(x,pl)){if(sameSet(x,pl.pcs))near=near||x;continue}
       hits.push({tone:t,deg:d,lab:`${f.chords[d].roman} em ${keyTxt(f)}`});
@@ -3122,10 +3200,11 @@ $('#alForm').addEventListener('submit',e=>{
 $('#stage').addEventListener('click',acAbre);
 $('#stage').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&acAbre(e)){e.preventDefault();e.stopPropagation()}});
 $('#acFecha').addEventListener('click',()=>$('#acDlg').close());
-$('#acAnt').addEventListener('click',()=>acMostra(ac.t,ac.i-1));
-$('#acProx').addEventListener('click',()=>acMostra(ac.t,ac.i+1));
+$('#acAnt').addEventListener('click',()=>acVai(-1));
+$('#acInvs').addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(b)acMostra(ac.t,ac.i,+b.dataset.inv)});
+$('#acProx').addEventListener('click',()=>acVai(1));
 $('#acDlg').addEventListener('click',e=>{if(e.target===$('#acDlg'))$('#acDlg').close()});   // toque fora da janela
-$('#acDlg').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowLeft')acMostra(ac.t,ac.i-1);if(e.key==='ArrowRight')acMostra(ac.t,ac.i+1)});
+$('#acDlg').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowLeft')acVai(-1);if(e.key==='ArrowRight')acVai(1)});
 $('#sumBtn').addEventListener('click',()=>{renderSummary();$('#resumo').showModal()});
 $('#sumBody').addEventListener('click',e=>{if(e.target.closest('[data-novo]')){$('#resumo').close();openAluno(false)}});
 $('#sumBody').addEventListener('toggle',e=>{   // o detalhe é montado ao abrir, quando já há largura para o gráfico
