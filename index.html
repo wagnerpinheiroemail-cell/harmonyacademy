@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.71 (30/12/2026) -->
+<!-- Keyboard Harmony Academy v1.73 (30/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -205,6 +205,12 @@ body.siga .sw{display:block}
 .sgpair strong{display:block;font-size:clamp(28px,min(10vh,11vw),84px);line-height:1.1;white-space:nowrap}
 .sgpair .nx strong{font-size:clamp(20px,min(6vh,7vw),48px);color:var(--muted)}
 .sgpair em{font-style:normal;color:#b9adff;font-weight:700;font-size:clamp(12px,2vh,17px)}
+/* Siga-me de acordes e progressões: letras do maior tamanho que cabe (sigaFonte); a largura fixa não deixa os nomes andarem de um acorde para outro */
+.sgpair.gr strong{font-size:var(--sf)}
+.sgpair.gr .nx strong{font-size:calc(var(--sf)*.72);color:#c3c6ea}
+.sgpair.gr div{min-width:calc(var(--sw)*var(--sf))}
+.sgpair.gr .nx{min-width:calc(var(--sw)*var(--sf)*.72)}
+.sgpair.gr small{font-size:var(--sc)}.sgpair.gr em{font-size:var(--se);white-space:nowrap}
 /* evolução dos ciclos, na borda de baixo dos controles */
 .controls{position:relative}
 .cyc{position:absolute;left:0;right:0;bottom:-3px;height:6px;background:var(--line);z-index:2;pointer-events:none}
@@ -663,7 +669,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.71 — 30/12/2026">v1.71<span class="vd"> · 30/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.73 — 30/12/2026">v1.73<span class="vd"> · 30/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -730,7 +736,7 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 const isChords=()=>st.game!=='escala',isProg=()=>st.game==='prog';
 const prog=()=>PROGS[st.prog],isBlues=()=>isProg()&&prog().blues;
@@ -1655,7 +1661,7 @@ criaAjuda({
       ['Exibição','A ordem dos acordes na tela: a da escala, em 4ªs ou em 5ªs.'],
       ['Ordem','A ordem em que os acordes são pedidos: aleatória, em sequência ou pelos ciclos de 4ªs e de 5ªs.'],
       ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
-      ['No quadro','No Estudo de Acordes e Progressões, o que aparece em cada quadro: só o grau, só o acorde ou ambos. Para treinar de memória, escolha Grau e deixe Exibir teclado em Não. Depois, toque no quadro se quiser conferir o acorde.'],
+      ['No quadro','No Estudo de Acordes e Progressões, o que aparece em cada quadro: só o grau, só o acorde ou ambos. No Estudo de Escalas, vale para os quadros embaixo do teclado: só o grau, só a nota ou ambos. Para treinar acordes de memória, escolha Grau e deixe Exibir teclado em Não. Depois, toque no quadro se quiser conferir o acorde.'],
       ['Exibir dedos','No Estudo e no Siga-me de Escalas, mostra ou esconde o número do dedo de cada nota.'],
       ['Exibir teclado','Mostra ou esconde o desenho do teclado com as notas.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
@@ -2104,7 +2110,7 @@ function updateControls(){
   MT.mostra();
   metroSync();barraCic();
   $('#selMini').value=st.mini?1:0;
-  $('#grpQuadro').style.display=st.view==='estudo'&&isChords()?'':'none';$('#selQuadro').value=st.quadro;
+  $('#grpQuadro').style.display=st.view==='estudo'?'':'none';$('#selQuadro').options[2].text=isChords()?'Acorde':'Nota';$('#selQuadro').value=st[kQuadro()];   // Escalas e acordes guardam escolhas separadas
   $('#grpDedos').style.display=st.view!=='game'&&st.game==='escala'?'':'none';$('#selDedos').value=st.dedos?1:0;
   renderAlunos();
   $('#selView').value=st.view;
@@ -2551,7 +2557,7 @@ function renderScaleRound(r){
     const fg=fing&&at>=0?fing[Math.floor(n/r.span)][at]:0;
     return `<button class="sk ${black?'skb':'skw'}${sides.length>1&&n===r.span?' mid':''}${bad?' bad':i>=0?' ok':''}" data-n="${n}" aria-label="${pcName(n%12)}${fg?', dedo '+fg:''}"${style}${r.answered?' disabled':''}>${fg?`<b class="fg">${fg}</b>`:''}${fing?'':i>=0?nameAt(i):bad?pcName(n%12):''}</button>`;
   };
-  const short=CURTAS[st.mode],len=f.pcs.length;
+  const short=CURTAS[st.mode],len=f.pcs.length,qd=estudo?st.quadroE:'ambos',grau=d=>short?short.n[d]:ROMAN[d];
   const title=short?`<b>${MODE_CAP[st.mode]}</b> de <b>${solfa(f.tonicName)}</b>`:`do <b>${ROMAN[r.deg]}</b> grau de <b>${solfa(f.tonicName)} ${MODE_CAP[st.mode]}</b>`;
   let h=`<p class="q"><span class="qn">${estudo?st.tally.tot+(r.answered?0:1):st.qIdx+'/'+st.qSess}</span>Faça a escala ${title}</p><div class="skeys${down?' down':''}${oct>4?' tiny':oct>2?' small':''}" style="--bw:${(64.4/(7*oct)).toFixed(3)}%">`;
   for(let o=0;o<oct;o++)MK_W.forEach(k=>{h+=key(o*12+k,false,'')});
@@ -2561,7 +2567,7 @@ function renderScaleRound(r){
   const turn=Math.min(Math.floor(r.pos/len),(down?r.abs.length-1:r.top)/len-1);   // os quadros de baixo mostram a oitava que está sendo tocada
   const sf=selfHTML(r),dir=`${down?'Descendo'+(classic()?' como menor natural':''):'Subindo'}${r.octs>1?`, oitava ${turn%r.octs+1} de ${r.octs}`:''}`;
   h+=sf?`<div class="fb selfm">${m?`<span class="fb ${m.c}">${m.t}</span>`:(r.pos||down)&&!r.ver?`<span>${dir}.</span>`:''}${sf}</div>`:m?`<p class="fb ${m.c}">${m.t}</p>`:`<p class="fb">${dir}</p>`;
-  h+=`<div class="field${down?' down':''}">`+r.seq.map((d,i)=>i<turn*len||i>turn*len+len?'':`<div class="chip${i<r.pos?' hit':''}"><small>${short?short.n[d]:ROMAN[d]}</small><strong>${study||i<r.pos?nameAt(i):'·'}</strong>${fing?fing.map((x,k)=>`<em>${sides.length>1?(k?'dir ':'esq '):''}${x[r.path[i]]}</em>`).join(''):''}</div>`).join('')+'</div>';
+  h+=`<div class="field${down?' down':''}">`+r.seq.map((d,i)=>i<turn*len||i>turn*len+len?'':`<div class="chip${i<r.pos?' hit':''}">${qd==='ambos'?`<small>${grau(d)}</small>`:''}<strong>${qd==='grau'?grau(d):study||i<r.pos?nameAt(i):'·'}</strong>${fing?fing.map((x,k)=>`<em>${sides.length>1?(k?'dir ':'esq '):''}${x[r.path[i]]}</em>`).join(''):''}</div>`).join('')+'</div>';
   s.innerHTML=h;
   if(focus!==null){const b=s.querySelector(`.sk[data-n="${focus}"]`);if(b)b.focus()}
 }
@@ -2847,6 +2853,21 @@ function sigaTeclado(on,oct,down,meio){
   for(let o=0;o<oct;o++)MK_B.forEach(([k,li])=>{h+=key(o*12+k,'skb',` style="left:${((o*7+li+1)/(7*oct)*100).toFixed(3)}%"`)});
   return h+'</div>';
 }
+// tamanho das letras de "Agora" e "A seguir": o mesmo na rodada toda, medido pelo nome mais largo que pode aparecer nela
+const medidor=document.createElement('canvas').getContext('2d');
+function sigaFonte(s){
+  const p=s.querySelector('.sgpair'),q=s.querySelector('.q'),px=(e,k)=>parseFloat(getComputedStyle(e)[k])||0;
+  const st1=p.querySelector('strong'),antes=px(st1,'fontSize'),larg=(e,ts)=>{const c=getComputedStyle(e);medidor.font=`${c.fontWeight} 100px ${c.fontFamily}`;return Math.max(...ts.map(t=>medidor.measureText(t).width))/100};
+  const cs=st.tones.flatMap(t=>{const f=buildField(t);return fieldDegs().map(d=>f.chords[d])}),w=larg(st1,cs.map(chordText))+.04,we=larg(p.querySelector('em'),cs.map(c=>c.roman+(c.v?' · '+invCurta(c):'')))+.04;
+  const cap=f=>Math.min(22,Math.max(12,f*.17)),em=f=>Math.min(30,Math.max(12,f*.2));
+  const W=s.querySelector('.sgnow').clientWidth-px(p,'paddingRight')-px(p,'columnGap')-(innerWidth>640?180:0);   // 180: o contador de cliques, com a mesma folga do outro lado
+  const box=s.querySelector('.sgnow'),livre=s.clientHeight-px(s,'paddingTop')-px(s,'paddingBottom')-q.offsetHeight-px(q,'marginBottom')-px(s,'rowGap')-px(box,'rowGap');
+  const H=livre-(st.mini?Math.max($('#ltBox')&&!$('#ltBox').hidden?58:90,Math.min(300,s.clientHeight*.42)):0);
+  let f=220;while(f>antes&&f*1.1+(cap(f)+em(f))*1.3>H)f--;
+  while(f>18&&Math.max(w*f,we*em(f))+Math.max(w*f*.72,we*em(f))>W)f--;
+  p.classList.add('gr');
+  for(const [k,v] of [['--sf',f+'px'],['--sw',w],['--sc',cap(f)+'px'],['--se',em(f)+'px']])p.style.setProperty(k,v);
+}
 function renderSiga(){
   const s=$('#stage'),g=st.siga,esc=st.game==='escala';
   if(!g){
@@ -2864,6 +2885,7 @@ function renderSiga(){
   }
   s.innerHTML=`<p class="q">${esc?'Escala de':isProg()?`Progressão <b>${prog().txt}</b> em`:campoBlues()?'Acordes de':'Campo harmônico de'} <b>${keyTxt(field)}</b></p><div class="sgnow"><div class="sgpair">${
     g.beat<0?`<div><small>Prepare-se</small><strong>${-g.beat}</strong><em>&nbsp;</em></div>${cell(first,'nx','Começa com')}`:cell(it,'','Agora')+cell(nx,'nx','A seguir')}</div>${keys}</div>`;
+  if(!esc)sigaFonte(s);
   const a=s.getBoundingClientRect(),y=Math.max(a.top+4,s.querySelector('.sgpair').getBoundingClientRect().top+8);
   $('#cd').style.setProperty('--sgt',y+40<a.bottom?Math.round(y)+'px':'-99px');   // sem lugar na tela (celular com a Timeline aberta), o contador some
 }
@@ -2943,7 +2965,8 @@ function setBpm(v){
 hold($('#bMinus'),()=>setBpm((Math.ceil(st.bpm/5)-1)*5));
 hold($('#bPlus'),()=>setBpm((Math.floor(st.bpm/5)+1)*5));
 $('#bVal').addEventListener('change',e=>setBpm(+e.target.value));
-$('#selQuadro').addEventListener('change',e=>{st.quadro=e.target.value;renderStage()});
+const kQuadro=()=>isChords()?'quadro':'quadroE';
+$('#selQuadro').addEventListener('change',e=>{st[kQuadro()]=e.target.value;renderStage()});
 $('#selDedos').addEventListener('change',e=>{st.dedos=e.target.value==='1';renderStage()});
 $('#selMini').addEventListener('change',e=>{st.mini=e.target.value==='1';updateControls();renderStage()});
 $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type==='tri'&&st.inv===3)st.inv=0;settingsChanged()});
