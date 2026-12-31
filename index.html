@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.82 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.83 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -194,6 +194,7 @@ body.study #grpB{display:flex}
 .aluno input{width:100%;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
 .aluno [hidden]{display:none}
 .mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
+.limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 #alOk,#nmOk{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -678,7 +679,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.82 — 31/12/2026">v1.82<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.83 — 31/12/2026">v1.83<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -933,12 +934,24 @@ function exListHTML(){
     return `<details data-i="${i}"><summary><span class="nm">${x.t}<small>${x.d}</small></span><span class="rs">${exPct(l)}%<small>${!p?'1 vez':`${d>0?'▲ '+points(d):d<0?'▼ '+points(-d):'= igual'} · ${g.length} vezes`}</small></span></summary><div class="exb"></div></details>`;
   }).join('')+'</div>';
 }
+// "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
+function limpaEx(n,apaga){
+  const d=document.createElement('div');d.className='limpar';
+  const bt=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className='sumbtn'+c;b.textContent=t;b.addEventListener('click',f);return b;};
+  const ini=()=>d.replaceChildren(bt('Limpar este exercício','',pede));
+  const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
+  ini();return d;
+}
 // evolução de um exercício: percentual por tentativa, da mais antiga para a mais nova, e a tabela com os números
 function exDetail(box,g){
   const siga=g[0].c.m==='siga'&&!g[0].c.tr,num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):Number.isFinite(e.ms)?secTxt(e.ms)+' s':'–';
   const rows=g.slice().reverse();
   box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
     +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>`;
+  box.prepend(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Os totais por modo e por dia não mudam
+    const k=JSON.stringify(g[0].c);exMem[aluno]=loadEx().filter(e=>JSON.stringify(e.c)!==k);
+    if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
+    renderSummary();($('.exs summary')||$('#sumClose')).focus()}));
   const el=box.querySelector('.evo');if(!el)return;
   const pts=g.slice(-30),W=el.clientWidth||520,H=170,L=42,Rt=48,T=18,B=26,n=pts.length;
   const x=i=>L+(W-L-Rt)*i/(n-1),y=v=>T+(H-T-B)*(1-v/100),v=pts.map(exPct);
@@ -1718,7 +1731,7 @@ criaAjuda({
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela. O Siga-me também tem OFF e AUTO: a sequência espera por você, em vez de andar no tempo.'],
-  resultados:['Resumo','Acertos e erros por modo e por dia, e a evolução de cada exercício repetido com as mesmas opções. Só as rodadas completas entram na comparação.'],
+  resultados:['Resumo','Acertos e erros por modo e por dia, e a evolução de cada exercício repetido com as mesmas opções. Só as rodadas completas entram na comparação. Abra um exercício e toque em Limpar este exercício para apagar só os resultados dele. Os totais por modo e por dia não mudam.'],
   semMidi:'Dá para estudar normalmente. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. No Siga-me, a precisão não é medida.'
 });
 
