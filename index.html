@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.77 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.78 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -468,6 +468,8 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .aj-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 /* ===== fim do bloco Ajuda ===== */
 /* tela estreita: Resumo, Gravações, Timeline e Iniciar ocupam as sobras das linhas das configurações, sem criar outra linha */
+/* tela larga: Gravar/Gravações e Timeline no começo da linha; o resto fica à direita */
+@media (min-width:901px){.playbox{flex:1 0 100%}.playbox .gv-par{order:-2}.playbox .lt-par:not(.mt){order:-1}#sumBtn{margin-left:auto}}
 @media (max-width:900px){.playbox{display:contents}.playbox .go{margin-left:auto}}
 /* campos mais estreitos, para a caixa e o botão da Timeline caberem sem tomar altura das respostas */
 .controls{column-gap:9px;padding-left:10px;padding-right:10px}
@@ -675,7 +677,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.77 — 31/12/2026">v1.77<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.78 — 31/12/2026">v1.78<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
