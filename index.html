@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.87 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.88 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -197,7 +197,7 @@ body.study #grpB{display:flex}
 .limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
 /* resultados: tons dentro de cada modo */
 .tomb{display:block;border:0!important;background:none!important;color:inherit;font:inherit;font-weight:600;padding:4px 0!important;text-align:left;white-space:normal;cursor:pointer}.tomb::before{content:'▸';display:inline-block;width:1.1em;color:var(--muted)}.tomb[aria-expanded=true]::before{content:'▾'}
-.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#f0b84a;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--muted)}
+.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#f0b84a;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--muted)}#resumo .tomh th{padding:10px 6px 4px 1.7em;text-align:left;font-size:.8rem;color:var(--ink)}
 /* resultados: exercício, Limpar e Fechar sempre visíveis no topo */
 #resumo header{flex-wrap:wrap;z-index:2;border-bottom:1px solid var(--line)}#resumo header h2{flex:1;min-width:0}
 #sumFilter{flex:1 1 100%;min-width:0;max-width:100%}#sumFilter[hidden]{display:none}#sumFilter label{display:block;margin-bottom:3px;font-size:.75rem;color:var(--muted)}
@@ -683,7 +683,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.87 — 31/12/2026">v1.87<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.88 — 31/12/2026">v1.88<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -777,7 +777,7 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={tn:{},bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',beatsE:1,trocaE:'auto',beatsAvE:1,trocaAvE:'auto',trocaS:'tempo',trocaN:'tempo',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={tn:{},gn:{},bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',beatsE:1,trocaE:'auto',beatsAvE:1,trocaAvE:'auto',trocaS:'tempo',trocaN:'tempo',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 const isChords=()=>st.game!=='escala',isProg=()=>st.game==='prog';
 const prog=()=>PROGS[st.prog],isBlues=()=>isProg()&&prog().blues;
@@ -854,18 +854,31 @@ function loadHist(){
 function saveHist(){try{localStorage.setItem(HIST_KEY,JSON.stringify(hist))}catch(err){}}
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 // tom: o tom do que foi pedido. A soma por tom fica no mesmo dia, em 't.' + modo e modalidade: {tom:[acertos,erros]}
-function record(ok,n=1,tom){
+// gn: {grau (0 a 6):[acertos,erros]}, do mesmo jeito, em 'g.'. Na Avaliação de progressões a resposta é a progressão inteira, e os graus contam acorde por acorde
+function record(ok,n=1,tom,gn){
   const days=loadHist(),k=dayKey(),day=days[k]||(days[k]={}),c=day[st.view+'.'+st.game]||(day[st.view+'.'+st.game]=[0,0]);
   c[ok?0:1]+=n;
   if(tom!==undefined){const tk='t.'+st.view+'.'+st.game,ts=day[tk]||(day[tk]={}),x=ts[tom]||(ts[tom]=[0,0]);x[ok?0:1]+=n}
+  if(gn&&Object.keys(gn).length){const gk='g.'+st.view+'.'+st.game;somaG(day[gk]||(day[gk]={}),gn)}
   if(aluno)saveHist();
   if($('#resumo').open)renderSummary();
 }
-// uma rodada do Siga-me: conta cada item no seu tom e devolve a soma por tom, para guardar com o exercício
+const somaG=(a,b)=>{Object.entries(b).forEach(([g,v])=>{const x=a[g]||(a[g]=[0,0]);x[0]+=v[0];x[1]+=v[1]});return a};
+// grau do que foi pedido. Pentatônicas e blues em escala só têm grau no Siga-me, que pede nota por nota
+const grauDe=(tone,d)=>isProg()?buildField(tone).chords[d].g:CURTAS[st.mode]?st.view==='siga'?CURTAS[st.mode].l[d]:undefined:d;
+const umG=(g,ok)=>g===undefined?{}:{[g]:ok?[1,0]:[0,1]};
+// graus de uma pergunta: o pedido ou, na progressão, os acordes já tocados e aquele em que ela parou
+function grausDe(r,ok){
+  if(!r.prog)return umG(grauDe(r.tone,r.deg),ok);
+  const gn=somaG({},r.gn||{});
+  if(!ok&&r.self===undefined&&r.pos<r.degs.length)somaG(gn,umG(r.field.chords[r.degs[r.pos]].g,false));
+  return gn;
+}
+// uma rodada do Siga-me: conta cada item [tom, certo, grau] e devolve as somas por tom e por grau, para guardar com o exercício
 function recordTons(l){
-  const tn={};l.forEach(([t,ok])=>{(tn[t]||(tn[t]=[0,0]))[ok?0:1]++});
-  Object.entries(tn).forEach(([t,[a,b]])=>{if(a)record(true,a,t);if(b)record(false,b,t)});
-  return tn;
+  const tn={},gn={};l.forEach(([t,ok,g])=>{(tn[t]||(tn[t]=[0,0]))[ok?0:1]++;somaG(gn,umG(g,ok))});let gs=gn;   // os graus entram uma vez só
+  Object.entries(tn).forEach(([t,[a,b]])=>{if(a){record(true,a,t,gs);gs=null}if(b){record(false,b,t,gs);gs=null}});
+  return {tn,gn};
 }
 // exercícios de antes da soma por tom: os de um tom só entram na conta dele, uma vez. Nos de vários tons não há como saber
 function tonsAntigos(){
@@ -883,28 +896,32 @@ function tonsAntigos(){
 function histTira(lista){
   const days=loadHist();
   lista.forEach(e=>{
-    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let ok=e.ok,bad=e.n-e.ok;const tn=JSON.parse(JSON.stringify(e.tn||{}));
+    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let ok=e.ok,bad=e.n-e.ok;const som=[['t.',e.tn],['g.',e.gn]].map(([p,x])=>[p+row,JSON.parse(JSON.stringify(x||{}))]);
     [dayKey(d),dayKey(ant)].forEach(k=>{
       const c=days[k]&&days[k][row];if(!c)return;
-      const ts=days[k]['t.'+row]||{};
-      Object.entries(tn).forEach(([t,v])=>{const x=ts[t];if(!x)return;[0,1].forEach(i=>{const q=Math.min(v[i],x[i]);x[i]-=q;v[i]-=q});if(!x[0]&&!x[1])delete ts[t]});
+      som.forEach(([p,tn])=>{const ts=days[k][p]||{};Object.entries(tn).forEach(([t,v])=>{const x=ts[t];if(!x)return;[0,1].forEach(i=>{const q=Math.min(v[i],x[i]);x[i]-=q;v[i]-=q});if(!x[0]&&!x[1])delete ts[t]})});
       const a=Math.min(ok,c[0]),b=Math.min(bad,c[1]);c[0]-=a;c[1]-=b;ok-=a;bad-=b;
-      if(!c[0]&&!c[1]){delete days[k][row];delete days[k]['t.'+row];if(!Object.keys(days[k]).length)delete days[k]}
+      if(!c[0]&&!c[1]){delete days[k][row];delete days[k]['t.'+row];delete days[k]['g.'+row];if(!Object.keys(days[k]).length)delete days[k]}
     });
   });
   if(aluno)saveHist();
 }
 const tomDuplo=t=>{const f=([l,a])=>SOLFA[LETTERS[l]]+acc(a),a=f(TONIC_MAJ[t]),b={1:'Dó♯',3:'Ré♯',6:'Sol♭',8:'Sol♯',10:'Lá♯'}[t];return b?t===6?a+' / '+b:b+' / '+a:a};
-// Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,vez,tons:{tom:[ok,bad,vez]}}
-// "Praticar mais": até 3 tons com menos de 80% e pelo menos 3 respostas
+// Uma linha por modo, que abre e mostra os graus e os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,tons:{tom:[ok,bad]},graus:{grau:[ok,bad]}}
+// "Praticar mais": até 3 graus e 3 tons com menos de 80% e pelo menos 3 respostas
 const tomAberto=new Set(),porCento=(a,b)=>a+b?Math.round(a/(a+b)*100):0;
-function linhaTons(r,nomeTom,cels){
-  const l=Object.entries(r.tons).map(([t,c])=>({t:+t,ok:c[0],bad:c[1],vez:c[2]||0})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad||a.t-b.t);
-  if(!l.length)return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
-  const ab=tomAberto.has(r.id),fraco=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3),s=(k)=>r[k]-l.reduce((a,x)=>a+x[k],0),resto={ok:s('ok'),bad:s('bad'),vez:s('vez')||0};
-  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco.length?`<small class="tomf">Praticar mais: ${fraco.map(x=>nomeTom(x.t)).join(', ')}</small>`:''}</td>${cels(r)}</tr>`
-    +l.map(x=>`<tr class="tomr" data-de="${r.id}"${ab?'':' hidden'}><td>${nomeTom(x.t)}</td>${cels(x)}</tr>`).join('')
-    +(resto.ok>0||resto.bad>0?`<tr class="tomr" data-de="${r.id}"${ab?'':' hidden'}><td>Sem o tom registrado</td>${cels(resto)}</tr>`:'');
+function linhaTons(r,cels){
+  const ab=tomAberto.has(r.id),tr=(c,t,x)=>`<tr class="tomr${c}" data-de="${r.id}"${ab?'':' hidden'}>${x?`<td>${t}</td>${cels(x)}`:`<th colspan="4">${t}</th>`}</tr>`;
+  const parte=(soma,nome,tit,rot,sem,conta)=>{
+    const l=Object.entries(soma).map(([t,c])=>({t:+t,ok:c[0],bad:c[1]})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad||a.t-b.t);
+    if(!l.length)return ['',''];
+    const fraco=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3),s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
+    return [fraco.length?`<small class="tomf">Praticar mais ${rot}: ${fraco.map(x=>nome(x.t)).join(', ')}</small>`:'',
+      tr(' tomh',tit)+l.map(x=>tr('',nome(x.t),x)).join('')+(conta&&(resto.ok||resto.bad)?tr('',sem,resto):'')];
+  };
+  const g=parte(r.graus,t=>ROMAN[t],r.id==='game.prog'?'Por grau, acorde por acorde':r.id==='siga.escala'?'Por grau da nota':'Por grau','os graus','Sem grau registrado',r.id!=='game.prog'),t=parte(r.tons,tomDuplo,'Por tom','os tons','Sem o tom registrado',true);
+  if(!g[1]&&!t[1])return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
+  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${g[0]}${t[0]}</td>${cels(r)}</tr>`+g[1]+t[1];
 }
 function abreTons(e){
   const b=e.target.closest('.tomb');if(!b)return;
@@ -924,9 +941,9 @@ function renderSummary(){
   };
   const head=t=>`<thead><tr><th>${t}</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead>`;
   $('#sumBody').innerHTML=semUHTML()+(!keys.length&&!loadEx().length?'<p>Ainda não há respostas registradas. O histórico começa na próxima que você der.</p>':
-    `<div class="sumg"><div id="sumA"><div class="exb" id="exBox"></div></div><div id="sumB">`+(!keys.length?'':`<h3>Por modo e modalidade</h3><p>Toque em um modo para ver os tons, do que mais precisa de treino ao melhor.</p><table id="sumModes">${head('Modo')}<tbody>${HIST_ROWS.map(([r,t])=>{
-      const [ok,bad]=sum(keys,[r]),tons={};keys.forEach(d=>Object.entries(days[d]['t.'+r]||{}).forEach(([k,v])=>{const x=tons[k]||(tons[k]=[0,0]);x[0]+=v[0];x[1]+=v[1]}));
-      return linhaTons({id:r,nome:t,ok,bad,tons},tomDuplo,x=>cells([x.ok,x.bad]))}).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
+    `<div class="sumg"><div id="sumA"><div class="exb" id="exBox"></div></div><div id="sumB">`+(!keys.length?'':`<h3>Por modo e modalidade</h3><p>Toque em um modo para ver os graus e os tons, do que mais precisa de treino ao melhor.</p><table id="sumModes">${head('Modo')}<tbody>${HIST_ROWS.map(([r,t])=>{
+      const [ok,bad]=sum(keys,[r]),junta=p=>keys.reduce((a,d)=>somaG(a,days[d][p+r]||{}),{});
+      return linhaTons({id:r,nome:t,ok,bad,tons:junta('t.'),graus:junta('g.')},x=>cells([x.ok,x.bad]))}).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
     <h3>Por dia</h3><table id="sumDays">${head('Dia')}<tbody>${keys.map(k=>`<tr><td>${k.split('-').reverse().join('/')}</td>${cells(sum([k],all))}</tr>`).join('')}</tbody></table>`)+'</div></div>');
   exMostra();
   // as somas também contam o Estudo e as rodadas interrompidas, que não aparecem na lista de exercícios
@@ -1812,7 +1829,7 @@ criaAjuda({
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela. O Siga-me também tem OFF e AUTO: a sequência espera por você, em vez de andar no tempo.'],
-  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons: “Praticar mais” mostra os que estão abaixo de 80%. Só as rodadas completas entram na comparação. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda o Estudo e as rodadas interrompidas, e têm um botão próprio para limpar.'],
+  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os graus e os tons: “Praticar mais” mostra os que estão abaixo de 80%. No Siga-me de escalas, o grau é o da nota tocada; na Avaliação de progressões, o de cada acorde. O que não tem grau pedido, como as pentatônicas fora do Siga-me, e as respostas antigas aparecem em “Sem grau registrado”. Só as rodadas completas entram na comparação. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda o Estudo e as rodadas interrompidas, e têm um botão próprio para limpar.'],
   semMidi:'Dá para estudar normalmente. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. No Siga-me, a precisão não é medida.'
 });
 
@@ -2310,7 +2327,7 @@ function barraCic(){
 // Ciclos do Estudo: um ciclo tem todos os acordes (ou as escalas) dos tons marcados, uma vez cada. st.feitos: quantos já saíram
 const cicLen=()=>st.tones.length*(isChords()?fieldDegs().length:CURTAS[st.mode]?1:7);
 const cicFim=()=>MT.ciclos()>0&&st.feitos>=MT.ciclos()*cicLen();
-function contaLit(){const p=st.lit;if(st.playing&&st.midi.ok&&p&&!p.ok){st.tally.tot++;if(p.tried)record(false,1,p.tone)}}   // trocou sem acertar; no histórico, só é erro se o usuário tentou
+function contaLit(){const p=st.lit;if(st.playing&&st.midi.ok&&p&&!p.ok){st.tally.tot++;if(p.tried)record(false,1,p.tone,umG(grauDe(p.tone,p.deg),false))}}   // trocou sem acertar; no histórico, só é erro se o usuário tentou
 function estudoFim(){
   const n=MT.ciclos();
   if(st.game!=='escala')contaLit();
@@ -2423,7 +2440,7 @@ function stopAuto(){TL.fim();GV.resultado(recRes(tallyTxt()));clearInterval(st.t
 // rodada da Avaliação: começa, avança pergunta a pergunta e termina na tela de resultado
 function startSession(g0){
   st.g0=g0||performance.now()+300;st.nextBeat=bts();
-  st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};
+  st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};st.gn={};
   st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.selfU=false;st.ex0=JSON.stringify(exConfig());
   TL.inicia({tipo:'janela',tit:tlTit(),pxs:90});
   newRound();tlRound();render();
@@ -2641,7 +2658,7 @@ function livrePlay(pl){
 function progPlay(pl){
   const r=st.round,d=r.degs[r.pos],want=chordPcs(r.field.chords[d]);
   if(sameChord(want,pl)){
-    const g=st.deg[r.field.chords[d].g];g.n++;if(!r.miss)g.ok++;saveSets();
+    const g=st.deg[r.field.chords[d].g];g.n++;if(!r.miss)g.ok++;saveSets();somaG(r.gn||(r.gn={}),umG(r.field.chords[d].g,!r.miss));
     r.pos++;r.miss=false;st.midi.msg=null;
     if(r.pos<r.degs.length)TL.resp(true);                 // o último é marcado ao encerrar a pergunta
     if(r.pos===r.degs.length){finishRound(!r.errs);return}
@@ -3036,8 +3053,8 @@ function sigaFimLivre(n){
   const ok=g.log.filter(r=>r.ok&&!r.errs).length,ms=g.log.filter(r=>r.ok).map(r=>Math.max(0,r.tOk-r.t0));
   g.med=ms.length?Math.round(ms.reduce((a,b)=>a+b,0)/ms.length):null;
   if(g.notes.length){                                     // ninguém tocou nada: não entra no histórico
-    const tn=recordTons(g.log.map((r,i)=>[g.items[i].tone,r.ok&&!r.errs]));
-    if(!g.cut)g.ex=saveEx({ok,n,ms:g.med,tn});
+    const som=recordTons(g.log.map((r,i)=>[g.items[i].tone,r.ok&&!r.errs,grauDe(g.items[i].tone,g.items[i].d)]));
+    if(!g.cut)g.ex=saveEx({ok,n,ms:g.med,...som});
     GV.resultado(recRes(`${ok} de ${n} certos de primeira (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`));
   }
   render();
@@ -3069,9 +3086,9 @@ function sigaEnd(n){
   g.items=g.items.slice(0,n);g.done=true;g.res=sigaEval(g);
   if(g.notes.length){                                     // ninguém tocou nada: não entra no histórico
     const ok=g.res.ev.filter(e=>e.s==='ok').length;
-    const tn=recordTons(g.res.ev.map(e=>[e.it.tone,e.s==='ok']));
+    const som=recordTons(g.res.ev.map(e=>[e.it.tone,e.s==='ok',grauDe(e.it.tone,e.it.d)]));
     const d=g.res.ev.filter(e=>e.hit&&e.hit.right).map(e=>Math.abs(e.d));
-    if(!g.cut)g.ex=saveEx({ok,n,dev:d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):null,tn});
+    if(!g.cut)g.ex=saveEx({ok,n,dev:d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):null,...som});
   }
   const ok=g.res.ev.filter(e=>e.s==='ok').length;
   if(g.notes.length)GV.resultado(recRes(`${ok} de ${n} no tempo (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`));
@@ -3254,14 +3271,14 @@ function answer(i){
 // encerra a pergunta: tempo, placar e desempenho do grau
 function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não conta
   const r=st.round;
-  r.tEnd=performance.now();r.certo=ok;r.ms=(r.tVer||r.tEnd)-r.t0;record(ok,1,r.tone);if(st.view==='game')(st.tn[r.tone]||(st.tn[r.tone]=[0,0]))[ok?0:1]++;
+  r.tEnd=performance.now();r.certo=ok;r.ms=(r.tVer||r.tEnd)-r.t0;const gn=grausDe(r,ok);record(ok,1,r.tone,gn);if(st.view==='game'){(st.tn[r.tone]||(st.tn[r.tone]=[0,0]))[ok?0:1]++;somaG(st.gn,gn)}
   TL.resp(ok,r.options.length?chordText(r.options[r.correct]):'');
   if(st.view==='game'){if(st.qIdx>=st.qSess)TL.fim();else TL.pausa(true)}   // o tempo entre uma pergunta e outra não entra
   if(st.view==='estudo'){r.answered=true;st.tally.tot++;if(ok)st.tally.ok++;renderStage();updateMidiUI();return}   // o Estudo não entra no placar da Avaliação
   st.totalMs+=r.ms;r.answered=true;st.total++;
   if(!CURTAS[st.mode]&&!r.prog){st.deg[r.deg].n++;if(ok)st.deg[r.deg].ok++;saveSets()}   // pentatônicas e blues não têm grau pedido; nas progressões, cada acorde já contou
   if(ok){st.score++;st.streak++}else st.streak=0;
-  if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total),tn:st.tn});   // última pergunta: exercício completo
+  if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total),tn:st.tn,gn:st.gn});   // última pergunta: exercício completo
   if(st.qIdx>=st.qSess){GV.resultado(recRes(`${st.score} de ${st.total} certas (${Math.round(st.score/st.total*100)}%)`));GV.fimExercicio()}
   render();
 }
@@ -3321,7 +3338,7 @@ $('#selMode').addEventListener('change',e=>{st.mode=e.target.value;settingsChang
 $('#selN').addEventListener('change',e=>{st.n=+e.target.value;if(st.round)updateControls();else render()});   // no meio da rodada, vale a partir da próxima pergunta
 $('#resetStats').addEventListener('click',e=>{
   e.preventDefault();
-  st.sets=noSets();st.deg=st.sets[st.game];st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};saveSets();
+  st.sets=noSets();st.deg=st.sets[st.game];st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};st.gn={};saveSets();
   updateControls();
 });
 if(innerWidth<=640||innerHeight<700)$('#statsBox').open=false;
@@ -3493,7 +3510,7 @@ function evalPlay(att,before=[]){
     const f=buildField(st.lit.tone),c=f.chords[st.lit.deg];
     const want=chordPcs(c);
     if(sameChord(want,pl)){
-      st.lit.ok=true;st.lit.tOk=performance.now();if(seqOn())st.seqOk.add(st.lit.tone+'.'+st.lit.deg);st.tally.ok++;st.tally.tot++;record(true,1,st.lit.tone);
+      st.lit.ok=true;st.lit.tOk=performance.now();if(seqOn())st.seqOk.add(st.lit.tone+'.'+st.lit.deg);st.tally.ok++;st.tally.tot++;record(true,1,st.lit.tone,umG(grauDe(st.lit.tone,st.lit.deg),true));
       TL.resp(true);
       st.midi.msg={c:'ok',t:`Correto! ${pl.text}`+(semTempo()&&st.troca==='off'?'. Toque em Próximo para seguir.':'')};
     }else{
