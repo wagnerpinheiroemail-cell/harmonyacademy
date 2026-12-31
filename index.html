@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.84 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.85 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -195,6 +195,15 @@ body.study #grpB{display:flex}
 .aluno [hidden]{display:none}
 .mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
 .limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
+/* resultados: tons dentro de cada modo */
+.tomb{display:block;border:0!important;background:none!important;color:inherit;font:inherit;font-weight:600;padding:4px 0!important;text-align:left;white-space:normal;cursor:pointer}.tomb::before{content:'▸';display:inline-block;width:1.1em;color:var(--muted)}.tomb[aria-expanded=true]::before{content:'▾'}
+.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#f0b84a;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--muted)}
+/* resultados: exercício, Limpar e Fechar sempre visíveis no topo */
+#resumo header{flex-wrap:wrap;z-index:2;border-bottom:1px solid var(--line)}#resumo header h2{flex:1;min-width:0}
+#sumFilter{flex:1 1 100%;min-width:0;max-width:100%}#sumFilter[hidden]{display:none}#sumFilter label{display:block;margin-bottom:3px;font-size:.75rem;color:var(--muted)}
+#resumo{width:min(1240px,96vw)}.sumg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 30px;align-items:start}
+@media(min-width:900px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#resumo header{flex-wrap:nowrap;align-items:flex-start}#resumo header h2{flex:0 1 auto;max-width:260px;padding-top:4px}#sumFilter{order:1;flex:1 1 0}#sumClose{order:2;margin-left:auto}#sumFilter .sumex{flex-wrap:nowrap}.sumex select{flex:0 1 auto}#sumLimpa{flex:none;max-width:60%}}
+.sumex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sumex select{min-width:0;max-width:100%}#sumLimpa .limpar{margin:0}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 #alOk,#nmOk{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -265,16 +274,12 @@ body.siga .stage{overflow-y:auto}
 .prg .chip strong{font-size:clamp(14px,min(3.4vw,6vh),46px)}
 .prg .chip.cur{border-color:#fff;box-shadow:0 0 0 1px #fff}
 .exs{display:flex;flex-direction:column;gap:8px}
-.exs details{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.exs summary{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;list-style:none}
-.exs summary::-webkit-details-marker{display:none}
-.exs summary::before{content:'▸';color:var(--muted)}
-.exs details[open] summary::before{content:'▾'}
+.exs button{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.exs button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;cursor:pointer;color:inherit;font:inherit;text-align:left}.exs [aria-current]{border-color:var(--accent)}
 .exs .nm{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.3}
 .exs .nm small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .exs .rs{text-align:right;font-size:20px;font-weight:800;white-space:nowrap}
 .exs .rs small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.exb{padding:0 12px 10px}
 .evo{position:relative;margin:4px 0 8px}
 .evo svg{display:block;width:100%;height:170px;touch-action:pan-y}
 .evo text{fill:var(--muted);font-size:12px}
@@ -287,8 +292,7 @@ body.siga .stage{overflow-y:auto}
   .resumo header{margin:-18px -12px 0;padding:14px 12px}
   .resumo th,.resumo td{padding:6px 3px;font-size:13px}
   .resumo thead th{font-size:11px}
-  .exs summary{gap:8px;padding:10px 8px}
-  .exb{padding:0 6px 8px}
+  .exs button{gap:8px;padding:10px 8px}
   .exs .rs{font-size:17px}
 }
 /* Configurações recolhidas: no lugar dos campos fica uma linha com o que está escolhido */
@@ -679,11 +683,11 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.84 — 31/12/2026">v1.84<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.85 — 31/12/2026">v1.85<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
-  <header><h2 id="sumTitle">Resumo</h2><button class="sumbtn" id="sumClose">Fechar</button></header>
+  <header><h2 id="sumTitle">Resumo</h2><button class="sumbtn" id="sumClose">Fechar</button><div id="sumFilter" hidden><label for="sumEx">Evolução no exercício</label><div class="sumex"><select id="sumEx" class="sel" autocomplete="off"></select><div id="sumLimpa"></div></div></div></header>
   <div id="sumBody"></div>
 </dialog>
 <dialog class="resumo acg" id="acDlg" aria-labelledby="acTit">
@@ -773,7 +777,7 @@ const acc=n=>n===0?'':n>0?'♯'.repeat(n):'♭'.repeat(-n);
 const rand=n=>Math.floor(Math.random()*n);
 const $=s=>document.querySelector(s);
 
-const st={bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',beatsE:1,trocaE:'auto',beatsAvE:1,trocaAvE:'auto',trocaS:'tempo',trocaN:'tempo',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
+const st={tn:{},bags:{},tones:[],lastTone:-1,totalMs:0,view:'estudo',bolsa:[],feitos:0,beats:8,troca:'tempo',beatsAv:8,trocaAv:'off',beatsE:1,trocaE:'auto',beatsAvE:1,trocaAvE:'auto',trocaS:'tempo',trocaN:'tempo',g0:0,nextBeat:0,qTotal:10,qSess:0,qIdx:0,finished:false,acc:'auto',midi:{ok:false,access:null,names:[],status:'off',msg:null,att:[],held:new Set(),before:[],timer:null,err:'',diag:{all:0,notes:0,last:'',by:new Map()}},ident:null,mini:true,quadro:'ambos',quadroE:'ambos',dedos:true,tally:{ok:0,tot:0},recent:[],shown:{},ans:{},cDeg:[0,0,0,0,0,0,0],cTone:{},timer:null,playing:false,swMs:0,swStart:0,order:'normal',inv:-1,enc:false,hands:1,side:'dir',left:'acorde',octs:1,dir:'ambas',fall:'igual',prog:0,beatsN:1,sigaSeq:true,ex:null,ex0:'',siga:null,sigaT:null,click:true,clk:false,bpm:80,seq:false,seqI:-1,seqOk:new Set(),auto:false,autoS:3,autoT:null,game:'acordes',sets:{acordes:ROMAN.map(()=>({n:0,ok:0})),escala:ROMAN.map(()=>({n:0,ok:0})),prog:ROMAN.map(()=>({n:0,ok:0}))},type:'tri',mode:'maior',n:3,round:null,score:0,total:0,streak:0,lastPos:-1,lastDeg:-1};
 st.deg=st.sets.acordes;
 const isChords=()=>st.game!=='escala',isProg=()=>st.game==='prog';
 const prog=()=>PROGS[st.prog],isBlues=()=>isProg()&&prog().blues;
@@ -849,25 +853,67 @@ function loadHist(){
 }
 function saveHist(){try{localStorage.setItem(HIST_KEY,JSON.stringify(hist))}catch(err){}}
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-function record(ok,n=1){
+// tom: o tom do que foi pedido. A soma por tom fica no mesmo dia, em 't.' + modo e modalidade: {tom:[acertos,erros]}
+function record(ok,n=1,tom){
   const days=loadHist(),k=dayKey(),day=days[k]||(days[k]={}),c=day[st.view+'.'+st.game]||(day[st.view+'.'+st.game]=[0,0]);
-  c[ok?0:1]+=n;if(aluno)saveHist();
-  if($('#resumo').open&&!$('.exs details[open]'))renderSummary();   // com um exercício aberto, espera a próxima abertura
+  c[ok?0:1]+=n;
+  if(tom!==undefined){const tk='t.'+st.view+'.'+st.game,ts=day[tk]||(day[tk]={}),x=ts[tom]||(ts[tom]=[0,0]);x[ok?0:1]+=n}
+  if(aluno)saveHist();
+  if($('#resumo').open)renderSummary();
+}
+// uma rodada do Siga-me: conta cada item no seu tom e devolve a soma por tom, para guardar com o exercício
+function recordTons(l){
+  const tn={};l.forEach(([t,ok])=>{(tn[t]||(tn[t]=[0,0]))[ok?0:1]++});
+  Object.entries(tn).forEach(([t,[a,b]])=>{if(a)record(true,a,t);if(b)record(false,b,t)});
+  return tn;
+}
+// exercícios de antes da soma por tom: os de um tom só entram na conta dele, uma vez. Nos de vários tons não há como saber
+function tonsAntigos(){
+  const l=loadEx(),fora=l.filter(e=>!e.tn&&e.c.to.length===1);if(!fora.length)return;
+  const days=loadHist();
+  fora.forEach(e=>{
+    const t=e.c.to[0],row=e.c.m+'.'+e.c.g,day=days[dayKey(new Date(e.t))],c=day&&day[row];e.tn={[t]:[e.ok,e.n-e.ok]};if(!c)return;
+    const ts=day['t.'+row]||(day['t.'+row]={}),x=ts[t]||(ts[t]=[0,0]),tem=i=>Object.values(ts).reduce((a,v)=>a+v[i],0);
+    [e.ok,e.n-e.ok].forEach((v,i)=>{x[i]+=Math.max(0,Math.min(v,c[i]-tem(i)))});
+  });
+  exMem[aluno]=l;
+  if(aluno){saveHist();try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:l}))}catch(err){}}
 }
 // tira das somas por modo e por dia o que veio de exercícios apagados. Uma rodada que passou da meia-noite tem parte no dia anterior
 function histTira(lista){
   const days=loadHist();
   lista.forEach(e=>{
-    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let ok=e.ok,bad=e.n-e.ok;
+    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let ok=e.ok,bad=e.n-e.ok;const tn=JSON.parse(JSON.stringify(e.tn||{}));
     [dayKey(d),dayKey(ant)].forEach(k=>{
       const c=days[k]&&days[k][row];if(!c)return;
+      const ts=days[k]['t.'+row]||{};
+      Object.entries(tn).forEach(([t,v])=>{const x=ts[t];if(!x)return;[0,1].forEach(i=>{const q=Math.min(v[i],x[i]);x[i]-=q;v[i]-=q});if(!x[0]&&!x[1])delete ts[t]});
       const a=Math.min(ok,c[0]),b=Math.min(bad,c[1]);c[0]-=a;c[1]-=b;ok-=a;bad-=b;
-      if(!c[0]&&!c[1]){delete days[k][row];if(!Object.keys(days[k]).length)delete days[k]}
+      if(!c[0]&&!c[1]){delete days[k][row];delete days[k]['t.'+row];if(!Object.keys(days[k]).length)delete days[k]}
     });
   });
   if(aluno)saveHist();
 }
+const tomDuplo=t=>{const f=([l,a])=>SOLFA[LETTERS[l]]+acc(a),a=f(TONIC_MAJ[t]),b={1:'Dó♯',3:'Ré♯',6:'Sol♭',8:'Sol♯',10:'Lá♯'}[t];return b?t===6?a+' / '+b:b+' / '+a:a};
+// Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,vez,tons:{tom:[ok,bad,vez]}}
+// "Praticar mais": até 3 tons com menos de 80% e pelo menos 3 respostas
+const tomAberto=new Set(),porCento=(a,b)=>a+b?Math.round(a/(a+b)*100):0;
+function linhaTons(r,nomeTom,cels){
+  const l=Object.entries(r.tons).map(([t,c])=>({t:+t,ok:c[0],bad:c[1],vez:c[2]||0})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad||a.t-b.t);
+  if(!l.length)return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
+  const ab=tomAberto.has(r.id),fraco=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3),s=(k)=>r[k]-l.reduce((a,x)=>a+x[k],0),resto={ok:s('ok'),bad:s('bad'),vez:s('vez')||0};
+  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco.length?`<small class="tomf">Praticar mais: ${fraco.map(x=>nomeTom(x.t)).join(', ')}</small>`:''}</td>${cels(r)}</tr>`
+    +l.map(x=>`<tr class="tomr" data-de="${r.id}"${ab?'':' hidden'}><td>${nomeTom(x.t)}</td>${cels(x)}</tr>`).join('')
+    +(resto.ok>0||resto.bad>0?`<tr class="tomr" data-de="${r.id}"${ab?'':' hidden'}><td>Sem o tom registrado</td>${cels(resto)}</tr>`:'');
+}
+function abreTons(e){
+  const b=e.target.closest('.tomb');if(!b)return;
+  const id=b.dataset.tom,ab=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',ab);if(ab)tomAberto.add(id);else tomAberto.delete(id);
+  b.closest('table').querySelectorAll('.tomr').forEach(x=>{if(x.dataset.de===id)x.hidden=!ab});
+}
 function renderSummary(){
+  tonsAntigos();
   const days=loadHist(),keys=Object.keys(days).sort().reverse();
   const sum=(ds,rows)=>ds.reduce((a,d)=>{rows.forEach(r=>{const c=days[d][r];if(c){a[0]+=c[0];a[1]+=c[1]}});return a},[0,0]);
   $('#sumTitle').textContent=aluno?'Resumo de '+alunoNome():'Resumo sem usuário';
@@ -878,12 +924,15 @@ function renderSummary(){
   };
   const head=t=>`<thead><tr><th>${t}</th><th>Acertos</th><th>Erros</th><th>Percentual</th></tr></thead>`;
   $('#sumBody').innerHTML=semUHTML()+(!keys.length&&!loadEx().length?'<p>Ainda não há respostas registradas. O histórico começa na próxima que você der.</p>':
-    `<h3>Exercícios e evolução</h3>${exListHTML()}`+(!keys.length?'':`<h3>Por modo e modalidade</h3><table id="sumModes">${head('Modo')}<tbody>${HIST_ROWS.map(([r,t])=>`<tr><td>${t}</td>${cells(sum(keys,[r]))}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
-    <h3>Por dia</h3><table id="sumDays">${head('Dia')}<tbody>${keys.map(k=>`<tr><td>${k.split('-').reverse().join('/')}</td>${cells(sum([k],all))}</tr>`).join('')}</tbody></table>`));
+    `<div class="sumg"><div id="sumA"><div class="exb" id="exBox"></div></div><div id="sumB">`+(!keys.length?'':`<h3>Por modo e modalidade</h3><p>Toque em um modo para ver os tons, do que mais precisa de treino ao melhor.</p><table id="sumModes">${head('Modo')}<tbody>${HIST_ROWS.map(([r,t])=>{
+      const [ok,bad]=sum(keys,[r]),tons={};keys.forEach(d=>Object.entries(days[d]['t.'+r]||{}).forEach(([k,v])=>{const x=tons[k]||(tons[k]=[0,0]);x[0]+=v[0];x[1]+=v[1]}));
+      return linhaTons({id:r,nome:t,ok,bad,tons},tomDuplo,x=>cells([x.ok,x.bad]))}).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
+    <h3>Por dia</h3><table id="sumDays">${head('Dia')}<tbody>${keys.map(k=>`<tr><td>${k.split('-').reverse().join('/')}</td>${cells(sum([k],all))}</tr>`).join('')}</tbody></table>`)+'</div></div>');
+  exMostra();
   // as somas também contam o Estudo e as rodadas interrompidas, que não aparecem na lista de exercícios
-  if(keys.length)$('#sumBody').append(limpaEx(0,()=>{
+  if(keys.length)$('#sumB').append(limpaEx(0,()=>{
     loadHist();if(aluno){hist.alunos[aluno]={};saveHist()}else histMem={};
-    renderSummary();$('#sumClose').focus()},'Limpar estas duas tabelas','Apagar os totais por modo e por dia? Os exercícios da lista acima ficam.'));
+    renderSummary();$('#sumClose').focus()},'Limpar estas duas tabelas','Apagar os totais por modo e por dia? Os exercícios ficam.'));
 }
 const semUHTML=()=>aluno?'':`<p class="semu"><span>Você está sem usuário: estes resultados somem ao fechar a página. ${antigos()?'Há resultados salvos antes neste aparelho, e você pode trazê-los ao criar um usuário.':'Para guardar os próximos, crie um usuário.'}</span><button type="button" class="sumbtn" data-novo>Criar usuário</button></p>`;
 
@@ -940,17 +989,27 @@ function exTxt(c){
   if(c.v)d.push('marcado pelo usuário');
   return {t:`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`,d:d.filter(Boolean).join(' · ')};
 }
-let exGroups=[];
+let exGroups=[],exSel='';   // exSel: a configuração do exercício escolhido no alto
 function exListHTML(){
   const by=new Map();
   loadEx().forEach(e=>{const k=JSON.stringify(e.c);by.has(k)?by.get(k).push(e):by.set(k,[e])});
   exGroups=[...by.values()].sort((a,b)=>b[b.length-1].t-a[a.length-1].t);   // o mais recente primeiro
-  if(!exGroups.length)return '<p>Cada rodada completa de Avaliação ou Siga-me fica salva aqui, para comparar com as próximas iguais.</p>';
-  return '<div class="exs">'+exGroups.map((g,i)=>{
+  if(!exGroups.length)return '';
+  return '<h3>Todos os exercícios</h3><div class="exs">'+exGroups.map((g,i)=>{
     const x=exTxt(g[0].c),l=g[g.length-1],p=g[g.length-2],d=p?exPct(l)-exPct(p):0;
-    return `<details data-i="${i}"><summary><span class="nm">${x.t}<small>${x.d}</small></span><span class="rs">${exPct(l)}%<small>${!p?'1 vez':`${d>0?'▲ '+points(d):d<0?'▼ '+points(-d):'= igual'} · ${g.length} vezes`}</small></span></summary><div class="exb"></div></details>`;
+    return `<button type="button" data-i="${i}"${JSON.stringify(g[0].c)===exSel?' aria-current="true"':''}><span class="nm">${x.t}<small>${x.d}</small></span><span class="rs">${exPct(l)}%<small>${!p?'1 vez':`${d>0?'▲ '+points(d):d<0?'▼ '+points(-d):'= igual'} · ${g.length} vezes`}</small></span></button>`;
   }).join('')+'</div>';
 }
+// o exercício escolhido no alto: a lista, o botão Limpar e a evolução
+function exMostra(){
+  exListHTML();const box=$('#exBox'),sel=$('#sumEx');$('#sumFilter').hidden=!exGroups.length;$('#sumLimpa').replaceChildren();
+  if(!exGroups.length){if(box)box.innerHTML='<p>Cada rodada completa de Avaliação ou Siga-me fica salva aqui, para comparar com as próximas iguais.</p>';return}
+  let i=exGroups.findIndex(g=>JSON.stringify(g[0].c)===exSel);if(i<0){i=0;exSel=JSON.stringify(exGroups[0][0].c)}
+  sel.replaceChildren(...exGroups.map((g,k)=>{const x=exTxt(g[0].c);return new Option(x.t+': '+x.d+' ('+g.length+')',k)}));sel.value=i;
+  exDetail(box,exGroups[i]);
+  $('#sumA').insertAdjacentHTML('beforeend',exListHTML());
+}
+function exEscolhe(i){exSel=JSON.stringify(exGroups[i][0].c);renderSummary();$('#resumo').scrollTop=0}
 // "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
 function limpaEx(n,apaga,rot='Limpar este exercício',perg='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício?'){
   const d=document.createElement('div');d.className='limpar';
@@ -965,10 +1024,10 @@ function exDetail(box,g){
   const rows=g.slice().reverse();
   box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
     +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>`;
-  box.prepend(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Sai também dos totais por modo e por dia
+  $('#sumLimpa').replaceChildren(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Sai também dos totais por modo e por dia
     const k=JSON.stringify(g[0].c),l=loadEx(),sai=e=>JSON.stringify(e.c)===k;histTira(l.filter(sai));exMem[aluno]=l.filter(e=>!sai(e));
     if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
-    renderSummary();($('.exs summary')||$('#sumClose')).focus()}));
+    renderSummary();($('#sumFilter').hidden?$('#sumClose'):$('#sumEx')).focus()}));
   const el=box.querySelector('.evo');if(!el)return;
   const pts=g.slice(-30),W=el.clientWidth||520,H=170,L=42,Rt=48,T=18,B=26,n=pts.length;
   const x=i=>L+(W-L-Rt)*i/(n-1),y=v=>T+(H-T-B)*(1-v/100),v=pts.map(exPct);
@@ -1748,7 +1807,7 @@ criaAjuda({
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela. O Siga-me também tem OFF e AUTO: a sequência espera por você, em vez de andar no tempo.'],
-  resultados:['Resumo','Acertos e erros por modo e por dia, e a evolução de cada exercício repetido com as mesmas opções. Só as rodadas completas entram na comparação. Abra um exercício e toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda o Estudo e as rodadas interrompidas, e têm um botão próprio para limpar.'],
+  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons: “Praticar mais” mostra os que estão abaixo de 80%. Só as rodadas completas entram na comparação. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda o Estudo e as rodadas interrompidas, e têm um botão próprio para limpar.'],
   semMidi:'Dá para estudar normalmente. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. No Siga-me, a precisão não é medida.'
 });
 
@@ -2246,7 +2305,7 @@ function barraCic(){
 // Ciclos do Estudo: um ciclo tem todos os acordes (ou as escalas) dos tons marcados, uma vez cada. st.feitos: quantos já saíram
 const cicLen=()=>st.tones.length*(isChords()?fieldDegs().length:CURTAS[st.mode]?1:7);
 const cicFim=()=>MT.ciclos()>0&&st.feitos>=MT.ciclos()*cicLen();
-function contaLit(){const p=st.lit;if(st.playing&&st.midi.ok&&p&&!p.ok){st.tally.tot++;if(p.tried)record(false)}}   // trocou sem acertar; no histórico, só é erro se o usuário tentou
+function contaLit(){const p=st.lit;if(st.playing&&st.midi.ok&&p&&!p.ok){st.tally.tot++;if(p.tried)record(false,1,p.tone)}}   // trocou sem acertar; no histórico, só é erro se o usuário tentou
 function estudoFim(){
   const n=MT.ciclos();
   if(st.game!=='escala')contaLit();
@@ -2359,7 +2418,7 @@ function stopAuto(){TL.fim();GV.resultado(recRes(tallyTxt()));clearInterval(st.t
 // rodada da Avaliação: começa, avança pergunta a pergunta e termina na tela de resultado
 function startSession(g0){
   st.g0=g0||performance.now()+300;st.nextBeat=bts();
-  st.score=0;st.total=0;st.streak=0;st.totalMs=0;
+  st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};
   st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.selfU=false;st.ex0=JSON.stringify(exConfig());
   TL.inicia({tipo:'janela',tit:tlTit(),pxs:90});
   newRound();tlRound();render();
@@ -2972,9 +3031,8 @@ function sigaFimLivre(n){
   const ok=g.log.filter(r=>r.ok&&!r.errs).length,ms=g.log.filter(r=>r.ok).map(r=>Math.max(0,r.tOk-r.t0));
   g.med=ms.length?Math.round(ms.reduce((a,b)=>a+b,0)/ms.length):null;
   if(g.notes.length){                                     // ninguém tocou nada: não entra no histórico
-    if(ok)record(true,ok);
-    if(n-ok)record(false,n-ok);
-    if(!g.cut)g.ex=saveEx({ok,n,ms:g.med});
+    const tn=recordTons(g.log.map((r,i)=>[g.items[i].tone,r.ok&&!r.errs]));
+    if(!g.cut)g.ex=saveEx({ok,n,ms:g.med,tn});
     GV.resultado(recRes(`${ok} de ${n} certos de primeira (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`));
   }
   render();
@@ -3006,10 +3064,9 @@ function sigaEnd(n){
   g.items=g.items.slice(0,n);g.done=true;g.res=sigaEval(g);
   if(g.notes.length){                                     // ninguém tocou nada: não entra no histórico
     const ok=g.res.ev.filter(e=>e.s==='ok').length;
-    if(ok)record(true,ok);
-    if(n-ok)record(false,n-ok);
+    const tn=recordTons(g.res.ev.map(e=>[e.it.tone,e.s==='ok']));
     const d=g.res.ev.filter(e=>e.hit&&e.hit.right).map(e=>Math.abs(e.d));
-    if(!g.cut)g.ex=saveEx({ok,n,dev:d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):null});
+    if(!g.cut)g.ex=saveEx({ok,n,dev:d.length?Math.round(d.reduce((a,b)=>a+b,0)/d.length):null,tn});
   }
   const ok=g.res.ev.filter(e=>e.s==='ok').length;
   if(g.notes.length)GV.resultado(recRes(`${ok} de ${n} no tempo (${Math.round(ok/n*100)}%)${g.cut?', interrompida':''}`));
@@ -3192,14 +3249,14 @@ function answer(i){
 // encerra a pergunta: tempo, placar e desempenho do grau
 function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não conta
   const r=st.round;
-  r.tEnd=performance.now();r.certo=ok;r.ms=(r.tVer||r.tEnd)-r.t0;record(ok);
+  r.tEnd=performance.now();r.certo=ok;r.ms=(r.tVer||r.tEnd)-r.t0;record(ok,1,r.tone);if(st.view==='game')(st.tn[r.tone]||(st.tn[r.tone]=[0,0]))[ok?0:1]++;
   TL.resp(ok,r.options.length?chordText(r.options[r.correct]):'');
   if(st.view==='game'){if(st.qIdx>=st.qSess)TL.fim();else TL.pausa(true)}   // o tempo entre uma pergunta e outra não entra
   if(st.view==='estudo'){r.answered=true;st.tally.tot++;if(ok)st.tally.ok++;renderStage();updateMidiUI();return}   // o Estudo não entra no placar da Avaliação
   st.totalMs+=r.ms;r.answered=true;st.total++;
   if(!CURTAS[st.mode]&&!r.prog){st.deg[r.deg].n++;if(ok)st.deg[r.deg].ok++;saveSets()}   // pentatônicas e blues não têm grau pedido; nas progressões, cada acorde já contou
   if(ok){st.score++;st.streak++}else st.streak=0;
-  if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total)});   // última pergunta: exercício completo
+  if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total),tn:st.tn});   // última pergunta: exercício completo
   if(st.qIdx>=st.qSess){GV.resultado(recRes(`${st.score} de ${st.total} certas (${Math.round(st.score/st.total*100)}%)`));GV.fimExercicio()}
   render();
 }
@@ -3259,7 +3316,7 @@ $('#selMode').addEventListener('change',e=>{st.mode=e.target.value;settingsChang
 $('#selN').addEventListener('change',e=>{st.n=+e.target.value;if(st.round)updateControls();else render()});   // no meio da rodada, vale a partir da próxima pergunta
 $('#resetStats').addEventListener('click',e=>{
   e.preventDefault();
-  st.sets=noSets();st.deg=st.sets[st.game];st.score=0;st.total=0;st.streak=0;st.totalMs=0;saveSets();
+  st.sets=noSets();st.deg=st.sets[st.game];st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};saveSets();
   updateControls();
 });
 if(innerWidth<=640||innerHeight<700)$('#statsBox').open=false;
@@ -3431,7 +3488,7 @@ function evalPlay(att,before=[]){
     const f=buildField(st.lit.tone),c=f.chords[st.lit.deg];
     const want=chordPcs(c);
     if(sameChord(want,pl)){
-      st.lit.ok=true;st.lit.tOk=performance.now();if(seqOn())st.seqOk.add(st.lit.tone+'.'+st.lit.deg);st.tally.ok++;st.tally.tot++;record(true);
+      st.lit.ok=true;st.lit.tOk=performance.now();if(seqOn())st.seqOk.add(st.lit.tone+'.'+st.lit.deg);st.tally.ok++;st.tally.tot++;record(true,1,st.lit.tone);
       TL.resp(true);
       st.midi.msg={c:'ok',t:`Correto! ${pl.text}`+(semTempo()&&st.troca==='off'?'. Toque em Próximo para seguir.':'')};
     }else{
@@ -3571,8 +3628,9 @@ $('#acInvs').addEventListener('click',e=>{const b=e.target.closest('[data-inv]')
 $('#acProx').addEventListener('click',()=>acVai(1));
 $('#acDlg').addEventListener('click',e=>{if(e.target===$('#acDlg'))$('#acDlg').close()});   // toque fora da janela
 $('#acDlg').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowLeft')acVai(-1);if(e.key==='ArrowRight')acVai(1)});
-$('#sumBtn').addEventListener('click',()=>{renderSummary();$('#resumo').showModal()});
-$('#sumBody').addEventListener('click',e=>{if(e.target.closest('[data-novo]')){$('#resumo').close();openAluno(false)}});
+$('#sumBtn').addEventListener('click',()=>{exSel='';$('#resumo').showModal();renderSummary();$('#resumo').scrollTop=0});   // aberto antes: o gráfico precisa da largura
+$('#sumEx').addEventListener('change',e=>exEscolhe(+e.target.value));
+$('#sumBody').addEventListener('click',e=>{abreTons(e);const x=e.target.closest('.exs [data-i]');if(x){exEscolhe(+x.dataset.i);return}if(e.target.closest('[data-novo]')){$('#resumo').close();openAluno(false)}});
 $('#sumBody').addEventListener('toggle',e=>{   // o detalhe é montado ao abrir, quando já há largura para o gráfico
   const d=e.target.closest('details');if(d&&d.open&&!d.dataset.ok){d.dataset.ok=1;exDetail(d.querySelector('.exb'),exGroups[+d.dataset.i])}
 },true);
