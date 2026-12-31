@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v1.81 (31/12/2026) -->
+<!-- Keyboard Harmony Academy v1.82 (31/12/2026) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -533,7 +533,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
       <option value="mel">Menor melódica</option>
       <option value="pentM">Pentatônica maior</option>
       <option value="pentm">Pentatônica menor</option>
-      <option value="blues">Blues</option>
+      <option value="blues">Blues menor</option>
       <option value="bluesM">Blues maior</option>
       <option value="bluesm">Blues menor</option>
     </select>
@@ -678,7 +678,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 1.81 — 31/12/2026">v1.81<span class="vd"> · 31/12/2026</span></span>
+<span class="ver" id="ver" title="Versão 1.82 — 31/12/2026">v1.82<span class="vd"> · 31/12/2026</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -711,7 +711,34 @@ const SCALE={maior:[0,2,4,5,7,9,11],nat:[0,2,3,5,7,8,10],harm:[0,2,3,5,7,8,11],m
 // escalas de 5 e 6 notas: só na modalidade Escalas (não formam campo harmônico) e sempre a partir da tônica.
 // l = letra de cada nota, contada da tônica; n = nome de cada grau
 const CURTAS={pentM:{l:[0,1,2,4,5],n:['1','2','3','5','6']},pentm:{l:[0,2,3,4,6],n:['1','♭3','4','5','♭7']},blues:{l:[0,2,3,4,4,6],n:['1','♭3','4','♭5','5','♭7']}};
-const MODE_CAP={maior:'Maior',nat:'Menor natural',harm:'Menor harmônica',mel:'Menor melódica',pentM:'Pentatônica maior',pentm:'Pentatônica menor',blues:'Blues',bluesM:'Blues maior',bluesm:'Blues menor'};
+const MODE_CAP={maior:'Maior',nat:'Menor natural',harm:'Menor harmônica',mel:'Menor melódica',pentM:'Pentatônica maior',pentm:'Pentatônica menor',blues:'Blues menor',bluesM:'Blues maior',bluesm:'Blues menor'};
+// as outras escalas do Keyboard Scale Academy, também só em Escalas e a partir da tônica. i = semitons; l = letras; n = graus; M = tom escrito como maior;
+// g = grupo na lista; x = o que a lista mostra depois do nome
+const OUTRAS={
+  blueM:{t:'Blues maior',i:[0,2,3,4,7,9],l:[0,1,2,2,4,5],n:['1','2','♭3','3','5','6'],M:1,g:''},
+  jon:{t:'Jônio',i:[0,2,4,5,7,9,11],l:[0,1,2,3,4,5,6],n:['1','2','3','4','5','6','7'],M:1,g:'G',x:' (maior) · 4 e 7'},
+  dor:{t:'Dórico',i:[0,2,3,5,7,9,10],l:[0,1,2,3,4,5,6],n:['1','2','♭3','4','5','6','♭7'],g:'G',x:' (menor) · 6'},
+  fri:{t:'Frígio',i:[0,1,3,5,7,8,10],l:[0,1,2,3,4,5,6],n:['1','♭2','♭3','4','5','♭6','♭7'],g:'G',x:' (menor) · ♭2'},
+  lid:{t:'Lídio',i:[0,2,4,6,7,9,11],l:[0,1,2,3,4,5,6],n:['1','2','3','♯4','5','6','7'],M:1,g:'G',x:' (maior) · ♯4'},
+  mix:{t:'Mixolídio',i:[0,2,4,5,7,9,10],l:[0,1,2,3,4,5,6],n:['1','2','3','4','5','6','♭7'],M:1,g:'G',x:' (maior) · ♭7'},
+  loc:{t:'Lócrio',i:[0,1,3,5,6,8,10],l:[0,1,2,3,4,5,6],n:['1','♭2','♭3','4','♭5','♭6','♭7'],g:'G',x:' (menor) · ♭5'},
+  tons:{t:'Tons inteiros',i:[0,2,4,6,8,10],l:[0,1,2,3,4,6],n:['1','2','3','♯4','♯5','♭7'],M:1,g:'S'},
+  crom:{t:'Cromática',i:[0,1,2,3,4,5,6,7,8,9,10,11],l:[0,1,1,2,2,3,4,4,5,5,6,6],n:['1','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'],M:1,g:'S'},
+  lidd:{t:'Lídio dominante (nordestina)',i:[0,2,4,6,7,9,10],l:[0,1,2,3,4,5,6],n:['1','2','3','♯4','5','6','♭7'],M:1,g:'J'},
+  alt:{t:'Alterada',i:[0,1,3,4,6,8,10],l:[0,1,2,2,3,5,6],n:['1','♭2','♭3','3','♯4','♭6','♭7'],g:'J'},
+  dimT:{t:'Diminuta tom-semitom',i:[0,2,3,5,6,8,9,11],l:[0,1,2,3,4,5,5,6],n:['1','2','♭3','4','♭5','♭6','6','7'],g:'J'},
+  dimS:{t:'Diminuta semitom-tom',i:[0,1,3,4,6,7,9,10],l:[0,1,2,2,3,4,5,6],n:['1','♭2','♭3','3','♯4','5','6','♭7'],g:'J'},
+  friD:{t:'Frígio dominante',i:[0,1,4,5,7,8,10],l:[0,1,2,3,4,5,6],n:['1','♭2','3','4','5','♭6','♭7'],M:1,g:'J'},
+  melJ:{t:'Menor melódica do jazz',i:[0,2,3,5,7,9,11],l:[0,1,2,3,4,5,6],n:['1','2','♭3','4','5','6','7'],g:'J'},
+  bebD:{t:'Bebop dominante',i:[0,2,4,5,7,9,10,11],l:[0,1,2,3,4,5,6,6],n:['1','2','3','4','5','6','♭7','7'],M:1,g:'J'},
+  bebM:{t:'Bebop maior',i:[0,2,4,5,7,8,9,11],l:[0,1,2,3,4,5,5,6],n:['1','2','3','4','5','♭6','6','7'],M:1,g:'J'},
+  majH:{t:'Maior harmônica',i:[0,2,4,5,7,8,11],l:[0,1,2,3,4,5,6],n:['1','2','3','4','5','♭6','7'],M:1,g:'O'},
+  hung:{t:'Menor húngara',i:[0,2,3,6,7,8,11],l:[0,1,2,3,4,5,6],n:['1','2','♭3','♯4','5','♭6','7'],g:'O'},
+  arab:{t:'Árabe (dupla harmônica)',i:[0,1,4,5,7,8,11],l:[0,1,2,3,4,5,6],n:['1','♭2','3','4','5','♭6','7'],M:1,g:'O'},
+  hira:{t:'Hirajoshi (japonesa)',i:[0,2,3,7,8],l:[0,1,2,4,5],n:['1','2','♭3','5','♭6'],g:'O'}
+};
+Object.entries(OUTRAS).forEach(([k,o])=>{SCALE[k]=o.i;CURTAS[k]=o;MODE_CAP[k]=o.t});
+const tomMaior=m=>['maior','pentM','bluesM'].includes(m)||!!(OUTRAS[m]&&OUTRAS[m].M);
 const SOLFA={C:'Dó',D:'Ré',E:'Mi',F:'Fá',G:'Sol',A:'Lá',B:'Si'};
 const solfa=n=>SOLFA[n[0]]+n.slice(1);
 // grafia do tom: [índice da letra, acidente]
@@ -765,6 +792,14 @@ const pedeDegs=()=>!isProg()&&ORDERS[ordem()]?.filter(temGrau)||fieldDegs();    
 const pedeTons=()=>{const k=st.game!=='acordes'?1:{quartas:5,quintas:7}[ordem()]||1;return st.tones.slice().sort((a,b)=>a*k%12-b*k%12)};
 const seqOn=()=>isProg()||!!st.seq;                                        // a progressão é sempre pedida em sequência
 // tom e escala para os títulos, como "Dó Maior"; no blues, só a tônica
+// a lista de escalas tem só o que serve para a modalidade, para a largura do campo ser a do nome mais longo que aparece
+const modeOps=[...$('#selMode').children];
+function modeLista(){
+  const esc=st.game==='escala',l=$('#selMode');if(l.dataset.g===String(esc))return;l.dataset.g=esc;
+  const op=([k,o])=>new Option(o.t+(o.x||''),k),de=g=>Object.entries(OUTRAS).filter(([,o])=>o.g===g).map(op),
+    gr=(t,g)=>{const e=document.createElement('optgroup');e.label=t;e.append(...de(g));return e};
+  l.replaceChildren(...modeOps.filter(o=>esc?!BLUES[o.value]:!CURTAS[o.value]),...(esc?[...de(''),gr('Modos gregos · nota característica','G'),...de('S'),gr('Jazz e dominantes','J'),gr('Outras cores','O')]:[]));
+}
 const keyTxt=f=>solfa(f.tonicName)+(!isProg()?' '+MODE_CAP[st.mode]:isBlues()?'':prog().m==='maior'?' Maior':' Menor');
 // blues em linhas de 4 compassos; nas telas estreitas, as progressões longas também
 const barsCls=()=>isProg()&&(prog().g.length>8||(prog().g.length===8&&innerWidth<700))?' bars':'';
@@ -875,7 +910,7 @@ const LIVRE={off:'avança pelo botão Próximo',auto:'avança ao acertar'};
 const trocaTxt=(b,esc)=>`${esc?'nota':'acorde'} a cada ${b===1?'clique':b+' cliques'}`;
 // descrição da configuração (no Siga-me, os exercícios antigos têm c.iv e c.d no lugar de cliques e ciclos). O tom é escrito sempre na mesma grafia, qualquer que seja a opção em Acidentes
 function exTxt(c){
-  const esc=c.g==='escala',p=c.p&&PROGS.find(x=>x.m+':'+x.g.join(' ')===c.p),minor=p?p.m==='menor'||p.m==='bluesm':!['maior','pentM','bluesM'].includes(c.e);
+  const esc=c.g==='escala',p=c.p&&PROGS.find(x=>x.m+':'+x.g.join(' ')===c.p),minor=p?p.m==='menor'||p.m==='bluesm':!tomMaior(c.e);
   const tom=t=>{const [l,a]=(minor?TONIC_MIN:TONIC_MAJ)[t]||[0,0];return SOLFA[LETTERS[l]]+acc(a)};
   const d=[c.to.length===12?'Todos os tons':c.to.map(tom).join(', '),
     p?p.txt+(p.blues?'':p.m==='menor'?', menor':', maior'):MODE_CAP[c.e]];
@@ -1653,12 +1688,12 @@ criaAjuda({
       ['Siga-me','Mostra o que tocar agora e o que vem a seguir, para você acompanhar no tempo. No fim, mostra quanto ficou no tempo e o desvio médio. Em Avançar, no Metrônomo, escolha OFF ou AUTO para seguir sem tempo marcado: aí o resultado mostra quantos você acertou de primeira e o tempo médio até acertar.']]],
     ['Modalidades',[
       ['Acordes','Os acordes do campo harmônico do tom.'],
-      ['Escalas','A escala a partir de um grau, como “Faça a escala do II grau de Dó Maior”. As pentatônicas e a blues são pedidas direto pelo tom.'],
+      ['Escalas','A escala a partir de um grau, como “Faça a escala do II grau de Dó Maior”. As pentatônicas, as de blues, os modos gregos e as outras escalas são pedidas direto pelo tom: com D, o Dórico é o de Ré.'],
       ['Progressões','Sequências prontas, como II V I, I V VI IV e blues, no tom escolhido.']]],
     ['O que estudar',[
       ['Tons','O teclado do alto da tela. Toque em uma tecla para incluir ou tirar o tom.'],
       ['Tipo','Tríades, com três notas, ou tétrades, com quatro.'],
-      ['Campo Harmônico ou Escala','A escala de origem. Em Acordes: maior, menor natural, menor harmônica, menor melódica e os acordes de blues. Em Escalas, também as pentatônicas e a blues.'],
+      ['Campo Harmônico ou Escala','A escala de origem. Em Acordes: maior, menor natural, menor harmônica, menor melódica e os acordes de blues. Em Escalas, todas as do Keyboard Scale Academy, nos mesmos grupos.'],
       ['Blues','Em Acordes, Blues maior tem I7, IV7 e V7, e Blues menor tem Im7, IVm7, V7 e VI7, sempre com sétima. Os 12 compassos ficam em Progressões.'],
       ['Progressão','A sequência de acordes a treinar.'],
       ['Oitavas, Sentido e Descida','Só em Escalas: o tamanho, se sobe, desce ou os dois, e como a menor melódica desce.']]],
@@ -1850,7 +1885,7 @@ function buildField(tone,mode=st.mode){
     if(encOn())encadeia(fieldDegs().map(d=>chords[d]));
     return {...f,chords,names,pcs};
   }
-  const [tl,ta]=(['maior','pentM'].includes(mode)?TONIC_MAJ:TONIC_MIN)[tone];
+  const [tl,ta]=(tomMaior(mode)?TONIC_MAJ:TONIC_MIN)[tone];
   const flat=ta<0||(tl===3&&ta===0);
   const S=SCALE[mode], size=st.type==='tri'?3:4, Q=st.type==='tri'?TRI:TET;
   const pcs=[],names=[],short=CURTAS[mode];
@@ -2076,7 +2111,7 @@ function setCfg(off){
 function updateControls(){
   document.querySelectorAll('#piano button').forEach(b=>{const on=st.tones.includes(+b.dataset.pc);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#selType').value=st.type||'';
-  $('#selMode').value=st.mode||'';
+  modeLista();$('#selMode').value=st.mode||'';
   $('#selN').value=st.n;
   const tr=trocaAt();$('#sSel').value=tr==='tempo'?bts():tr;
   $('#prox').hidden=!(st.playing&&semTempo());   // na Avaliação, o Próximo é o botão principal
@@ -2108,7 +2143,7 @@ function updateControls(){
   $('#grpSeq').style.display=st.view!=='game'&&st.game==='acordes'?'':'none';
   $('#selSeq').value=ORDERS[ordem()]?ordem():ordem()?1:0;
   const i3=$('#selInv').options[3];i3.hidden=i3.disabled=chordType()!=='tet'; // tríade não tem 3ª inversão
-  document.querySelectorAll('#selMode option').forEach(o=>{if(CURTAS[o.value])o.hidden=o.disabled=st.game!=='escala';if(BLUES[o.value])o.hidden=o.disabled=st.game==='escala'});
+  
   $('#grpEnc').style.display=encPode()?'':'none';$('#selEnc').value=st.enc?1:0;
   const nomeInv=encOn()?'Inversão inicial':'Inversão',livre=$('#selInv').options[4];
   $('#grpInv>span').textContent=nomeInv;$('#selInv').setAttribute('aria-label',nomeInv);livre.hidden=livre.disabled=encOn();
@@ -2578,6 +2613,58 @@ function fingeringShort(hand,abs,len){
   return hand==='esq'?best.reverse():best;
 }
 
+// dedos das escalas de OUTRAS: a mesma conta do Keyboard Scale Academy, para os dois aplicativos mostrarem os mesmos números
+const DE_D=["12312341","23123412","12312341","31234123","12312341","12341234","23412312","12312341","34123123","12312341","41231234","12312341"];
+const DE_E=["54321321","32143213","54321321","32143213","54321321","54321321","43213214","54321321","32143213","54321321","32143213","43214321"];
+function dedosScale(pts,hand,chrom,root,hept){
+  const R=hand==="R", blk=m=>[1,3,6,8,10].includes(m%12), out={};
+  if(chrom){
+    pts.forEach(m=>{
+      if(blk(m))out[m]=3;
+      else if(R)out[m]=(!blk(m-1)&&pts.includes(m-1))?2:1;
+      else out[m]=(!blk(m+1)&&pts.includes(m+1))?2:1;
+    });
+    return out;
+  }
+  if(hept){ // escalas de 7 notas: usa a digitação padrão da escala maior homônima
+    const T=(R?DE_D:DE_E)[root].split("").map(Number); let ok=true;
+    pts.forEach((m,k)=>{
+      let f;
+      if(R)f=(k>0&&k===pts.length-1&&k%7===0)?((k>7&&T[7]===1)?5:T[7]):T[k%7];
+      else f=k===0?T[0]:T[(k-1)%7+1];
+      out[m]=f; if(f===1&&blk(m))ok=false;
+    });
+    if(ok)return out;
+  }
+  // demais escalas: busca a melhor digitação (polegar fora das teclas pretas, passagens após o 3º ou 4º dedo)
+  const q=R?pts:pts.slice().reverse(), n=q.length, INF=1e9;
+  const own=(f,m)=>blk(m)?(f===1?100:f===5?1.5:f===2?.1:0):(f===1&&m%12===root?-2:0);
+  const tr=(g,f,gap)=>{
+    const d=f-g;
+    if(d===1)return gap<=2?0:1.2;
+    if(d===2)return gap>=3?.3:3.5;
+    if(f===1&&g>=2&&g<=4)return (g===2?4.5:g===3?2:2.4)+(R?(gap===1?0:1.5):(gap===2?0:1.5));
+    return INF;
+  };
+  const dp=[[]];
+  for(let f=1;f<=5;f++)dp[0][f]={c:own(f,q[0])+(R&&!blk(q[0])?(f-1)*.3:0),p:0};
+  for(let i=1;i<n;i++){
+    dp[i]=[];const gap=Math.abs(q[i]-q[i-1]);
+    for(let f=1;f<=5;f++){
+      let b={c:INF,p:0};
+      for(let g=1;g<=5;g++){const c=dp[i-1][g].c+tr(g,f,gap)+own(f,q[i]);if(c<b.c)b={c,p:g};}
+      dp[i][f]=b;
+    }
+  }
+  let f=1,bc=INF;for(let k=1;k<=5;k++)if(dp[n-1][k].c<bc){bc=dp[n-1][k].c;f=k;}
+  for(let i=n-1;i>=0;i--){out[q[i]]=f;f=dp[i][f].p;}
+  return out;
+}
+function dedosCurta(hand,mode,keys,len){
+  if(!OUTRAS[mode])return fingeringShort(hand,keys,len);
+  const d=dedosScale(keys,hand==='dir'?'R':'L',mode==='crom',keys[0]%12,len===7);return keys.map(k=>d[k]);
+}
+
 const bothSides=()=>st.side==='ambas';
 /* Sem o MIDI, o aplicativo não ouve o teclado: em escalas e progressões, o usuário confere a resposta e marca se acertou.
    r.ver: a resposta está na tela (no Estudo, sempre está); r.self: o que o usuário marcou */
@@ -2602,7 +2689,7 @@ function renderScaleRound(r){
   const f=r.field,s=$('#stage'),estudo=st.view==='estudo',study=estudo||!!r.ver,sides=bothSides()?['esq','dir']:[st.side],oct=r.span/12*sides.length;
   // na descida, as teclas certas ficam em azul-céu, contadas de novo a partir da nota mais aguda, e o teclado mostra as notas (e os dedos) da descida
   const down=r.pos>r.top,from=down&&r.top>0&&!r.answered?r.top:0,keys=down?r.dn:r.up,mode=down&&classic()?'nat':st.mode;
-  const fing=study&&(st.dedos||!estudo)?sides.map(h=>CURTAS[mode]?fingeringShort(h,keys,f.pcs.length):fingering(h,mode,(down?r.low:f).pcs,r.deg,keys.length)):null;   // só o Estudo mostra os dedos, e só se a opção estiver ligada
+  const fing=study&&(st.dedos||!estudo)?sides.map(h=>CURTAS[mode]?dedosCurta(h,mode,keys,f.pcs.length):fingering(h,mode,(down?r.low:f).pcs,r.deg,keys.length)):null;   // só o Estudo mostra os dedos, e só se a opção estiver ligada
   const nameAt=i=>(i>r.top?r.low:f).names[r.seq[i]];
   const hitAt=n=>{const i=r.abs.indexOf(n%r.span,from);return (i<r.pos&&!r.fal.has(i))||(i===r.pos&&r.lit)||(i===r.pos&&r.half&&r.half.hand===Math.floor(n/r.span))?i:-1};
   const vez=guia()&&!r.answered&&!r.fimN;   // a nota da vez, com contorno no quadro e, quando a resposta pode aparecer, na tecla
@@ -2732,7 +2819,7 @@ function sigaPass(){
     const f=buildField(tone);
     if(isChords()){pedeDegs().forEach(d=>out.push({tone,d,keys:keysOf(f.chords[d])}));return}
     const r={tone,deg:0,field:f};scaleSeq(r);
-    const sides=bothSides()?['esq','dir']:[st.side],fing=(keys,mode,pcs)=>sides.map(h=>CURTAS[mode]?fingeringShort(h,keys,pcs.length):fingering(h,mode,pcs,0,keys.length));
+    const sides=bothSides()?['esq','dir']:[st.side],fing=(keys,mode,pcs)=>sides.map(h=>CURTAS[mode]?dedosCurta(h,mode,keys,pcs.length):fingering(h,mode,pcs,0,keys.length));
     const up=fing(r.up,st.mode,f.pcs),dn=fing(r.dn,classic()?'nat':st.mode,r.low.pcs);
     r.seq.forEach((d,i)=>{
       const down=i>r.top,k=r.path[i];
@@ -3087,7 +3174,7 @@ function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não 
   render();
 }
 
-$('#selGame').addEventListener('change',e=>{st.game=e.target.value;if(isChords()&&CURTAS[st.mode])st.mode='maior';else if(!isChords()&&BLUES[st.mode])st.mode='blues';st.deg=st.sets[st.game];settingsChanged()});
+$('#selGame').addEventListener('change',e=>{st.game=e.target.value;if(isChords()&&CURTAS[st.mode])st.mode='maior';else if(!isChords()&&BLUES[st.mode])st.mode=st.mode==='bluesM'?'blueM':'blues';st.deg=st.sets[st.game];settingsChanged()});
 $('#selProg').addEventListener('change',e=>{st.prog=+e.target.value;settingsChanged()});
 $('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq===true&&st.playing&&st.view==='estudo')startAuto();else render()});
 $('#selView').addEventListener('change',e=>{st.view=e.target.value;settingsChanged()});
