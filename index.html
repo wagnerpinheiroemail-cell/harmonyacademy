@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.01 (01/01/2027) -->
+<!-- Keyboard Harmony Academy v2.02 (01/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -208,6 +208,7 @@ body.study.quiz #grpN{display:flex}body.study #grpB{display:flex}
 #resumo{width:min(1240px,96vw)}.sumg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 30px;align-items:start}
 @media(min-width:900px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#resumo header{flex-wrap:nowrap;align-items:flex-start}#resumo header h2{flex:0 1 auto;max-width:260px;padding-top:4px}#sumFilter{order:1;flex:1 1 0}#sumClose{order:2;margin-left:auto}#sumFilter .sumex{flex-wrap:nowrap}.sumex select{flex:0 1 auto}#sumLimpa{flex:none;max-width:60%}}
 .sumex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sumex select{min-width:0;max-width:100%}#sumLimpa .limpar{margin:0}
+.lixo{width:34px;padding:0 0 0 4px!important;text-align:right!important;vertical-align:middle!important}.lixo button{display:inline-grid;place-items:center;width:34px;height:30px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--muted,var(--mute));cursor:pointer;vertical-align:middle}.lixo button:hover,.lixo button:focus-visible{color:#e05252;background:#e0525222}.lixo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lixoq td{text-align:left!important}.lixoq .limpar{margin:2px 0}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .aluno .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 #alOk,#nmOk{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -665,7 +666,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.01 — 01/01/2027">v2.01<span class="vd"> · 01/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.02 — 01/01/2027">v2.02<span class="vd"> · 01/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1053,6 +1054,19 @@ function exMostra(){
   $('#sumA').insertAdjacentHTML('beforeend',exListHTML());
 }
 function exEscolhe(i){exSel=JSON.stringify(exGroups[i][0].c);renderSummary();$('#resumo').scrollTop=0}
+// lixeira no fim da linha de uma sessão: a pergunta aparece no lugar da linha, porque não dá para desfazer. apaga(): apaga só ela e refaz a tela
+function lixeira(tr,quando,apaga){
+  const c=document.createElement('td'),b=document.createElement('button');c.className='lixo';b.type='button';b.title='Excluir esta sessão';b.setAttribute('aria-label','Excluir a sessão de '+quando);
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';c.append(b);tr.append(c);
+  b.addEventListener('click',()=>{
+    const q=document.createElement('tr'),d=document.createElement('td'),l=document.createElement('div'),s=document.createElement('span'),g=document.createElement('div');
+    const bt=(t,k,f)=>{const x=document.createElement('button');x.type='button';x.className='sumbtn sbtn'+k;x.textContent=t;x.addEventListener('click',f);return x;};
+    q.className='lixoq';d.colSpan=tr.children.length;l.className='limpar';s.setAttribute('role','status');s.textContent='Excluir a sessão de '+quando+'? Não dá para desfazer.';
+    const nao=bt('Cancelar','',()=>{q.replaceWith(tr);b.focus();});
+    g.append(nao,bt('Excluir',' apaga',()=>{const r=document.getElementById('resumo'),y=r.scrollTop;apaga();r.scrollTop=y;document.getElementById('sumClose').focus({preventScroll:true});}));
+    l.append(s,g);d.append(l);q.append(d);tr.replaceWith(q);nao.focus();
+  });
+}
 // "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
 function limpaEx(n,apaga,rot='Limpar este exercício',perg='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício?'){
   const d=document.createElement('div');d.className='limpar';
@@ -1066,7 +1080,11 @@ function exDetail(box,g){
   const siga=g[0].c.m==='siga'&&!g[0].c.tr,num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):Number.isFinite(e.ms)?secTxt(e.ms)+' s':'–';
   const rows=g.slice().reverse(),muda=g.some(e=>e.rg)&&g.some(e=>!e.rg);
   box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
-    +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
+    +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
+  box.querySelectorAll('tbody tr').forEach((tr,i)=>{const e=rows[i];lixeira(tr,exDate(e)+' '+new Date(e.t).toTimeString().slice(0,5),()=>{   // sai também dos totais por modo e por dia
+    const l=loadEx(),k=JSON.stringify(e.c),j=l.findIndex(x=>x.t===e.t&&JSON.stringify(x.c)===k);if(j>=0){histTira([l[j]]);l.splice(j,1);exMem[aluno]=l;
+      if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:l}))}catch(err){}}
+    renderSummary()})});
   $('#sumLimpa').replaceChildren(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Sai também dos totais por modo e por dia
     const k=JSON.stringify(g[0].c),l=loadEx(),sai=e=>JSON.stringify(e.c)===k;histTira(l.filter(sai));exMem[aluno]=l.filter(e=>!sai(e));
     if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
@@ -1934,7 +1952,7 @@ criaAjuda({
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela.'],
-  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons e, em cada um, os acertos por grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e os tons abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um exercício só com esses graus e tons, na escala ou progressão do último exercício daquele modo. Nas progressões, ele traz a progressão inteira nesses tons. Sair, na faixa acima do exercício, volta às opções de antes. Na Avaliação de progressões, o grau é o de cada acorde. O que não tem grau pedido, como as pentatônicas, e as respostas antigas contam só nos números do tom. Na comparação entram as Avaliações completas e os Estudos com pelo menos um ciclo inteiro. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto ou em outra inversão, só com notas certas, não conta como erro. O acorde que passa sem ser tocado conta como erro no resultado do exercício. O asterisco marca os resultados de antes dessa regra. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda as rodadas interrompidas, e têm um botão próprio para limpar.'],
+  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons e, em cada um, os acertos por grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e os tons abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um exercício só com esses graus e tons, na escala ou progressão do último exercício daquele modo. Nas progressões, ele traz a progressão inteira nesses tons. Sair, na faixa acima do exercício, volta às opções de antes. Na Avaliação de progressões, o grau é o de cada acorde. O que não tem grau pedido, como as pentatônicas, e as respostas antigas contam só nos números do tom. Na comparação entram as Avaliações completas e os Estudos com pelo menos um ciclo inteiro. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto ou em outra inversão, só com notas certas, não conta como erro. O acorde que passa sem ser tocado conta como erro no resultado do exercício. O asterisco marca os resultados de antes dessa regra. No fim de cada linha, a lixeira exclui só aquela sessão, que sai também das tabelas por modo e por dia. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda as rodadas interrompidas, e têm um botão próprio para limpar.'],
   semMidi:'Dá para estudar normalmente. No Estudo de Acordes, ao tocar em Iniciar, cada acorde vira uma pergunta com opções, como na Avaliação, seguindo a Ordem, os Ciclos e o Avançar do Estudo. As respostas contam no Resumo, em Estudo, Acordes. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. O exercício só avança depois que você marca Acertei ou Errei, menos no Estudo de Progressões com um número de cliques: aí o acorde muda no tempo, e só conta o que você marcar.'
 });
 
