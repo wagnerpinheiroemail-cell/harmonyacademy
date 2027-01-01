@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.10 (01/01/2027) -->
+<!-- Keyboard Harmony Academy v2.11 (01/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -130,11 +130,11 @@ body.study.scales .selfm{width:100%;max-width:1100px;justify-content:flex-end}
 .stats td.g{color:var(--ok)} .stats td.a{color:#f0b84a} .stats td.r{color:var(--bad)}
 
 /* Estudo: só exibe o campo harmônico / a escala */
-body.study #grpN,body.study #grpQ,body.study #grpA,body.study .stats{display:none}
+body.study #grpQ,body.study #grpA,body.study .stats{display:none}
 #grpB{display:none}
 body:not(.study) #grpCic{display:none}
-body.study.quiz #grpN{display:flex}body.study #grpB{display:flex}
-#grpB>span,#grpN>span,#grpQ>span,#grpA>span{display:inline}
+body.study #grpB{display:flex}
+#grpB>span,#grpQ>span,#grpA>span{display:inline}
 .cd{display:none;position:fixed;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;z-index:5;pointer-events:none;place-items:center;background:conic-gradient(#fff calc(var(--p,100)*1%),rgba(255,255,255,.18) 0)}
 .cd.on{display:grid}
 .ver{position:fixed;top:11px;right:18px;z-index:5;font-size:11px;font-weight:700;color:#1a1b2e;opacity:.65;pointer-events:none;letter-spacing:.02em}
@@ -304,10 +304,7 @@ body.study.midi .hits,body.study.quiz .hits,body.study.scales .hits{display:bloc
 .blk .chip strong{font-size:var(--cf,clamp(9px,min(2.3cqw,30cqh),34px))}
 .blk .chip .mini{flex:none;display:block;width:88%;height:auto;align-self:center}
 .blk.nokeys .mini{display:none}
-#grpMini{display:none}
-body.study #grpMini{display:flex}
-#grpDedos>span,#grpQuadro>span{display:inline}
-#grpMini>span,#grpAcc>span{display:inline}
+#grpAcc>span{display:inline}
 
 @media (max-width:640px){
   .grp>span{display:none}
@@ -458,6 +455,19 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 /* ===== fim do bloco Ajuda ===== */
 /* tela estreita: Resumo, Gravações, Timeline e Iniciar ocupam as sobras das linhas das configurações, sem criar outra linha */
 /* tela larga: Gravar/Gravações e Timeline no começo da linha; o resto fica à direita */
+/* botão Quadro: o que aparece nos quadros, em um popup como o do Metrônomo */
+.qd-pan{width:min(400px,calc(100vw - 16px))}
+.qd-pan .qd-t{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;font-weight:600}
+.qd-t svg{flex:none;width:34px;height:22px;stroke-linecap:round;stroke-linejoin:round}
+.qd-cx{display:flex;gap:14px}.qd-pan .qd-cx label{display:flex;align-items:center;gap:7px;min-height:40px;font-weight:700;cursor:pointer}
+.qd-cx input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--gv-pri)}
+.qd-sn{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);overflow:hidden}
+.qd-sn button{width:54px;margin:0;padding:0;border:0;background:none;color:var(--gv-mute);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.qd-sn button[aria-pressed="true"]{background:var(--gv-pri);color:var(--gv-pri-ink)}
+#grpDedos.off{opacity:.45}#grpDedos.off button{cursor:default}
+/* com o botão Próximo na linha, Recolher fica só com a seta, para tudo caber em uma linha no tablet */
+@media (min-width:901px) and (max-width:1300px){.playbox:has(#prox:not([hidden])){gap:6px}.playbox:has(#prox:not([hidden])) #cfgLbl{display:none}.playbox:has(#prox:not([hidden])) #cfgBtn{min-width:34px;padding-right:9px}.playbox:has(#prox:not([hidden])) .go{gap:6px}}
+@media (max-width:480px){.qd-pan{padding:10px}.qd-pan .mt-l{gap:8px}.qd-pan .qd-t{gap:7px;font-size:14px}.qd-t svg{width:28px}.qd-cx{gap:9px}.qd-sn button{width:46px}.qd-pan select{font-size:15px}}
 @media (min-width:901px){.playbox{flex:1 0 100%}.playbox .gv-par{order:-3}.playbox .lt-par{order:-2}.playbox .mt{order:-1}#sumBtn{margin-left:auto}}
 @media (max-width:900px){.playbox{display:contents}.playbox .go{margin-left:auto}}
 /* campos mais estreitos, para a caixa e o botão da Timeline caberem sem tomar altura das respostas */
@@ -468,7 +478,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .ic svg{display:block;height:23px;stroke-linecap:round;stroke-linejoin:round}
 .ic i{font-size:19px;font-weight:700;font-style:normal;line-height:23px}
 .ic em{font-size:10px;font-weight:600;font-style:normal;line-height:12px;color:#b9bde6;white-space:nowrap}
-@media (max-width:640px){.controls .grp:not(#grpDedos):not(#grpMini):not(#grpAcc):not(#grpN):not(#grpQuadro)>span.ic{display:none!important}}
+@media (max-width:640px){.controls .grp:not(#grpAcc)>span.ic{display:none!important}}
 .controls .sel{padding-left:5px;padding-right:3px}
 .controls .step button{width:29px}.controls .seg button{padding-left:7px;padding-right:7px}
 .playbox{gap:8px}.go{gap:8px}
@@ -585,44 +595,6 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
       <option value="quinta">Baixo 1 5 8</option>
     </select>
   </div>
-  <div class="grp" id="grpOrder" title="Como o campo harmônico é exibido: na ordem da escala, em 4ªs ou em 5ªs"><span>Exibição</span>
-    <select class="sel" id="selOrder" aria-label="Exibição" autocomplete="off">
-      <option value="normal" title="Na ordem da escala: C D E F G A B em C maior">Padrão</option>
-      <option value="quartas" title="Ciclo das quartas">4ªs</option>
-      <option value="quintas" title="Ciclo das quintas">5ªs</option>
-    </select>
-  </div>
-  <div class="grp" id="grpSeq" title="Como os acordes são pedidos no exercício: sorteados, um a um na ordem da tela, ou pelo ciclo das 4ªs ou das 5ªs"><span class="ic"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3.5 11V9.5a4 4 0 0 1 4-4H21M22.5 13v1.5a4 4 0 0 1-4 4H5M17.5 1.8l4 3.7-4 3.7M8.5 14.8l-4 3.7 4 3.7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><em>Ordem</em></span>
-    <select class="sel" id="selSeq" aria-label="Ordem" autocomplete="off">
-      <option value="0">Aleatória</option>
-      <option value="1">Em sequência</option>
-      <option value="quartas" title="Em C maior: C F B° Em Am Dm G">Ciclo de 4ªs</option>
-      <option value="quintas" title="Em C maior: C G Dm Am Em B° F">Ciclo de 5ªs</option>
-    </select>
-  </div>
-  <div class="grp" id="grpQuadro" title="O que aparece escrito em cada quadro do Estudo"><span class="ic"><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="1" y="1" width="24" height="22" rx="4" fill="#23264a" stroke="#8f95cc" stroke-width="1.4"/><text x="13" y="9.2" font-size="8" font-weight="800" fill="#a99bff" text-anchor="middle">V</text><text x="13" y="20.8" font-size="13.5" font-weight="800" fill="currentColor" text-anchor="middle">G</text></svg><em>No quadro</em></span>
-    <select class="sel" id="selQuadro" aria-label="No quadro" autocomplete="off">
-      <option value="ambos">Ambos</option>
-      <option value="grau">Grau</option>
-      <option value="acorde">Acorde</option>
-      <option value="nenhum">Nenhum</option>
-    </select>
-  </div>
-  <div class="grp" id="grpMini" title="Mostrar um pequeno teclado dentro de cada quadro"><span class="ic"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="0.5" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="7.6" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="14.7" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="21.8" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="28.9" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="5.05" y="2" width="4.6" height="11.5" rx=".8" fill="#15172a"/><rect x="12.15" y="2" width="4.6" height="11.5" rx=".8" fill="#15172a"/><rect x="26.35" y="2" width="4.6" height="11.5" rx=".8" fill="#15172a"/></svg><em>Exibir teclado</em></span>
-    <select class="sel" id="selMini" aria-label="Exibir teclado" autocomplete="off">
-      <option value="1">Sim</option>
-      <option value="0">Não</option>
-    </select>
-  </div>
-  <div class="grp" id="grpDedos" title="Mostrar o número do dedo de cada nota, para a mão escolhida"><span class="ic"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="0.5" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="7.6" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="14.7" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="21.8" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="28.9" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="5.05" y="0" width="4.6" height="7" rx=".7" fill="#15172a"/><rect x="12.15" y="0" width="4.6" height="7" rx=".7" fill="#15172a"/><rect x="26.35" y="0" width="4.6" height="7" rx=".7" fill="#15172a"/><path d="M7.9 25V11.6a3 3 0 0 1 6 0V25z" fill="#f2b98c" stroke="#15172a" stroke-width="1"/><path d="M9.6 12.3v-.8a1.3 1.3 0 0 1 2.6 0v.8a.8.8 0 0 1-.8.8h-1a.8.8 0 0 1-.8-.8z" fill="#fff3e6"/><path d="M9.5 17.6h2.8" stroke="#a8643a" stroke-width="1"/><path d="M15 25V10.4a3 3 0 0 1 6 0V25z" fill="#f2b98c" stroke="#15172a" stroke-width="1"/><path d="M16.7 11.1v-.8a1.3 1.3 0 0 1 2.6 0v.8a.8.8 0 0 1-.8.8h-1a.8.8 0 0 1-.8-.8z" fill="#fff3e6"/><path d="M16.6 16.4h2.8" stroke="#a8643a" stroke-width="1"/><path d="M22.1 25V11.3a3 3 0 0 1 6 0V25z" fill="#f2b98c" stroke="#15172a" stroke-width="1"/><path d="M23.8 12v-.8a1.3 1.3 0 0 1 2.6 0v.8a.8.8 0 0 1-.8.8h-1a.8.8 0 0 1-.8-.8z" fill="#fff3e6"/><path d="M23.7 17.3h2.8" stroke="#a8643a" stroke-width="1"/></svg><em>Exibir digitação</em></span>
-    <select class="sel" id="selDedos" aria-label="Exibir digitação" autocomplete="off">
-      <option value="1">Sim</option>
-      <option value="0">Não</option>
-    </select>
-  </div>
-  <div class="grp" id="grpN" title="Quantas opções aparecem a cada pergunta. Nenhuma: você responde tocando o acorde"><span class="ic"><svg viewBox="0 0 27 24" aria-hidden="true"><circle cx="4.5" cy="4" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 4H22" stroke="currentColor" stroke-width="2.6"/><circle cx="4.5" cy="12" r="2.9" fill="#35c77b" stroke="#35c77b" stroke-width="1.6"/><path d="M3 12l1.2 1.2 2-2.3" fill="none" stroke="#15172a" stroke-width="1.3"/><path d="M11 12H25" stroke="currentColor" stroke-width="2.6"/><circle cx="4.5" cy="20" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 20H20" stroke="currentColor" stroke-width="2.6"/></svg><em>Qtd de opções</em></span>
-    <select class="sel" id="selN" aria-label="Qtd de opções" autocomplete="off"><option value="0">Nenhuma</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
-  </div>
   <div class="grp" id="grpQ" title="Quantas perguntas tem cada rodada"><span data-s="Perguntas">No. de perguntas</span>
     <div class="step">
       <button id="qMinus" aria-label="Menos perguntas">−</button>
@@ -644,7 +616,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
     <select class="sel" id="selAluno" aria-label="Usuário" autocomplete="off"></select>
   </div>
   <span class="cfgtxt" id="cfgTxt"></span>
-  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan">Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div><span class="go" id="go"><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button><button class="play prox" id="prox" title="Passar para o próximo acorde. No computador, use também a seta para a direita" hidden>Próximo</button><button class="sumbtn" id="cfgBtn"><span id="cfgLbl">Recolher</span> <i aria-hidden="true"></i></button></span></div>
+  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan">Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div><div class="lt-par mt" id="qd"><button type="button" class="lt-btn mt-btn" id="qdBtn" aria-expanded="false" aria-controls="qdPan" title="O que aparece nos quadros do exercício">Quadro <i aria-hidden="true"></i></button></div><span class="go" id="go"><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button><button class="play prox" id="prox" title="Passar para o próximo acorde. No computador, use também a seta para a direita" hidden>Próximo</button><button class="sumbtn" id="cfgBtn"><span id="cfgLbl">Recolher</span> <i aria-hidden="true"></i></button></span></div>
   <div class="cyc" id="cyc" aria-hidden="true" hidden><i></i></div>
 </div>
 
@@ -655,6 +627,24 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
   <div class="mt-l" id="grpS"><label for="sSel"><span id="sTit">Avançar acorde a cada</span><small id="sLbl"></small></label><div class="mt-n" id="sPorSel"><select id="sSel" aria-label="Avançar acorde a cada" autocomplete="off"><option value="off">OFF</option><option value="auto">AUTO</option></select></div></div>
   <div class="mt-l" id="grpCic"><label for="cicl">Ciclos<small id="cicN"></small></label><div class="mt-n"><select id="cicl" autocomplete="off"><option value="0" selected>Sem parar</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option><option value="100">100</option></select></div></div>
   <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clkOn" autocomplete="off"></label>
+</div>
+
+<div class="mt-pan qd-pan" id="qdPan" role="group" aria-label="Quadro" hidden>
+  <div class="mt-l" id="grpOrder" title="Como o campo harmônico é exibido: na ordem da escala, em 4ªs ou em 5ªs"><label class="qd-t" for="selOrder"><svg viewBox="0 0 30 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="6" width="7" height="12" rx="1.5"/><rect x="11.5" y="6" width="7" height="12" rx="1.5"/><rect x="21.5" y="6" width="7" height="12" rx="1.5"/></g></svg>Ordem de exibição</label><div class="mt-n"><select id="selOrder" autocomplete="off">
+      <option value="normal" title="Na ordem da escala: C D E F G A B em C maior">Padrão</option>
+      <option value="quartas" title="Ciclo das quartas">4ªs</option>
+      <option value="quintas" title="Ciclo das quintas">5ªs</option>
+    </select></div></div>
+  <div class="mt-l" id="grpSeq" title="Como os acordes são pedidos no exercício: sorteados, um a um na ordem da tela, ou pelo ciclo das 4ªs ou das 5ªs"><label class="qd-t" for="selSeq"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3.5 11V9.5a4 4 0 0 1 4-4H21M22.5 13v1.5a4 4 0 0 1-4 4H5M17.5 1.8l4 3.7-4 3.7M8.5 14.8l-4 3.7 4 3.7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Ordem para tocar</label><div class="mt-n"><select id="selSeq" autocomplete="off">
+      <option value="0">Aleatória</option>
+      <option value="1">Em sequência</option>
+      <option value="quartas" title="Em C maior: C F B° Em Am Dm G">Ciclo de 4ªs</option>
+      <option value="quintas" title="Em C maior: C G Dm Am Em B° F">Ciclo de 5ªs</option>
+    </select></div></div>
+  <div class="mt-l" id="grpQuadro" title="O que aparece escrito em cada quadro do Estudo"><span class="qd-t" id="grpQuadroT"><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="1" y="1" width="24" height="22" rx="4" fill="#23264a" stroke="#8f95cc" stroke-width="1.4"/><text x="13" y="9.2" font-size="8" font-weight="800" fill="#a99bff" text-anchor="middle">V</text><text x="13" y="20.8" font-size="13.5" font-weight="800" fill="currentColor" text-anchor="middle">G</text></svg>Exibir no quadro</span><div class="qd-cx" role="group" aria-labelledby="grpQuadroT"><label><input type="checkbox" id="qdGrau" autocomplete="off">Grau</label><label><input type="checkbox" id="qdNome" autocomplete="off"><span id="qdNomeT">Acorde</span></label></div></div>
+  <div class="mt-l" id="grpMini" title="Mostrar um pequeno teclado dentro de cada quadro"><span class="qd-t" id="grpMiniT"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="0.5" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="7.6" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="14.7" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="21.8" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="28.9" y="2" width="6.6" height="20" rx="1.3" fill="#f4f1e6"/><rect x="5.05" y="2" width="4.6" height="11.5" rx=".8" fill="#15172a"/><rect x="12.15" y="2" width="4.6" height="11.5" rx=".8" fill="#15172a"/><rect x="26.35" y="2" width="4.6" height="11.5" rx=".8" fill="#15172a"/></svg>Exibir teclado</span><div class="qd-sn" role="group" aria-labelledby="grpMiniT"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></div>
+  <div class="mt-l" id="grpDedos" title="Mostrar o número do dedo de cada nota, para a mão escolhida"><span class="qd-t" id="grpDedosT"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="0.5" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="7.6" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="14.7" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="21.8" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="28.9" y="0" width="6.6" height="18" rx="1.2" fill="#f4f1e6"/><rect x="5.05" y="0" width="4.6" height="7" rx=".7" fill="#15172a"/><rect x="12.15" y="0" width="4.6" height="7" rx=".7" fill="#15172a"/><rect x="26.35" y="0" width="4.6" height="7" rx=".7" fill="#15172a"/><path d="M7.9 25V11.6a3 3 0 0 1 6 0V25z" fill="#f2b98c" stroke="#15172a" stroke-width="1"/><path d="M9.6 12.3v-.8a1.3 1.3 0 0 1 2.6 0v.8a.8.8 0 0 1-.8.8h-1a.8.8 0 0 1-.8-.8z" fill="#fff3e6"/><path d="M9.5 17.6h2.8" stroke="#a8643a" stroke-width="1"/><path d="M15 25V10.4a3 3 0 0 1 6 0V25z" fill="#f2b98c" stroke="#15172a" stroke-width="1"/><path d="M16.7 11.1v-.8a1.3 1.3 0 0 1 2.6 0v.8a.8.8 0 0 1-.8.8h-1a.8.8 0 0 1-.8-.8z" fill="#fff3e6"/><path d="M16.6 16.4h2.8" stroke="#a8643a" stroke-width="1"/><path d="M22.1 25V11.3a3 3 0 0 1 6 0V25z" fill="#f2b98c" stroke="#15172a" stroke-width="1"/><path d="M23.8 12v-.8a1.3 1.3 0 0 1 2.6 0v.8a.8.8 0 0 1-.8.8h-1a.8.8 0 0 1-.8-.8z" fill="#fff3e6"/><path d="M23.7 17.3h2.8" stroke="#a8643a" stroke-width="1"/></svg>Exibir digitação</span><div class="qd-sn" role="group" aria-labelledby="grpDedosT"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></div>
+  <div class="mt-l" id="grpN" title="Quantas opções aparecem a cada pergunta. Nenhuma: você responde tocando o acorde"><label class="qd-t" for="selN"><svg viewBox="0 0 27 24" aria-hidden="true"><circle cx="4.5" cy="4" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 4H22" stroke="currentColor" stroke-width="2.6"/><circle cx="4.5" cy="12" r="2.9" fill="#35c77b" stroke="#35c77b" stroke-width="1.6"/><path d="M3 12l1.2 1.2 2-2.3" fill="none" stroke="#15172a" stroke-width="1.3"/><path d="M11 12H25" stroke="currentColor" stroke-width="2.6"/><circle cx="4.5" cy="20" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 20H20" stroke="currentColor" stroke-width="2.6"/></svg>Quantidade de opções</label><div class="mt-n"><select id="selN" autocomplete="off"><option value="0">Nenhuma</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div></div>
 </div>
 
 <main class="stage" id="stage" aria-live="polite"></main>
@@ -672,7 +662,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.10 — 01/01/2027">v2.10<span class="vd"> · 01/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.11 — 01/01/2027">v2.11<span class="vd"> · 01/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1925,7 +1915,7 @@ criaAjuda({
   funcoes:[
     ['Modos',[
       ['Estudo','A resposta fica na tela, menos em Acordes sem o MIDI: aí cada acorde vira uma pergunta com opções. Em Acordes e Progressões, um acorde fica em destaque por vez e muda no tempo do metrônomo, quando você acerta (AUTO) ou só pelo botão Próximo (OFF), conforme o campo Avançar acorde a cada, do Metrônomo. Ele fica verde quando você toca certo. Em Escalas, o campo se chama Avançar nota a cada. Em AUTO, a nota avança quando você acerta e, no fim, vem a próxima escala. Em OFF e com um número de cliques, um contorno amarelo mostra a nota da vez. O teclado mostra o número dos dedos, se Exibir digitação estiver em Sim.'],
-      ['Avaliação','Faz perguntas sem mostrar a resposta. Em Acordes, escolha o acorde do grau pedido tocando na opção ou tocando o acorde no teclado. Para responder só tocando, deixe Qtd de opções em Nenhuma. No fim, mostra acertos e tempo médio.']]],
+      ['Avaliação','Faz perguntas sem mostrar a resposta. Em Acordes, escolha o acorde do grau pedido tocando na opção ou tocando o acorde no teclado. Para responder só tocando, deixe Quantidade de opções, no botão Quadro, em Nenhuma. No fim, mostra acertos e tempo médio.']]],
     ['Modalidades',[
       ['Acordes','Os acordes do campo harmônico do tom.'],
       ['Escalas','A escala a partir de um grau, como “Faça a escala do II grau de C Maior”. As pentatônicas, as de blues, os modos gregos e as outras escalas são pedidas direto pelo tom: com D escolhido, o Dórico começa em D.'],
@@ -1938,28 +1928,30 @@ criaAjuda({
       ['Progressão','A sequência de acordes a treinar.'],
       ['Oitavas, Sentido e Descida','Só em Escalas: o tamanho, se sobe, desce ou os dois, e como a menor melódica desce.']]],
     ['Como tocar',[
-      ['Encadeamento','Em Progressões e, no Estudo, também em Acordes, com a Ordem em sequência ou nos ciclos de 4ªs e 5ªs. Cada acorde vem na inversão mais próxima do anterior: as notas em comum ficam e as outras andam o mínimo. Você escolhe a inversão do primeiro acorde, e o aplicativo confere a nota mais grave dos outros. No Estudo, toque em um acorde para ver o caminho de cada nota.'],
+      ['Encadeamento','Em Progressões e, no Estudo, também em Acordes, com a Ordem para tocar em sequência ou nos ciclos de 4ªs e 5ªs. Cada acorde vem na inversão mais próxima do anterior: as notas em comum ficam e as outras andam o mínimo. Você escolhe a inversão do primeiro acorde, e o aplicativo confere a nota mais grave dos outros. No Estudo, toque em um acorde para ver o caminho de cada nota.'],
       ['Inversão','A nota mais grave do acorde: a fundamental (Root) ou a 1ª, 2ª ou 3ª inversão. Em Livre, vale qualquer uma.'],
       ['Mãos','Direita, esquerda ou ambas. Define os dedos mostrados e, em Ambas, o exercício pede as duas mãos.'],
       ['Mão esquerda','Em Ambas: acorde completo, baixo em duas oitavas ou baixo 1 5 8, sempre com a fundamental embaixo, para o acorde não virar outro, como C7M/E. A inversão vale só para a mão direita.']]],
+    ['Botão Quadro',[
+      ['O que é','Abre as opções do que aparece nos quadros, ao lado do Metrônomo. Só mostra o que vale para o exercício escolhido. Na Avaliação de Escalas e na de Progressões, ele não aparece.'],
+      ['Ordem de exibição','Só em Acordes: a ordem dos acordes na tela, a da escala, em 4ªs ou em 5ªs.'],
+      ['Ordem para tocar','Só no Estudo de Acordes: a ordem em que os acordes são pedidos, aleatória, em sequência ou pelos ciclos de 4ªs e de 5ªs.'],
+      ['Exibir no quadro','Só no Estudo. Em Acordes e Progressões, marque Grau, Acorde ou os dois. Em Escalas, vale para os quadros embaixo do teclado: marque Grau, Nota ou os dois. Sem nenhum marcado, esses quadros somem e o teclado aumenta. Para treinar acordes de memória, marque só Grau e deixe Exibir teclado em Não. Depois, toque no quadro se quiser conferir o acorde.'],
+      ['Exibir teclado','No Estudo de Acordes e de Progressões, mostra ou esconde o pequeno teclado de cada quadro. Em Escalas, o teclado está sempre na tela.'],
+      ['Exibir digitação','Só no Estudo: mostra ou esconde o número do dedo de cada nota, para a mão escolhida em Mãos. Nos acordes, só funciona com Exibir teclado em Sim, e os números ficam embaixo do teclado de cada quadro e nas teclas do acorde ampliado. É uma sugestão de digitação: 1 é o polegar e 5, o mindinho.'],
+      ['Quantidade de opções','Na Avaliação de Acordes e no Estudo de Acordes sem o MIDI: quantas opções aparecem em cada pergunta, na ordem de C a B. Em Nenhuma, você responde tocando o acorde no teclado, sem ver opções. Sem o MIDI, toque em Conferir e marque Acertei ou Errei: a próxima pergunta só vem depois disso.']]],
     ['O que aparece na tela',[
-      ['Exibição','A ordem dos acordes na tela: a da escala, em 4ªs ou em 5ªs.'],
-      ['Ordem','A ordem em que os acordes são pedidos: aleatória, em sequência ou pelos ciclos de 4ªs e de 5ªs.'],
       ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
-      ['No quadro','No Estudo de Acordes e Progressões, o que aparece em cada quadro: só o grau, só o acorde ou ambos. No Estudo de Escalas, vale para os quadros embaixo do teclado: só o grau, só a nota, ambos ou nenhum, que esconde esses quadros e aumenta o teclado. Para treinar acordes de memória, escolha Grau e deixe Exibir teclado em Não. Depois, toque no quadro se quiser conferir o acorde.'],
-      ['Exibir teclado','Mostra ou esconde o desenho do teclado com as notas.'],
-      ['Exibir digitação','No Estudo, mostra ou esconde o número do dedo de cada nota, para a mão escolhida em Mãos. Nos acordes, os números ficam embaixo do teclado de cada quadro e nas teclas do acorde ampliado. É uma sugestão de digitação: 1 é o polegar e 5, o mindinho.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
       ['Recolher e Expandir','Esconde os campos para sobrar mais espaço. O usuário e a Ajuda (?) continuam na tela.']]],
     ['Só na Avaliação',[
-      ['Qtd de opções','Quantas opções aparecem em cada pergunta, na ordem de C a B. Aparece também no Estudo de Acordes sem o MIDI. Em Nenhuma, você responde tocando o acorde no teclado, sem ver opções. Sem o MIDI, toque em Conferir e marque Acertei ou Errei: a próxima pergunta só vem depois disso.'],
       ['No. de perguntas','O tamanho da rodada.'],
       ['Próxima pergunta','Só em Progressões. Em OFF, só muda quando você toca em Próximo. Em AUTO, muda sozinha quando você acerta; se errar, fica na tela para você ver a resposta. Em segundos, espera esse tempo depois da resposta, certa ou errada. Em Acordes e Escalas, use o campo Avançar, no Metrônomo.'],
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela.'],
   resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons e, em cada um, os acertos por grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e os tons abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um exercício só com esses graus e tons, na escala ou progressão do último exercício daquele modo. Nas progressões, ele traz a progressão inteira nesses tons. Sair, na faixa acima do exercício, volta às opções de antes. Na Avaliação de progressões, o grau é o de cada acorde. O que não tem grau pedido, como as pentatônicas, e as respostas antigas contam só nos números do tom. Na comparação entram as Avaliações completas e os Estudos com pelo menos um ciclo inteiro. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto ou em outra inversão, só com notas certas, não conta como erro. O acorde que passa sem ser tocado conta como erro no resultado do exercício. O asterisco marca os resultados de antes dessa regra. No fim de cada linha, a lixeira exclui só aquela sessão, que sai também das tabelas por modo e por dia. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda as rodadas interrompidas, e têm um botão próprio para limpar.'],
-  semMidi:'Dá para estudar normalmente. No Estudo de Acordes, ao tocar em Iniciar, cada acorde vira uma pergunta com opções, como na Avaliação, seguindo a Ordem, os Ciclos e o Avançar do Estudo. As respostas contam no Resumo, em Estudo, Acordes. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. O exercício só avança depois que você marca Acertei ou Errei, menos no Estudo de Progressões com um número de cliques: aí o acorde muda no tempo, e só conta o que você marcar.'
+  semMidi:'Dá para estudar normalmente. No Estudo de Acordes, ao tocar em Iniciar, cada acorde vira uma pergunta com opções, como na Avaliação, seguindo a Ordem para tocar, os Ciclos e o Avançar do Estudo. As respostas contam no Resumo, em Estudo, Acordes. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. O exercício só avança depois que você marca Acertei ou Errei, menos no Estudo de Progressões com um número de cliques: aí o acorde muda no tempo, e só conta o que você marcar.'
 });
 
 /* ---------- Praticar o que errei ---------- */
@@ -1988,7 +1980,7 @@ const TL=criaTimeline({
   click:()=>emGrade()&&trocaAt()==='tempo'?{t0:st.g0,iv:beatMs()}:metro.on?metro:null,   // com Avançar por cliques, compara mesmo sem o som; em OFF e AUTO, só com o som do click
   mudou:()=>{if(st.round||st.view!=='game')renderStage()}
 });
-$('#ltAtiva').closest('.lt-par').before($('#mt'));   // Metrônomo junto da Timeline: à direita dela na tela larga (CSS) e antes dela na estreita, onde cabe em menos linhas
+$('#ltAtiva').closest('.lt-par').before($('#mt'),$('#qd'));   // Metrônomo e Quadro junto da Timeline: à direita dela na tela larga (CSS) e antes dela na estreita, onde cabe em menos linhas
 // o Metrônomo volta como foi deixado
 const MET_KEY='harmonyAcademy.metronomo';
 const BTS=['beats','beatsAv','beatsE','beatsAvE'],TROCAS=['troca','trocaAv','trocaE','trocaAvE'];   // Av: Avaliação de Acordes; E: cada nota do Estudo de Escalas; AvE: da Avaliação de Escalas
@@ -2372,6 +2364,42 @@ function setCfg(off){
   cfgUI();alinhaCampos();
   if(st.round||st.view!=='game')renderStage();   // os quadros se ajustam ao espaço novo
 }
+/* ---------- Botão Quadro: ordem, o que aparece em cada quadro, teclado, digitação e quantidade de opções ---------- */
+const dedosOn=()=>st.dedos&&(st.mini||noEsc());   // a digitação depende do teclado; em Escalas ele está sempre na tela
+const QD=(()=>{
+  const cx=$('#qd'),bt=$('#qdBtn'),pan=$('#qdPan');
+  const lugar=()=>{
+    const r=bt.getBoundingClientRect(),w=pan.offsetWidth,h=pan.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight;
+    pan.style.left=Math.max(8,Math.min(r.left,W-w-8))+'px';
+    pan.style.top=(r.bottom+6+h<=H-4?r.bottom+6:r.top-6-h>=4?r.top-6-h:Math.max(4,H-h-4))+'px';
+  };
+  const abre=v=>{pan.hidden=!v;bt.setAttribute('aria-expanded',String(v));if(v)lugar()};
+  bt.addEventListener('click',()=>abre(pan.hidden));
+  document.addEventListener('pointerdown',e=>{if(!pan.hidden&&!pan.contains(e.target)&&!cx.contains(e.target))abre(false)},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){abre(false);bt.focus()}},true);
+  addEventListener('resize',()=>{if(!pan.hidden)lugar()});
+  pan.addEventListener('keydown',e=>e.stopPropagation());   // as teclas daqui não valem como atalho do exercício
+  const grau=$('#qdGrau'),nome=$('#qdNome');
+  const marca=e=>{
+    const v=grau.checked?nome.checked?'ambos':'grau':nome.checked?'acorde':'nenhum';
+    if(v==='nenhum'&&isChords()){e.target.checked=true;showToast('Deixe Grau ou Acorde marcado.');return}   // só em Escalas dá para esconder os quadros
+    st[kQuadro()]=v;renderStage();
+  };
+  grau.addEventListener('change',marca);nome.addEventListener('change',marca);
+  const sn=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){f(b.dataset.v==='1');updateControls();renderStage()}});
+  sn('#grpMini',v=>{st.mini=v});sn('#grpDedos',v=>{st.dedos=v});
+  const poe=(id,v,off)=>$(id).querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String((b.dataset.v==='1')===!!v));b.disabled=!!off});
+  return {mostra(){
+    const est=st.view==='estudo',ac=st.game==='acordes',q=st[kQuadro()],sem=!noEsc()&&!st.mini,ve=(id,v)=>{$(id).style.display=v?'':'none'};
+    cx.style.display=est||ac?'':'none';if(!est&&!ac&&!pan.hidden)abre(false);   // a Avaliação de Escalas e a de Progressões não usam nada daqui
+    ve('#grpOrder',ac&&!(encOn()&&ORDERS[ordem()]));   // encadeado num ciclo, a tela já segue a ordem dele
+    ve('#grpSeq',est&&ac);ve('#grpQuadro',est);ve('#grpMini',est&&!noEsc());ve('#grpDedos',est);
+    ve('#grpN',ac&&(!est||quizEst()));   // no Estudo, só sem o MIDI
+    grau.checked=q==='ambos'||q==='grau';nome.checked=q==='ambos'||q==='acorde';$('#qdNomeT').textContent=isChords()?'Acorde':'Nota';
+    poe('#grpMini',st.mini);poe('#grpDedos',dedosOn(),sem);$('#grpDedos').classList.toggle('off',sem);
+    if(!pan.hidden)lugar();
+  }};
+})();
 function updateControls(){
   document.querySelectorAll('#piano button').forEach(b=>{const on=st.tones.includes(+b.dataset.pc);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#selType').value=st.type||'';
@@ -2394,17 +2422,13 @@ function updateControls(){
   $('#selGame').value=st.game;
   $('#grpInv').style.display=st.game==='escala'?'none':'';
   $('#grpType').style.display=st.game==='escala'||isBlues()||campoBlues()?'none':'';   // o blues é sempre com sétima
-  $('#grpN').style.display=st.game!=='acordes'?'none':'';                                  // na Avaliação, escalas e progressões são tocadas, sem opções
   $('#grpMode').style.display=isProg()?'none':'';
   const nomeEsc=st.game==='acordes'?'Campo Harmônico':'Escala';$('#grpMode>span').textContent=nomeEsc;$('#selMode').setAttribute('aria-label',nomeEsc);
   $('#selHands').style.display=st.game==='escala'?'none':'';
   $('#grpS').style.display=avMet()||st.view==='estudo'?'':'none';
   $('#grpA').style.display=isProg()?'':'none';   // em Acordes e Escalas, a troca fica no Metrônomo
-  $('#grpOrder').style.display=st.game==='acordes'&&!(encOn()&&ORDERS[ordem()])?'':'none';   // encadeado num ciclo, a tela já segue a ordem dele
   $('#selSide').style.display=st.game==='escala'?'':'none';
   $('#selSide').value=st.side;
-  $('#grpMini').style.display=st.game==='escala'?'none':'';
-  $('#grpSeq').style.display=st.view!=='game'&&st.game==='acordes'?'':'none';
   $('#selSeq').value=ORDERS[ordem()]?ordem():ordem()?1:0;
   const i3=$('#selInv').options[3];i3.hidden=i3.disabled=chordType()!=='tet'; // tríade não tem 3ª inversão
   
@@ -2428,9 +2452,7 @@ function updateControls(){
   if(document.activeElement!==$('#bVal'))$('#bVal').value=st.bpm;
   MT.mostra();
   metroSync();barraCic();
-  $('#selMini').value=st.mini?1:0;
-  $('#grpQuadro').style.display=st.view==='estudo'?'':'none';$('#selQuadro').options[2].text=isChords()?'Acorde':'Nota';{const o=$('#selQuadro').options[3];o.hidden=o.disabled=isChords()}$('#selQuadro').value=st[kQuadro()];   // Escalas e acordes guardam escolhas separadas
-  $('#grpDedos').style.display=st.view!=='game'?'':'none';$('#selDedos').value=st.dedos?1:0;
+  QD.mostra();
   renderAlunos();
   $('#selView').value=st.view;
   document.body.classList.toggle('study',st.view==='estudo');
@@ -2652,7 +2674,7 @@ function renderStudy(){
     const absOf=x=>st.hands===2?bothHands(x):voicing(x);
     const oct=Math.max(...acordesDe(f).map(x=>Math.floor(Math.max(...absOf(x))/12)+1));
     h+=`<section class="blk${st.mini?' withkeys':''}"><h3>${keyTxt(f)}</h3><div class="field${barsCls()}">`;
-    fieldDegs().map(d=>items[d]).forEach((x,i)=>{h+=`<div role="button" tabindex="0" title="Ver o acorde ampliado" data-ac="${t}.${i}" class="chip${noFoco(x.deg)?'':' fora'}${st.lit&&st.lit.tone===t&&st.lit.deg===x.deg?' lit'+(st.lit.ok?' ok':''):st.seqOk.has(t+'.'+x.deg)?' done':''}${st.ident&&st.ident.some(i=>i.tone===t&&i.deg===x.deg)?' ident':''}">${st.quadro==='ambos'?`<small>${x.roman}</small>`:''}<strong>${st.quadro==='grau'?x.roman:chordText(x)}</strong>${x.v?`<small class="iv">${invCurta(x)}</small>`:''}${st.mini?miniKeys(absOf(x),x.rootPc,oct,undefined,st.dedos?dedosDe(absOf(x),x):null):''}</div>`});
+    fieldDegs().map(d=>items[d]).forEach((x,i)=>{h+=`<div role="button" tabindex="0" title="Ver o acorde ampliado" data-ac="${t}.${i}" class="chip${noFoco(x.deg)?'':' fora'}${st.lit&&st.lit.tone===t&&st.lit.deg===x.deg?' lit'+(st.lit.ok?' ok':''):st.seqOk.has(t+'.'+x.deg)?' done':''}${st.ident&&st.ident.some(i=>i.tone===t&&i.deg===x.deg)?' ident':''}">${st.quadro==='ambos'?`<small>${x.roman}</small>`:''}<strong>${st.quadro==='grau'?x.roman:chordText(x)}</strong>${x.v?`<small class="iv">${invCurta(x)}</small>`:''}${st.mini?miniKeys(absOf(x),x.rootPc,oct,undefined,dedosOn()?dedosDe(absOf(x),x):null):''}</div>`});
     h+='</div></section>';
   });
   h+='</div>';
@@ -2674,7 +2696,7 @@ function acMostra(t,i,inv){
   // cada nota do acorde pula uma letra: 1, 3, 5 e 7
   const notasDe=c=>{const l=LETTERS.indexOf(c.root[0]);return new Map(c.key.split(',').map(Number).map((iv,k)=>{const pc=(c.rootPc+iv)%12,L=(l+2*k)%7;let v=((pc-LPC[L])%12+12)%12;if(v>6)v-=12;return [pc,{n:k?spell(LETTERS[L]+acc(v),pc,f.flat):c.root,iv}]}))},nota=notasDe(c);
   // o teclado tem o tamanho da inversão mais larga, para não mudar de uma para outra
-  const absDe=k=>st.hands===2?bothHands(c,k):voicing(c,k),abs=absDe(inv),oct=Math.max(...ints.map((_,k)=>Math.floor(Math.max(...absDe(k))/12)+1)),dd=st.dedos?dedosDe(abs,c):new Map();
+  const absDe=k=>st.hands===2?bothHands(c,k):voicing(c,k),abs=absDe(inv),oct=Math.max(...ints.map((_,k)=>Math.floor(Math.max(...absDe(k))/12)+1)),dd=dedosOn()?dedosDe(abs,c):new Map();
   $('#acTit').textContent=`${c.roman} em ${keyTxt(f)}`;
   $('#acBody').innerHTML=`<div class="acn">${chordText(c)}</div><div class="sgnow">${tecladoAc(new Map(abs.map(x=>[x,{t:nota.get(x%12).n,root:x%12===c.rootPc,d:dd.get(x)}])),oct)}</div><div class="notas">${
     voicing(c,inv).map(x=>nota.get(x%12)).map(x=>`<span${x.iv?'':' class="f"'}><b>${x.n}</b><small>${AC_IV[x.iv]||''}</small></span>`).join('')}</div>`;
@@ -3224,9 +3246,6 @@ hold($('#bMinus'),()=>setBpm((Math.ceil(st.bpm/5)-1)*5));
 hold($('#bPlus'),()=>setBpm((Math.floor(st.bpm/5)+1)*5));
 $('#bVal').addEventListener('change',e=>setBpm(+e.target.value));
 const kQuadro=()=>isChords()?'quadro':'quadroE';
-$('#selQuadro').addEventListener('change',e=>{st[kQuadro()]=e.target.value;renderStage()});
-$('#selDedos').addEventListener('change',e=>{st.dedos=e.target.value==='1';renderStage()});
-$('#selMini').addEventListener('change',e=>{st.mini=e.target.value==='1';updateControls();renderStage()});
 $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type==='tri'&&st.inv===3)st.inv=0;settingsChanged()});
 $('#selEnc').addEventListener('change',e=>{st.enc=e.target.value==='1';settingsChanged()});
 $('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;if(encOn()){settingsChanged();return}st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
