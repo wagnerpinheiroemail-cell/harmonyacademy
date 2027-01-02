@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.11 (01/01/2027) -->
+<!-- Keyboard Harmony Academy v2.12 (01/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -206,6 +206,10 @@ body.study #grpB{display:flex}
 #resumo header{flex-wrap:wrap;z-index:2;border-bottom:1px solid var(--line)}#resumo header h2{flex:1;min-width:0}
 #sumFilter{flex:1 1 100%;min-width:0;max-width:100%}#sumFilter[hidden]{display:none}#sumFilter label{display:block;margin-bottom:3px;font-size:.75rem;color:var(--muted)}
 #resumo{width:min(1240px,96vw)}.sumg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 30px;align-items:start}
+@media(min-width:900px) and (max-width:1099px){.sumg.sumg{grid-template-columns:minmax(0,1fr)}}
+/* a coluna da lixeira dos tons tira largura das outras */
+#sumModes .lixo{width:30px;padding:0!important}#sumModes .lixo button{width:30px}
+@media(min-width:641px){#sumModes th,#sumModes td{padding-left:4px;padding-right:4px}#sumModes thead th{font-size:12px}#sumModes .tn{min-width:4.2rem}#sumModes .tomr:not(.tgr) .gd:not(.lg){grid-template-columns:repeat(var(--gn),1.6rem)}}
 @media(min-width:900px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#resumo header{flex-wrap:nowrap;align-items:flex-start}#resumo header h2{flex:0 1 auto;max-width:260px;padding-top:4px}#sumFilter{order:1;flex:1 1 0}#sumClose{order:2;margin-left:auto}#sumFilter .sumex{flex-wrap:nowrap}.sumex select{flex:0 1 auto}#sumLimpa{flex:none;max-width:60%}}
 .sumex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sumex select{min-width:0;max-width:100%}#sumLimpa .limpar{margin:0}
 .lixo{width:34px;padding:0 0 0 4px!important;text-align:right!important;vertical-align:middle!important}.lixo button{display:inline-grid;place-items:center;width:34px;height:30px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--muted,var(--mute));cursor:pointer;vertical-align:middle}.lixo button:hover,.lixo button:focus-visible{color:#e05252;background:#e0525222}.lixo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lixoq td{text-align:left!important}.lixoq .limpar{margin:2px 0}
@@ -662,7 +666,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.11 — 01/01/2027">v2.11<span class="vd"> · 01/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.12 — 01/01/2027">v2.12<span class="vd"> · 01/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -901,7 +905,7 @@ function grausAntigos(){
 function histTira(lista){
   const days=loadHist();
   lista.forEach(e=>{
-    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let [ok,bad]=e.c.m==='estudo'?Object.values(e.tn||{}).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]):[e.ok,e.n-e.ok];const som=[['t.',e.tn],['m.',e.gn]].map(([p,x])=>[p+row,JSON.parse(JSON.stringify(x||{}))]);
+    const row=e.c.m+'.'+e.c.g,d=new Date(e.t),ant=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);let [ok,bad]=e.c.m==='estudo'||e.tf?Object.values(e.tn||{}).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]):[e.ok,e.n-e.ok];const som=[['t.',e.tn],['m.',e.gn]].map(([p,x])=>[p+row,JSON.parse(JSON.stringify(x||{}))]);
     [dayKey(d),dayKey(ant)].forEach(k=>{
       const c=days[k]&&days[k][row];if(!c)return;
       som.forEach(([p,tn])=>{const ts=days[k][p]||{};Object.entries(tn).forEach(([t,v])=>{const x=ts[t];if(!x)return;[0,1].forEach(i=>{const q=Math.min(v[i],x[i]);x[i]-=q;v[i]-=q});if(!x[0]&&!x[1])delete ts[t]})});
@@ -910,6 +914,21 @@ function histTira(lista){
     });
   });
   if(aluno)saveHist();
+}
+// tira um tom das somas de um modo, em todos os dias, mesmo o que veio de exercícios interrompidos. t vazio: o que ficou sem tom. As sessões da lista continuam,
+// mas deixam de contar esse tom (tf), para não descontar duas vezes se forem apagadas depois
+function histTiraTom(row,t){
+  const days=loadHist(),soma=o=>Object.values(o||{}).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);
+  const tira=g=>{if(g)Object.keys(g).forEach(k=>{if(k.slice(0,k.indexOf('.'))===t)delete g[k]})};
+  Object.keys(days).forEach(k=>{
+    const d=days[k],c=d[row],ts=d['t.'+row]||{};if(!c||t&&!ts[t])return;
+    if(t){const v=ts[t];c[0]=Math.max(0,c[0]-v[0]);c[1]=Math.max(0,c[1]-v[1]);delete ts[t]}else d[row]=soma(ts);
+    tira(d['m.'+row]);
+    if(!d[row][0]&&!d[row][1]){delete d[row];delete d['t.'+row];delete d['m.'+row];if(!Object.keys(d).length)delete days[k]}
+  });
+  const l=loadEx();let mudou=false;
+  if(t)l.forEach(e=>{if(e.c.m+'.'+e.c.g===row&&e.tn&&e.tn[t]){delete e.tn[t];tira(e.gn);e.tf=1;mudou=true}});
+  if(aluno){saveHist();if(mudou){exMem[aluno]=l;try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:l}))}catch(err){}}}
 }
 const tomDuplo=t=>{const f=([l,a])=>LETTERS[l]+acc(a),a=f(TONIC_MAJ[t]),b={1:'C♯',3:'D♯',6:'G♭',8:'G♯',10:'A♯'}[t];return b?t===6?a+' / '+b:b+' / '+a:a};
 // Uma linha por modo, que abre e mostra os tons dela, na ordem Dó, Dó♯, Ré... r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
@@ -925,16 +944,16 @@ function linhaTons(r,o,cels){
   const gs={};Object.entries(r.gm).forEach(([k,v])=>somaG(gs,{[k.slice(k.indexOf('.')+1)]:v}));
   const cols=Object.values(r.gm).some(v=>v[0]+v[1])?o.cols:[],lg=cols.length>8?' lg':'',nomeG=Object.fromEntries(cols);
   // os graus ficam ao lado do tom; no celular, ou com mais de 8 graus, numa linha própria logo abaixo
-  const linha=(c,nome,cs,num)=>{
+  const linha=(c,nome,cs,num,t)=>{
     const g=cs?`<span class="gd${lg}" style="--gn:${cols.length}">${cs}</span>`:'';
-    return `<tr class="tomr${c}${g?' cg'+lg:''}"${fim}<td><span class="tn">${nome}</span>${g}</td>${num}</tr>`+(g?`<tr class="tomr tgr${c}${lg}"${fim}<td colspan="4">${g}</td></tr>`:'');
+    return `<tr class="tomr${c}${g?' cg'+lg:''}"${t===undefined?'':` data-lx="${t}"`}${fim}<td><span class="tn">${nome}</span>${g}</td>${num}</tr>`+(g?`<tr class="tomr tgr${c}${lg}"${fim}<td colspan="5">${g}</td></tr>`:'');
   };
   const cel=(t,[k,n])=>{const c=r.gm[t+'.'+k];return c&&c[0]+c[1]?`<b class="${cor(c)}" title="${n}: ${c[0]} de ${c[0]+c[1]} (${porCento(c[0],c[1])}%)${c[0]+c[1]<MIN_COR?'. A cor aparece a partir de '+MIN_COR+' respostas':''}">${c[0]}</b>`:'<i>–</i>'};
   const s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
   return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}${!o.foco||o.foco(r.id)?FC.botao(r.id,l,o.semG&&o.semG(r.id)?[]:pior(gs).filter(x=>nomeG[x.t]),r.gm):''}</td>${cels(r)}</tr>`
-    +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td>')
-    +l.slice().sort((a,b)=>a.t-b.t).map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
-    +(o.sem&&(resto.ok||resto.bad)?linha('',o.sem,'',cels(resto)):'');
+    +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td><td class="lixo"></td>')
+    +l.slice().sort((a,b)=>a.t-b.t).map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x),x.t)).join('')
+    +(o.sem&&(resto.ok||resto.bad)?linha('',o.sem,'',cels(resto),''):'');
 }
 function abreTons(e){
   const b=e.target.closest('.tomb');if(!b)return;
@@ -960,6 +979,12 @@ function renderSummary(){
       return linhaTons({id:r,nome:t,ok,bad,tons:junta('t.'),gm},{tom:tomDuplo,cols,tit:'Por tom',rot:'os tons',sem:'Sem o tom registrado',foco:id=>!id.startsWith('siga.'),semG:id=>id.endsWith('.prog')},x=>cells([x.ok,x.bad]))}).join('')}</tbody><tfoot><tr><td>Total</td>${cells(sum(keys,all))}</tr></tfoot></table>
     <h3>Por dia</h3><table id="sumDays">${head('Dia')}<tbody>${keys.map(k=>`<tr><td>${k.split('-').reverse().join('/')}</td>${cells(sum([k],all))}</tr>`).join('')}</tbody></table>`)+'</div></div>');
   exMostra();
+  const nc=document.createElement('td');nc.className='lixo';
+  $('#sumBody').querySelectorAll('#sumModes tr').forEach(tr=>{   // a lixeira de cada tom; nas outras linhas, só o espaço da coluna
+    const t=tr.dataset.lx;if(t===undefined){if(tr.cells.length===4)tr.append(nc.cloneNode());return}
+    const row=tr.dataset.de,modo=HIST_ROWS.find(x=>x[0]===row)[1],nome=t===''?'as respostas sem tom':'o tom de '+tomDuplo(+t);
+    lixeira(tr,'',()=>{histTiraTom(row,t);renderSummary()},`Excluir ${nome}, em ${modo}`,`Excluir ${nome}, em ${modo}? As respostas saem dos totais por modo e por dia. As sessões da lista ficam.`);
+  });
   // as somas também contam o Estudo e as rodadas interrompidas, que não aparecem na lista de exercícios
   if(keys.length)$('#sumB').append(limpaEx(0,()=>{
     loadHist();if(aluno){hist.alunos[aluno]={};saveHist()}else histMem={};
@@ -1050,14 +1075,14 @@ function exMostra(){
   $('#sumA').insertAdjacentHTML('beforeend',exListHTML());
 }
 function exEscolhe(i){exSel=JSON.stringify(exGroups[i][0].c);renderSummary();$('#resumo').scrollTop=0}
-// lixeira no fim da linha de uma sessão: a pergunta aparece no lugar da linha, porque não dá para desfazer. apaga(): apaga só ela e refaz a tela
-function lixeira(tr,quando,apaga){
-  const c=document.createElement('td'),b=document.createElement('button');c.className='lixo';b.type='button';b.title='Excluir esta sessão';b.setAttribute('aria-label','Excluir a sessão de '+quando);
+// lixeira no fim da linha de uma sessão ou de um tom: a pergunta aparece no lugar da linha, porque não dá para desfazer. apaga(): apaga só ela e refaz a tela
+function lixeira(tr,quando,apaga,tit='Excluir esta sessão',perg='Excluir a sessão de '+quando+'?'){
+  const c=document.createElement('td'),b=document.createElement('button');c.className='lixo';b.type='button';b.title=tit;b.setAttribute('aria-label',quando?'Excluir a sessão de '+quando:tit);
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';c.append(b);tr.append(c);
   b.addEventListener('click',()=>{
     const q=document.createElement('tr'),d=document.createElement('td'),l=document.createElement('div'),s=document.createElement('span'),g=document.createElement('div');
     const bt=(t,k,f)=>{const x=document.createElement('button');x.type='button';x.className='sumbtn sbtn'+k;x.textContent=t;x.addEventListener('click',f);return x;};
-    q.className='lixoq';d.colSpan=tr.children.length;l.className='limpar';s.setAttribute('role','status');s.textContent='Excluir a sessão de '+quando+'? Não dá para desfazer.';
+    q.className='lixoq';d.colSpan=tr.children.length;l.className='limpar';s.setAttribute('role','status');s.textContent=perg+' Não dá para desfazer.';
     const nao=bt('Cancelar','',()=>{q.replaceWith(tr);b.focus();});
     g.append(nao,bt('Excluir',' apaga',()=>{const r=document.getElementById('resumo'),y=r.scrollTop;apaga();r.scrollTop=y;document.getElementById('sumClose').focus({preventScroll:true});}));
     l.append(s,g);d.append(l);q.append(d);tr.replaceWith(q);nao.focus();
@@ -1950,7 +1975,7 @@ criaAjuda({
       ['Desempenho por grau','Mostra em quais graus você acerta mais. Zerar limpa só essa tabela e o placar.'],
       ['Teclas do computador','De 1 a 9 escolhem a opção, e Enter inicia ou avança.']]]],
   troca:['Avançar acorde ou nota a cada','Quantos cliques dura cada acorde ou, em Escalas, cada nota, de 1 a 20. No Estudo há mais duas opções: em OFF, só muda quando você toca em Próximo; em AUTO, muda sozinho quando você acerta. A Avaliação de Acordes tem as mesmas opções: com um número, a pergunta muda ao fim dos cliques e, se você não respondeu a tempo, conta como erro; em AUTO, se errar, ela fica na tela até você tocar em Próximo. A Avaliação de Escalas também tem OFF, AUTO e 1 a 20, por nota: a nota que passa sem você tocar conta como erro, e o contorno amarelo no quadro mostra qual é a vez, sem dizer o nome dela.'],
-  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons e, em cada um, os acertos por grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e os tons abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um exercício só com esses graus e tons, na escala ou progressão do último exercício daquele modo. Nas progressões, ele traz a progressão inteira nesses tons. Sair, na faixa acima do exercício, volta às opções de antes. Na Avaliação de progressões, o grau é o de cada acorde. O que não tem grau pedido, como as pentatônicas, e as respostas antigas contam só nos números do tom. Na comparação entram as Avaliações completas e os Estudos com pelo menos um ciclo inteiro. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto ou em outra inversão, só com notas certas, não conta como erro. O acorde que passa sem ser tocado conta como erro no resultado do exercício. O asterisco marca os resultados de antes dessa regra. No fim de cada linha, a lixeira exclui só aquela sessão, que sai também das tabelas por modo e por dia. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda as rodadas interrompidas, e têm um botão próprio para limpar.'],
+  resultados:['Resumo','A evolução de cada exercício repetido com as mesmas opções, escolhido na lista do alto, e os acertos e erros por modo e por dia. Toque em um modo para ver os tons e, em cada um, os acertos por grau. Cada número é a quantidade de acertos daquele grau naquele tom, e a cor segue o percentual: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo disso. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e os tons abaixo de 80%, com pelo menos 5 respostas. Toque em Praticar o que errei para abrir um exercício só com esses graus e tons, na escala ou progressão do último exercício daquele modo. Nas progressões, ele traz a progressão inteira nesses tons. Sair, na faixa acima do exercício, volta às opções de antes. Na Avaliação de progressões, o grau é o de cada acorde. O que não tem grau pedido, como as pentatônicas, e as respostas antigas contam só nos números do tom. Na comparação entram as Avaliações completas e os Estudos com pelo menos um ciclo inteiro. Com o MIDI, só conta como acerto o acorde certo de primeira: se entrar uma nota que não é dele, ele conta como erro, mesmo que você acerte depois. Acorde incompleto ou em outra inversão, só com notas certas, não conta como erro. O acorde que passa sem ser tocado conta como erro no resultado do exercício. O asterisco marca os resultados de antes dessa regra. No fim de cada linha, a lixeira exclui só aquela sessão, que sai também das tabelas por modo e por dia. Toque em Limpar este exercício para apagar só os resultados dele, que saem também das tabelas por modo e por dia. Essas tabelas contam ainda os exercícios interrompidos, que não viram sessão na lista. Para tirar um tom delas, abra o modo e toque na lixeira da linha do tom. As sessões da lista ficam. O botão Limpar estas duas tabelas apaga todos os totais.'],
   semMidi:'Dá para estudar normalmente. No Estudo de Acordes, ao tocar em Iniciar, cada acorde vira uma pergunta com opções, como na Avaliação, seguindo a Ordem para tocar, os Ciclos e o Avançar do Estudo. As respostas contam no Resumo, em Estudo, Acordes. Em Avaliação de Acordes, toque na opção da tela ou, sem opções, marque você mesmo se acertou. Em Escalas e Progressões, você mesmo marca se acertou. O exercício só avança depois que você marca Acertei ou Errei, menos no Estudo de Progressões com um número de cliques: aí o acorde muda no tempo, e só conta o que você marcar.'
 });
 
