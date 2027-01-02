@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.16 (02/01/2027) -->
+<!-- Keyboard Harmony Academy v2.17 (02/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -464,6 +464,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 /* tela estreita: Resumo, Gravações, Timeline e Iniciar ocupam as sobras das linhas das configurações, sem criar outra linha */
 /* tela larga: Gravar/Gravações e Timeline no começo da linha; o resto fica à direita */
 /* botão Configurações: o que aparece nos quadros, em um popup como o do Metrônomo */
+#qdBtn,#mtBtn{gap:6px}#qdBtn svg,#mtBtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
 .qd-pan{width:min(400px,calc(100vw - 16px))}
 .qd-pan .qd-t{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;font-weight:600}
 .qd-t svg{flex:none;width:34px;height:22px;stroke-linecap:round;stroke-linejoin:round}
@@ -496,7 +497,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .playbox .play.prox{min-width:0;padding-left:12px;padding-right:12px;background:var(--accent);color:#fff}.play.prox[hidden]{display:none}
 @media (max-width:480px){.go:has(#prox:not([hidden])) .sw{display:none}}   /* celular: o botão Próximo fica no lugar do relógio */
 .playbox .sumbtn{padding-left:10px;padding-right:10px;font-size:14px}
-@media (max-width:1300px){.playbox .gv-btn,.playbox .lt-par{font-size:14px}.playbox .gv-btn{padding:0 9px}.playbox .lt-op{padding:0 8px;gap:5px}.playbox .lt-btn{padding:0 9px}.playbox .sw{font-size:20px}}
+@media (max-width:1300px){.playbox .gv-btn,.playbox .lt-par{font-size:14px}.playbox .gv-btn{padding:0 9px}.playbox .lt-op{padding:0 8px;gap:5px}.playbox .lt-btn{padding:0 9px}.playbox .sw{font-size:20px}.playbox #qdBtn,.playbox #mtBtn{gap:4px;padding:0 7px}#qdBtn svg,#mtBtn svg{width:17px;height:17px}#qdBtn i,#mtBtn i{display:none}}   /* até o tablet, os ícones ficam no lugar das setas */
 
 @media (max-width:900px){.cfgoff .playbox .sw{min-width:0}}
 @media (max-width:480px){.controls{column-gap:6px}.playbox .lt-par,.playbox .gv-btn,.playbox .sumbtn{font-size:13px}.playbox .lt-op{padding:0 6px}.playbox .lt-btn{padding:0 7px}.playbox .gv-btn{padding:0 7px}#play{min-width:78px;padding-left:8px;padding-right:8px}.playbox .sw{font-size:16px}.playbox .hits{font-size:14px}.playbox .gv-btn,.playbox .lt-par{height:34px}}
@@ -626,7 +627,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
     <select class="sel" id="selAluno" aria-label="Usuário" autocomplete="off"></select>
   </div>
   <span class="cfgtxt" id="cfgTxt"></span>
-  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan">Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div><div class="lt-par mt" id="qd"><button type="button" class="lt-btn mt-btn" id="qdBtn" aria-expanded="false" aria-controls="qdPan" title="Ordem, o que aparece nos quadros, teclado, digitação e quantidade de opções">Configurações <i aria-hidden="true"></i></button></div><span class="go" id="go"><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button><button class="play prox" id="prox" title="Passar para o próximo acorde. No computador, use também a seta para a direita" hidden>Próximo</button><button class="sumbtn" id="cfgBtn"><span id="cfgLbl">Recolher</span> <i aria-hidden="true"></i></button></span></div>
+  <div class="playbox"><button class="sumbtn" id="sumBtn" title="Histórico de acertos e erros">Resumo</button><span class="hits" id="hits" title="Acertos no exercício">✓ 0/0</span><div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3.5h4.8L17.5 21.5h-15Z M3.9 16.5h12.2" stroke-width="1.7"/><path d="M10 16.5 20.5 2.5" stroke-width="1.7" stroke-linecap="round"/><path d="m15.4 5.4 4 3-1.9 2.5-4-3Z" fill="currentColor" stroke="none"/></svg>Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div><div class="lt-par mt" id="qd"><button type="button" class="lt-btn mt-btn" id="qdBtn" aria-expanded="false" aria-controls="qdPan" title="Ordem, o que aparece nos quadros, teclado, digitação e quantidade de opções"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 5.2L10.3 2.3L13.7 2.3L13.8 5.2L15.5 5.9L17.6 4.0L20.0 6.4L18.1 8.5L18.8 10.2L21.7 10.3L21.7 13.7L18.8 13.8L18.1 15.5L20.0 17.6L17.6 20.0L15.5 18.1L13.8 18.8L13.7 21.7L10.3 21.7L10.2 18.8L8.5 18.1L6.4 20.0L4.0 17.6L5.9 15.5L5.2 13.8L2.3 13.7L2.3 10.3L5.2 10.2L5.9 8.5L4.0 6.4L6.4 4.0L8.5 5.9Z"/><circle cx="12" cy="12" r="3"/></svg>Configurações <i aria-hidden="true"></i></button></div><span class="go" id="go"><span class="sw" id="sw" title="Tempo de estudo">00:00</span><button class="play" id="play">Iniciar</button><button class="play prox" id="prox" title="Passar para o próximo acorde. No computador, use também a seta para a direita" hidden>Próximo</button><button class="sumbtn" id="cfgBtn"><span id="cfgLbl">Recolher</span> <i aria-hidden="true"></i></button></span></div>
   <div class="cyc" id="cyc" aria-hidden="true" hidden><i></i></div>
 </div>
 
@@ -672,7 +673,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.16 — 02/01/2027">v2.16<span class="vd"> · 02/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.17 — 02/01/2027">v2.17<span class="vd"> · 02/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
