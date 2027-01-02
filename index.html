@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.13 (01/01/2027) -->
+<!-- Keyboard Harmony Academy v2.14 (01/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -57,6 +57,8 @@ body.study .sw{display:block}
 .rtitle{font-size:clamp(16px,min(2.6vw,3.4vh),26px);color:var(--muted)}
 .rpct{font-size:clamp(56px,min(14vw,22vh),150px);font-weight:800;line-height:1}
 .rpct.g{color:var(--ok)} .rpct.a{color:#f0b84a} .rpct.r{color:var(--bad)}
+.peq{display:none}@media(max-width:480px){.peq{display:inline}.gde{display:none}.resumo .exb th,.resumo .exb td{padding-left:2px;padding-right:2px}}
+.rduo{display:flex;justify-content:center;gap:clamp(28px,7vw,90px)}.rduo small{display:block;font-size:clamp(14px,min(2vw,2.6vh),20px);font-weight:700;color:var(--muted)}.rduo .rpct{font-size:clamp(46px,min(11vw,14vh),110px)}
 .rline{font-size:clamp(15px,min(2.4vw,3vh),24px)}
 .rhint{font-size:clamp(13px,min(1.8vw,2.4vh),18px);color:var(--muted)}
 .opts{flex:1;min-height:0;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1.4vh,14px);max-height:calc(var(--rows,1)*210px)}
@@ -666,7 +668,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.13 — 01/01/2027">v2.13<span class="vd"> · 01/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.14 — 01/01/2027">v2.14<span class="vd"> · 01/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1034,7 +1036,7 @@ function exCompare(x){
   if(!x)return '';
   if(!x.prev)return '<p class="excmp">Primeira vez neste exercício'+(x.antes?' com a regra do acerto de primeira':'')+'. '+(aluno?'O resultado ficou salvo no Resumo.':'O resultado não foi salvo: crie um usuário para guardar os próximos.')+'</p>';
   const now=exPct(x.e),was=exPct(x.prev),d=now-was;
-  return `<p class="excmp">${d?`${points(Math.abs(d))} ${d>0?'acima':'abaixo'} do`:'Igual ao'} resultado anterior, de ${was}% em ${exDate(x.prev)}. ${now>x.best?'É o seu melhor até agora!':`Melhor: ${x.best}%.`}${aluno?'':' Sem usuário, este resultado não fica salvo.'}</p>`;
+  return `<p class="excmp">${d?`${points(Math.abs(d))} ${d>0?'acima':'abaixo'} do`:'Igual ao'} resultado anterior, de ${was}% em ${exDate(x.prev)}. ${now>x.best?'É o seu melhor até agora!':`Melhor: ${x.best}%.`}${x.e.pr!==undefined&&x.prev.pr!==undefined?` Precisão anterior: ${x.prev.pr}%.`:''}${aluno?'':' Sem usuário, este resultado não fica salvo.'}</p>`;
 }
 const LIVRE={off:'avança pelo botão Próximo',auto:'avança ao acertar'};
 const trocaTxt=(b,esc)=>`${esc?'nota':'acorde'} a cada ${b===1?'clique':b+' cliques'}`;
@@ -1106,7 +1108,7 @@ function exDetail(box,g){
   const siga=g[0].c.m==='siga'&&!g[0].c.tr,num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):Number.isFinite(e.ms)?secTxt(e.ms)+' s':'–';
   const rows=g.slice().reverse(),muda=g.some(e=>e.rg)&&g.some(e=>!e.rg);
   box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
-    +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th>Percentual</th><th>${siga?'Desvio médio':'Tempo médio'}</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td><td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
+    +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th><span class="gde">Percentual</span><span class="peq" aria-label="Percentual">%</span></th>${siga?'':'<th>Precisão</th>'}<th>${siga?'Desvio médio':'Tempo médio'}</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td>${siga?'':`<td${e.pr===undefined?'':` title="${e.dv} ms do click, em média"`}>${e.pr===undefined?'–':e.pr+'%'}</td>`}<td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
   box.querySelectorAll('tbody tr').forEach((tr,i)=>{const e=rows[i];lixeira(tr,exDate(e)+' '+new Date(e.t).toTimeString().slice(0,5),()=>{   // sai também dos totais por modo e por dia
     const l=loadEx(),k=JSON.stringify(e.c),j=l.findIndex(x=>x.t===e.t&&JSON.stringify(x.c)===k);if(j>=0){histTira([l[j]]);l.splice(j,1);exMem[aluno]=l;
       if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:l}))}catch(err){}}
@@ -1971,6 +1973,7 @@ criaAjuda({
       ['Exibir digitação','Só no Estudo: mostra ou esconde o número do dedo de cada nota, para a mão escolhida em Mãos. Nos acordes, só funciona com Exibir teclado em Sim, e os números ficam embaixo do teclado de cada quadro e nas teclas do acorde ampliado. É uma sugestão de digitação: 1 é o polegar e 5, o mindinho.'],
       ['Quantidade de opções','Na Avaliação de Acordes e no Estudo de Acordes sem o MIDI: quantas opções aparecem em cada pergunta, na ordem de C a B. Em Nenhuma, você responde tocando o acorde no teclado, sem ver opções. Sem o MIDI, toque em Conferir e marque Acertei ou Errei: a próxima pergunta só vem depois disso.']]],
     ['O que aparece na tela',[
+      ['Acertos e Precisão','No fim de cada exercício há duas notas. Acertos diz se você tocou as notas certas. Precisão diz o quanto as notas certas ficaram perto do click: em cima dele valem 100, no limite aceitável valem 50 e, do dobro do limite em diante, 0. O limite vai de 60 a 200 milésimos de segundo, conforme a velocidade. Vale o clique mais perto, adiantado ou atrasado, e as notas erradas só contam em Acertos. Precisa do teclado MIDI e de um click: um número de cliques em Avançar ou “Som ativado” ligado no Metrônomo. Não depende da Timeline e fica salva no Resumo.'],
       ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
       ['Recolher e Expandir','Esconde os campos para sobrar mais espaço. O usuário e a Ajuda (?) continuam na tela.']]],
@@ -2005,9 +2008,10 @@ const FC=criaFoco({antes:$('#stage'),min:MIN_COR,poucos:true,abre({id,t,g}){
 }});
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
+const clickDe=()=>emGrade()&&trocaAt()==='tempo'?{t0:st.g0,iv:beatMs()}:metro.on?metro:null;
 const TL=criaTimeline({
   chave:'harmonyAcademy.timeline',antesDe:$('#go'),poe:p=>$('#stage').after(p),nome:n=>pcName(n%12),
-  click:()=>emGrade()&&trocaAt()==='tempo'?{t0:st.g0,iv:beatMs()}:metro.on?metro:null,   // com Avançar por cliques, compara mesmo sem o som; em OFF e AUTO, só com o som do click
+  click:()=>clickDe(),   // com Avançar por cliques, compara mesmo sem o som; em OFF e AUTO, só com o som do click
   mudou:()=>{if(st.round||st.view!=='game')renderStage()}
 });
 $('#ltAtiva').closest('.lt-par').before($('#mt'),$('#qd'));   // Metrônomo e Quadro junto da Timeline: à direita dela na tela larga (CSS) e antes dela na estreita, onde cabe em menos linhas
@@ -2034,6 +2038,30 @@ function tlRound(){
 // a nota faz parte do que está sendo pedido? undefined: não há nada pedido agora
 /* Acerto é só o acorde certo de primeira: uma nota fora do acorde pedido (a que vira X na Timeline) já tira a pergunta dos acertos, mesmo que o acorde venha
    certo depois. Acorde incompleto, mão que falta e inversão trocada, só com notas certas, não contam como erro. Na Avaliação de Progressões a conta é a de progPlay */
+/* Precisão: a distância de cada nota certa até o clique mais perto, com ou sem a Timeline ativada. Em cima do click vale 100; no limite aceitável (a folga da
+   Timeline), 50; do dobro dele em diante, 0. A nota do exercício é a média. Só mede o que chega pelo MIDI e quando há click: Avançar por cliques ou o som ligado */
+const PR={l:[],midi:false,
+  poe(ts){
+    PR.midi=true;const k=clickDe();if(!k)return;
+    const agr=performance.now(),h=ts>0&&Math.abs(agr-ts)<5000?ts:agr,d=((h-k.t0)%k.iv+k.iv)%k.iv;
+    PR.l.push({a:Math.min(d,k.iv-d),f:Math.min(200,Math.max(k.iv*.1,Math.min(60,k.iv*.25)))});   // f: a mesma conta de tolera(), da Timeline
+  },
+  res(){const n=PR.l.length,md=g=>PR.l.reduce((s,x)=>s+g(x),0)/n;return n<3?{}:{pr:Math.round(100*md(x=>Math.max(0,1-x.a/(2*x.f)))),dv:Math.round(md(x=>x.a)),pn:n,lim:Math.round(md(x=>x.f))}}
+};
+// toda nota do MIDI e da tela passa por aqui
+function tlNota(n,c){TL.nota(n,c);if(c.ok===true&&c.ts>0)PR.poe(c.ts)}
+/* Nota tocada um pouco antes da troca do acorde, no Estudo: espera aqui até a troca e conta para o acorde seguinte. Se a troca não vier em 350 ms, vale como foi tocada.
+   x: {n, ts, certa: o que ela era para o acorde da tela}. certa=null: aquele acorde já estava certo */
+const ANT=350,ante=[];
+function antecipa(n,ts,certa){
+  if(st.view!=='estudo'||!st.playing||st.quiz||!st.lit||st.lit.marc)return false;
+  const w=Math.min(ANT,ivMs()/2);
+  if(certa===null?semTempo()||nextAt()-performance.now()<=w:certa===false&&!semTempo()&&nextAt()-performance.now()<=w){
+    const x={n,ts,certa};ante.push(x);setTimeout(()=>{const i=ante.indexOf(x);if(i>=0){ante.splice(i,1);comoFoi(x)}},ANT);return true}
+  return false;
+}
+function comoFoi(x){if(x.certa===false&&st.lit)notaErrada();tlNota(x.n,{ts:x.ts,ok:x.certa})}
+const soltaAnte=()=>ante.splice(0).forEach(comoFoi);
 function notaErrada(){
   if(st.view==='estudo'){if(st.lit.marc)return;st.lit.err=true;st.tally.notas++;return}
   const r=st.round;if(!r.prog&&!r.ver){r.err=true;r.nErr=(r.nErr||0)+1}
@@ -2560,12 +2588,21 @@ function descanso(){let d=2;while((st.nextBeat+d)%MT.compasso())d++;return d}
 function studyDraw(){
   st.feitos++;barraCic();
   if(st.game==='escala'){newRound();tlRound();renderStage();return}   // escalas: o mesmo exercício da Avaliação, com o dedilhado
+  const tg=seqOn()?seqTarget():pickTarget(),vem=ante.splice(0),novas=[];
+  if(vem.length){                                           // antecipadas: as do acorde que entra contam para ele; as outras, para o que elas eram
+    const tem=new Set(chordPcs(buildField(tg.t).chords[tg.d])),sai=new Set(chordPcs(buildField(st.lit.tone).chords[st.lit.deg]));
+    vem.forEach(x=>{if(tem.has(x.n%12))novas.push({...x,ok:true});else if(x.certa===null&&!sai.has(x.n%12))novas.push({...x,ok:false});else comoFoi(x)});
+  }
   contaLit();
-  const tg=seqOn()?seqTarget():pickTarget();
   if(st.quiz){newRound(tg);tlRound();renderStage();updateMidiUI();return}
   st.lit={tone:tg.t,deg:tg.d,ok:false,t0:performance.now()};
   st.ident=null;st.midi.msg=null;
   const alvo=buildField(tg.t).chords[tg.d];TL.marca({rot:st.quadro==='grau'?alvo.roman:chordText(alvo)});
+  novas.forEach(x=>{tlNota(x.n,{ts:x.ts,ok:x.ok});if(!x.ok)notaErrada()});
+  if(novas.length&&st.midi.att.length){                     // o acorde já veio inteiro: vale na hora da troca, sem esperar os 350 ms
+    const m=st.midi,a=m.att,pl=played(a);if(st.hands===2&&m.before.length)pl.both=played([...m.before,...a]);
+    if(sameChord(chordPcs(alvo),pl)){clearTimeout(m.timer);m.att=[];evalPlay(a,m.before)}
+  }
   renderStage();updateMidiUI();
 }
 // troca automática: um relógio de 100 ms controla a troca e a contagem regressiva
@@ -2643,6 +2680,7 @@ function startAuto(g0){
   st.seqI=-1;st.seqOk.clear();st.feitos=0;st.bolsa=[];
   TL.inicia({tipo:'janela',tit:tlTit(),pxs:st.game==='escala'?90:Math.max(60,100000/ivMs())});
   st.g0=g0||performance.now()+300;st.nextBeat=bts();         // a folga é o tempo de o áudio ligar
+  PR.l=[];PR.midi=false;ante.length=0;
   Object.assign(st,{tn:{},gn:{},teve:false,exCic:cicLen(),exPri:isChords()&&!st.quiz,estMs:0,estN:0,selfU:false,fimE:null,ex0:JSON.stringify(exConfig())});
   st.playing=true;st.shown={};st.ans={};st.lit=null;st.ident=null;st.tally={ok:0,tot:0,dep:0,notas:0};st.midi.msg=null;studyDraw();
   st.swStart=performance.now();st.swMs=0;
@@ -2653,20 +2691,22 @@ function startAuto(g0){
 const tallyTxt=()=>st.tally.tot?`${st.tally.ok} de ${st.tally.tot} certos${st.tally.dep?` de primeira, ${st.tally.dep} depois de errar`:''}`:'';
 // nestes exercícios vale a regra do acerto de primeira (rg:1 nos resultados salvos); nos outros, a conta sempre foi essa
 const regraPri=()=>st.midi.ok&&!st.selfU&&(st.view==='estudo'?isChords()&&!st.quiz:st.game==='acordes');
+// no resultado salvo: pr, a nota de precisão; dv, o desvio médio em ms
+const prSalva=()=>{const {pr,dv}=PR.res();return pr===undefined?{}:{pr,dv}};
 /* O Estudo entra na lista de exercícios como a Avaliação, quando passou por pelo menos um ciclo inteiro e teve alguma resposta. ok e n são os do placar
    do Estudo: com o MIDI, o acorde que passou sem ser tocado também conta. tn e gn têm as mesmas respostas do placar, por tom e por grau. c0: as opções do começo, quando elas acabaram de mudar */
 function guardaEstudo(fim,c0){
-  st.fimE=null;const {ok,tot:n,dep,notas}=st.tally;
+  soltaAnte();st.fimE=null;const {ok,tot:n,dep,notas}=st.tally;
   if(!st.playing||!n||!st.teve||!fim&&st.feitos<=(c0?st.exCic:cicLen()))return;
   const ms=st.estN?Math.round(st.estMs/st.estN):null;
   const pri=c0?st.midi.ok&&!st.selfU&&st.exPri:regraPri();
-  st.fimE={ok,n,ms,dep,notas,pri,ex:saveEx({ok,n,ms,...(pri?{dep,rg:1}:{}),tn:st.tn,gn:st.gn},c0)};
+  st.fimE={ok,n,ms,dep,notas,pri,prec:PR.res(),ex:saveEx({ok,n,ms,...prSalva(),...(pri?{dep,rg:1}:{}),tn:st.tn,gn:st.gn},c0)};
 }
 function stopAuto(fim){guardaEstudo(fim===true);if(st.teve&&!st.fimE)showToast('Parado antes de completar um ciclo: este exercício não conta no Resumo.');TL.fim();GV.resultado(recRes(tallyTxt()));clearInterval(st.timer);st.swMs=performance.now()-st.swStart;st.playing=false;if(st.game==='escala'||st.quiz)st.round=null;st.quiz=false;render()}
 // rodada da Avaliação: começa, avança pergunta a pergunta e termina na tela de resultado
 function startSession(g0){
   st.g0=g0||performance.now()+300;st.nextBeat=bts();
-  st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};st.gn={};
+  st.score=0;st.total=0;st.streak=0;st.totalMs=0;st.tn={};st.gn={};PR.l=[];PR.midi=false;
   st.finished=false;st.qSess=st.qTotal;st.qIdx=1;st.shown={};st.ans={};st.ex=null;st.selfU=false;st.ex0=JSON.stringify(exConfig());
   TL.inicia({tipo:'janela',tit:tlTit(),pxs:90});
   newRound();tlRound();render();
@@ -2846,17 +2886,23 @@ function fitDeg(){
   });
 }
 
+const corPct=p=>p>=80?'g':p>=50?'a':'r';
+// as duas notas, Acertos e Precisão; sem medida, só a primeira, e a linha de baixo diz por quê
+function duasNotas(p,q){return q.pr===undefined?`<div class="rpct ${corPct(p)}">${p}%</div>`:`<div class="rduo"><div><small>Acertos</small><div class="rpct ${corPct(p)}">${p}%</div></div><div><small>Precisão</small><div class="rpct ${corPct(q.pr)}">${q.pr}%</div></div></div>`}
+function linhaPrec(q){
+  if(q.pr!==undefined)return `<p class="rline">Em média, a ${q.dv} ms do click &nbsp;·&nbsp; limite aceitável: ${q.lim} ms</p>`;
+  return `<p class="excmp">Precisão não medida: ${!PR.midi?st.midi.ok?'nenhuma nota certa foi tocada.':'ela precisa do teclado MIDI.':PR.l.length?'poucas notas certas.':'ligue “Som ativado” no Metrônomo para ter o click.'}</p>`;
+}
 function renderResult(){
   const pct=st.total?Math.round(st.score/st.total*100):0;
-  const cls=pct>=80?'g':pct>=50?'a':'r';
   const avg=st.total?(st.totalMs/st.total/1000).toFixed(1).replace('.',','):'–';
-  $('#stage').innerHTML=`<div class="result"><p class="rtitle">Fim da rodada · ${st.total} ${st.total===1?'pergunta':'perguntas'}</p><div class="rpct ${cls}">${pct}%</div><p class="rline">${st.score} ${st.score===1?'acerto':'acertos'} de ${st.total}</p><p class="rline">Tempo médio ${avg} s &nbsp;·&nbsp; tempo total ${fmtTime(st.totalMs)}</p>${exCompare(st.ex)}<p class="rhint">Clique em “Reiniciar” para outra rodada de ${st.qTotal} ${st.qTotal===1?'pergunta':'perguntas'}.</p></div>`;
+  $('#stage').innerHTML=`<div class="result"><p class="rtitle">Fim da rodada · ${st.total} ${st.total===1?'pergunta':'perguntas'}</p>${duasNotas(pct,PR.res())}<p class="rline">${st.score} ${st.score===1?'acerto':'acertos'} de ${st.total}</p><p class="rline">Tempo médio ${avg} s &nbsp;·&nbsp; tempo total ${fmtTime(st.totalMs)}</p>${linhaPrec(PR.res())}${exCompare(st.ex)}<p class="rhint">Clique em “Reiniciar” para outra rodada de ${st.qTotal} ${st.qTotal===1?'pergunta':'perguntas'}.</p></div>`;
 }
 
 // fim do Estudo: o mesmo quadro da Avaliação, até começar outro, mudar uma opção ou fechar
 function renderFimE(){
-  const {ok,n,ms,ex,dep,notas,pri}=st.fimE,p=Math.round(ok/n*100),esc=st.game==='escala';
-  $('#stage').innerHTML=`<div class="result"><p class="rtitle">Fim do estudo · ${n} ${esc?n===1?'escala':'escalas':n===1?'acorde':'acordes'}</p><div class="rpct ${p>=80?'g':p>=50?'a':'r'}">${p}%</div><p class="rline">${pri?`${ok} de ${n} ${ok===1?'certo':'certos'} de primeira`:`${ok} ${ok===1?'acerto':'acertos'} de ${n}`}</p>${pri&&(dep||notas)?`<p class="rline">${dep} ${dep===1?'certo':'certos'} depois de errar &nbsp;·&nbsp; ${notas} ${notas===1?'nota errada':'notas erradas'}</p>`:''}<p class="rline">${ms===null?'':`Tempo médio ${secTxt(ms)} s &nbsp;·&nbsp; `}tempo total ${fmtTime(st.swMs)}</p>${exCompare(ex)}<button type="button" class="sumbtn" data-fime style="flex:none">${esc?'Fechar resultado':'Voltar aos acordes'}</button></div>`;
+  const {ok,n,ms,ex,dep,notas,pri,prec}=st.fimE,p=Math.round(ok/n*100),esc=st.game==='escala';
+  $('#stage').innerHTML=`<div class="result"><p class="rtitle">Fim do estudo · ${n} ${esc?n===1?'escala':'escalas':n===1?'acorde':'acordes'}</p>${duasNotas(p,prec)}<p class="rline">${pri?`${ok} de ${n} ${ok===1?'certo':'certos'} de primeira`:`${ok} ${ok===1?'acerto':'acertos'} de ${n}`}</p>${pri&&(dep||notas)?`<p class="rline">${dep} ${dep===1?'certo':'certos'} depois de errar &nbsp;·&nbsp; ${notas} ${notas===1?'nota errada':'notas erradas'}</p>`:''}<p class="rline">${ms===null?'':`Tempo médio ${secTxt(ms)} s &nbsp;·&nbsp; `}tempo total ${fmtTime(st.swMs)}</p>${linhaPrec(prec)}${exCompare(ex)}<button type="button" class="sumbtn" data-fime style="flex:none">${esc?'Fechar resultado':'Voltar aos acordes'}</button></div>`;
 }
 
 function renderStage(){
@@ -3109,11 +3155,12 @@ function scaleKey(note,key){
   const hand=!two?0:tap?Math.floor(key/r.span):handOf(r,note);
   if(r.fimN)return;
   const g=guia(),agora=performance.now(),ant=r.pos?r.abs[r.pos-1]%12:-1;r.toque=true;
-  TL.nota(tap?note+48:note,{ts:tap?0:st.midi.ts,ok:pc===want%12||(r.pos>0&&pc===r.abs[r.pos-1]%12)});
+  const cedo=g&&r.lit&&!two&&!semTempo()&&r.pos+1<r.abs.length&&pc===r.abs[r.pos+1]%12&&nextAt()-agora<FOLGA();   // chegou logo antes da batida
+  tlNota(tap?note+48:note,{ts:tap?0:st.midi.ts,ok:cedo||pc===want%12||(r.pos>0&&pc===r.abs[r.pos-1]%12)});
   if(g&&!r.lit&&pc===ant&&pc!==want%12&&!two&&r.fal.has(r.pos-1)&&agora-r.viu<FOLGA()){r.fal.delete(r.pos-1);r.errs--;renderStage();return}   // chegou logo depois da batida
   if(g&&r.lit){
     if(pc===want%12)return;
-    if(!two&&!semTempo()&&r.pos+1<r.abs.length&&pc===r.abs[r.pos+1]%12&&nextAt()-agora<FOLGA()){r.ante=true;return}   // chegou logo antes da batida
+    if(cedo){r.ante=true;return}
   }
   if(pc===want%12){
     const h=r.half;
@@ -3244,7 +3291,7 @@ function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não 
   st.totalMs+=r.ms;r.answered=true;st.total++;
   if(!CURTAS[st.mode]&&!r.prog){st.deg[r.deg].n++;if(ok)st.deg[r.deg].ok++;saveSets()}   // pentatônicas e blues não têm grau pedido; nas progressões, cada acorde já contou
   if(ok){st.score++;st.streak++}else st.streak=0;
-  if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total),...(regraPri()?{rg:1}:{}),tn:st.tn,gn:st.gn});   // última pergunta: exercício completo
+  if(st.qIdx>=st.qSess)st.ex=saveEx({ok:st.score,n:st.total,ms:Math.round(st.totalMs/st.total),...prSalva(),...(regraPri()?{rg:1}:{}),tn:st.tn,gn:st.gn});   // última pergunta: exercício completo
   if(st.qIdx>=st.qSess){GV.resultado(recRes(`${st.score} de ${st.total} certas (${Math.round(st.score/st.total*100)}%)`));GV.fimExercicio()}
   render();
 }
@@ -3425,8 +3472,8 @@ function onMidi(e){
   if(repetida(d[1],now))return;
   m.ts=e.timeStamp;
   if(st.round&&st.round.scale&&!st.round.answered&&!st.round.ver){scaleKey(d[1]);return}   // escala: nota a nota, sem espera
-  const certa=tlOk(d[1]);TL.nota(d[1],{ts:e.timeStamp,ok:certa,pend:st.view==='game'});
-  if(certa===false)notaErrada();
+  const certa=tlOk(d[1]);
+  if(!antecipa(d[1],e.timeStamp,certa)){tlNota(d[1],{ts:e.timeStamp,ok:certa,pend:st.view==='game'});if(certa===false)notaErrada()}
   if(!m.att.length)m.before=[...m.held];      // o que já estava seguro quando este grupo começou
   m.held.add(d[1]);
   m.att.push(d[1]);
