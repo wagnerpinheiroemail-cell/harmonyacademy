@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.17 (02/01/2027) -->
+<!-- Keyboard Harmony Academy v2.18 (02/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -673,7 +673,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.17 — 02/01/2027">v2.17<span class="vd"> · 02/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.18 — 02/01/2027">v2.18<span class="vd"> · 02/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1020,7 +1020,9 @@ function exConfig(){
   if(st.view==='game')Object.assign(c,{q:st.qSess},st.game==='acordes'?{n:st.n}:{});
   else if(quizEst())c.n=st.n;
   if(focoG())c.gr=focoG();   // só alguns graus
-   // no Estudo, a ordem e os ciclos não separam os exercícios
+   // no Estudo, os ciclos não separam os exercícios
+  // Estudo de Acordes: a ordem para tocar também separa. Em sequência segue a ordem da tela, que pode estar em 4ªs ou 5ªs. Os resultados até a v2.17 não têm sq
+  if(c.m==='estudo'&&c.g==='acordes')c.sq=!st.seq?'aleatoria':ORDERS[st.seq]?st.seq:st.order==='normal'?'sequencia':'sequencia '+st.order;
   // a velocidade separa. bp: BPM, ou 0 sem click; b: cliques por acorde ou nota, quando a troca segue o click. Os resultados até a v2.14 não têm bp
   const noClique=(c.m==='estudo'||avMet())&&trocaAt()==='tempo';
   c.bp=noClique||st.clk?st.bpm:0;if(noClique)c.b=bts();
@@ -1038,10 +1040,13 @@ function saveEx(res,c0){   // c0: as opções do começo, quando o exercício ac
   list.push(e);exMem[aluno]=list.slice(-EX_MAX);
   if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
   histPoe(e);
-  if(!igual.length&&c.bp>0){const o=list.filter(x=>x!==e&&x.c.bp>0&&soVel(x.c)===soVel(c)).pop();if(o)poeRegra(key,regra(o.c))}   // velocidade nova do mesmo exercício: começa com o critério da última
+  if(!igual.length&&c.bp>0){const u=f=>list.filter(x=>x!==e&&x.c.bp>0&&f(x.c)===f(c)).pop(),o=u(soVel)||u(soOrd);if(o)poeRegra(key,regra(o.c))}   // velocidade ou ordem nova do mesmo exercício: começa com o critério da última
   return {e,iguais:igual,antes:igual.length>same.length,prev:same[same.length-1],best:same.length?Math.max(...same.map(exPct)):null};
 }
 const points=n=>`${n} ${n===1?'ponto':'pontos'}`;
+const ORD_TXT={aleatoria:'Aleatória',sequencia:'Em sequência',quartas:'Ciclo de 4ªs',quintas:'Ciclo de 5ªs','sequencia quartas':'Em sequência por 4ªs','sequencia quintas':'Em sequência por 5ªs'};
+const semOrd=c=>c.m==='estudo'&&c.g==='acordes'&&!c.sq;
+const ordTxt=c=>c.m!=='estudo'||c.g!=='acordes'?'':ORD_TXT[c.sq]||'ordem não registrada';
 const velTxt=c=>c.bp===undefined?'velocidade não registrada':c.bp<0?'velocidade trocada no meio':c.bp?c.bp+' BPM':'sem click';
 /* Estabilidade: as últimas n vezes do mesmo exercício, na mesma velocidade, com Acertos e Precisão a partir dos mínimos ok e pr (pr 0: não exige a Precisão).
    Cada exercício salvo tem a sua regra. Sem ajuste, vale EST. Ela é conferida na hora com o que está salvo, então mudar a regra reavalia também as vezes antigas */
@@ -1056,10 +1061,10 @@ function poeRegra(k,r){   // r null: volta ao padrão
   const d=loadReg();if(r&&!padrao(r))d[k]=r;else delete d[k];regMem[aluno]=d;
   if(aluno)try{localStorage.setItem(regKey(aluno),JSON.stringify(d))}catch(err){}
 }
-const soVel=({bp,b,...o})=>JSON.stringify(o);
+const soVel=({bp,b,...o})=>JSON.stringify(o),soOrd=({sq,...o})=>soVel(o);
 // g: os resultados do exercício, do mais antigo ao mais novo. null: não dá para avaliar (sem uma velocidade única ou sem a Precisão exigida no último)
 function estavel(g){
-  const c=g[0].c,u=g[g.length-1],r=regra(c);if(!(c.bp>0)||c.x||r.pr&&u.pr===undefined)return null;
+  const c=g[0].c,u=g[g.length-1],r=regra(c);if(!(c.bp>0)||c.x||semOrd(c)||r.pr&&u.pr===undefined)return null;
   let k=0;while(k<g.length&&k<r.n){const e=g[g.length-1-k];if(exPct(e)>=r.ok&&(!r.pr||e.pr>=r.pr))k++;else break}
   return {k,sim:k>=r.n,bp:c.bp,u,r};
 }
@@ -1073,8 +1078,8 @@ function estTxt(s){   // [título, explicação]
 }
 let estAberto=false;
 function estHTML(g){
-  const s=estavel(g),c=g[0].c,r=regra(c),pode=c.bp>0&&!c.x;
-  const [t,x]=s?estTxt(s):['Estabilidade não avaliada',c.bp===undefined?'Estes resultados são de antes de a velocidade ser registrada.':c.bp<0||c.x?'Algo mudou no meio do exercício.':c.bp===0?'O exercício foi feito sem click.':'A última vez ficou sem a nota de Precisão, que precisa do teclado MIDI.'];
+  const s=estavel(g),c=g[0].c,r=regra(c),pode=c.bp>0&&!c.x&&!semOrd(c);
+  const [t,x]=s?estTxt(s):['Estabilidade não avaliada',c.bp===undefined?'Estes resultados são de antes de a velocidade ser registrada.':c.bp<0||c.x?'Algo mudou no meio do exercício.':semOrd(c)?'Estes resultados são de antes de a ordem para tocar ser registrada.':c.bp===0?'O exercício foi feito sem click.':'A última vez ficou sem a nota de Precisão, que precisa do teclado MIDI.'];
   const op=(k,l,f)=>`<select data-reg="${k}">${l.map(v=>`<option value="${v}"${v===r[k]?' selected':''}>${f(v)}</option>`).join('')}</select>`,cinco=(a,z)=>Array.from({length:(z-a)/5+1},(_,i)=>z-i*5),pc=v=>v+'%';
   return `<div class="estab${!s?' nao':s.sim?' sim':''}" role="status"><b>${t}</b>${x}${pode?`<br>Critério${padrao(r)?'':' ajustado'}: ${regTxt(r)}.`:''}${!pode?'':estAberto?`<div class="aju"><label>Acertos mínimos${op('ok',cinco(50,100),pc)}</label><label>Precisão mínima${op('pr',[...cinco(30,100),0],v=>v?pc(v):'Não exigir')}</label><label>Vezes seguidas${op('n',[1,2,3,4,5,6,7,8,9,10],v=>v)}</label></div><button type="button" class="sumbtn" data-est="fecha">Pronto</button>${padrao(r)?'':'<button type="button" class="sumbtn" data-est="padrao">Voltar ao padrão</button>'}`:'<br><button type="button" class="sumbtn" data-est="abre">Ajustar critério</button>'}</div>`;
 }
@@ -1109,7 +1114,7 @@ function exTxt(c){
   if(c.x)d.push('opções trocadas no meio');
   if(c.v)d.push('marcado pelo usuário');
   const t=`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`;d=d.filter(Boolean).join(' · ');
-  return {t:t+(c.m==='siga'?'':', '+velTxt(c)),d,ord:t+': '+d+' '+velTxt(c)};   // ord: para a lista, com as velocidades do mesmo exercício em seguida
+  const o=ordTxt(c);return {t:t+(o&&', '+o)+(c.m==='siga'?'':', '+velTxt(c)),d,ord:t+': '+d+' '+o.toLowerCase()+' '+velTxt(c)};   // ord: para a lista, com as ordens e as velocidades do mesmo exercício em seguida
 }
 // ordem da lista de exercícios: alfabética, com as notas na sequência Dó Dó♯ Ré Mi♭ Mi Fá Fá♯ Sol Lá♭ Lá Si♭ Si
 const NOTA_N={'Dó':0,'Ré':2,Mi:4,'Fá':5,Sol:7,'Lá':9,Si:11,C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -2030,7 +2035,7 @@ criaAjuda({
       ['Quantidade de opções','Na Avaliação de Acordes e no Estudo de Acordes sem o MIDI: quantas opções aparecem em cada pergunta, na ordem de C a B. Em Nenhuma, você responde tocando o acorde no teclado, sem ver opções. Sem o MIDI, toque em Conferir e marque Acertei ou Errei: a próxima pergunta só vem depois disso.']]],
     ['O que aparece na tela',[
       ['Acertos e Precisão','No fim de cada exercício há duas notas. Acertos diz se você tocou as notas certas. Precisão diz o quanto as notas certas ficaram perto do click: em cima dele valem 100, no limite aceitável valem 50 e, do dobro do limite em diante, 0. O limite vai de 60 a 200 milésimos de segundo, conforme a velocidade. Vale o clique mais perto, adiantado ou atrasado, e as notas erradas só contam em Acertos. Precisa do teclado MIDI e de um click: um número de cliques em Avançar ou “Som ativado” ligado no Metrônomo. Não depende da Timeline e fica salva no Resumo.'],
-      ['Velocidade e estabilidade','Cada resultado é salvo com a velocidade no nome, como “Estudo, Acordes, 60 BPM”, e só é comparado com os feitos na mesma velocidade e com o mesmo número de cliques por acorde ou nota. O Resumo marca o exercício como estável quando as 3 últimas vezes tiveram Acertos de 95% ou mais e Precisão de 75% ou mais. É a hora de subir de 5 a 10 BPM. Em Ajustar critério, no Resumo, você muda esses três números só para aquele exercício naquela velocidade, e as vezes já salvas são reavaliadas na hora. Uma velocidade nova do mesmo exercício começa com o critério da última que você tocou. Sem click, ou sem a Precisão quando ela é exigida, a estabilidade não é avaliada. Os resultados antigos aparecem como “velocidade não registrada”.'],
+      ['Velocidade e estabilidade','Cada resultado é salvo com a velocidade no nome, como “Estudo, Acordes, Ciclo de 4ªs, 60 BPM”, e só é comparado com os feitos na mesma velocidade e com o mesmo número de cliques por acorde ou nota. No Estudo de Acordes, o nome traz também a Ordem para tocar, e cada ordem tem a sua evolução e a sua estabilidade. O Resumo marca o exercício como estável quando as 3 últimas vezes tiveram Acertos de 95% ou mais e Precisão de 75% ou mais. É a hora de subir de 5 a 10 BPM. Em Ajustar critério, no Resumo, você muda esses três números só para aquele exercício, naquela ordem e naquela velocidade, e as vezes já salvas são reavaliadas na hora. Uma velocidade ou uma ordem nova do mesmo exercício começa com o critério da última que você tocou. Sem click, ou sem a Precisão quando ela é exigida, a estabilidade não é avaliada. Os resultados antigos aparecem como “velocidade não registrada” ou “ordem não registrada”.'],
       ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
       ['Recolher e Expandir','Esconde os campos para sobrar mais espaço. O usuário e a Ajuda (?) continuam na tela.']]],
@@ -2732,6 +2737,8 @@ function tick(){
   }
   $('#sw').textContent=fmtTime(now-st.swStart);
 }
+// mudou a ordem com o Estudo andando: guarda o que já completou um ciclo e recomeça
+function recomeca(){guardaEstudo(false,JSON.parse(st.ex0));startAuto()}
 function startAuto(g0){
   st.playing=false;st.quiz=quizEst();st.round=null;
   st.seqI=-1;st.seqOk.clear();st.feitos=0;st.bolsa=[];
@@ -3356,7 +3363,7 @@ function finishRound(ok){   // r.tVer: conferiu a resposta; o tempo de ler não 
 addEventListener('pagehide',()=>{if(st.playing)stopAuto(false)});   // fechou ou recarregou a página
 $('#selGame').addEventListener('change',e=>{st.game=e.target.value;if(isChords()&&CURTAS[st.mode])st.mode='maior';else if(!isChords()&&BLUES[st.mode])st.mode=st.mode==='bluesM'?'blueM':'blues';st.deg=st.sets[st.game];settingsChanged()});
 $('#selProg').addEventListener('change',e=>{st.prog=+e.target.value;settingsChanged()});
-$('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq===true&&st.playing&&st.view==='estudo')startAuto();else render()});
+$('#selOrder').addEventListener('change',e=>{st.order=e.target.value;if(st.seq===true&&st.playing&&st.view==='estudo')recomeca();else render()});
 $('#selView').addEventListener('change',e=>{st.view=e.target.value;settingsChanged()});
 $('#selAcc').addEventListener('change',e=>{st.acc=e.target.value;st.midi.msg=null;respellRound();render()});
 for(let i=1;i<=30;i++)$('#selAuto').add(new Option(i+' s',i));
@@ -3387,7 +3394,7 @@ $('#selType').addEventListener('change',e=>{st.type=e.target.value;if(st.type===
 $('#selEnc').addEventListener('change',e=>{st.enc=e.target.value==='1';settingsChanged()});
 $('#selInv').addEventListener('change',e=>{st.inv=+e.target.value;if(encOn()){settingsChanged();return}st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selHands').addEventListener('change',e=>{st.hands=e.target.value==='2'?2:1;st.mao=e.target.value==='esq'?'esq':'dir';st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
-$('#selSeq').addEventListener('change',e=>{const x=e.target.value,v=ORDERS[x]?x:x==='1';st.seq=v;st.seqOk.clear();if(st.playing)startAuto();else render()});
+$('#selSeq').addEventListener('change',e=>{const x=e.target.value,v=ORDERS[x]?x:x==='1';st.seq=v;st.seqOk.clear();if(st.playing)recomeca();else render()});
 $('#selSide').addEventListener('change',e=>{st.side=e.target.value;if(st.round&&st.round.scale)Object.assign(st.round,{half:null,pair:null,wrong:[],msg:null});render()}); // não zera a rodada
 $('#selLeft').addEventListener('change',e=>{st.left=e.target.value;st.midi.msg=null;st.ident=null;render()}); // não zera a rodada
 $('#selOct').addEventListener('change',e=>{   // pergunta em aberto: recomeça a sequência no novo tamanho, sem zerar a rodada
