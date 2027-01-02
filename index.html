@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.14 (01/01/2027) -->
+<!-- Keyboard Harmony Academy v2.15 (02/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -252,6 +252,8 @@ body.scales .cd{bottom:auto;top:var(--sgt,50%);width:40px;height:40px}body.scale
 .exs .nm{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.3}
 .exs .nm small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .exs .rs{text-align:right;font-size:20px;font-weight:800;white-space:nowrap}
+.exs .est{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#35c27a2b;color:var(--ok);font-size:12px;font-weight:700;white-space:nowrap}
+.estab{margin:8px 0 12px;padding:9px 12px;border-left:4px solid #f0b84a;border-radius:8px;background:var(--panel);font-size:14px;line-height:1.4}.estab b{display:block;font-size:15px}.estab.sim{border-color:var(--ok)}.estab.sim b{color:var(--ok)}.estab.nao{border-color:var(--line)}.estab .sumbtn{margin:8px 8px 0 0}.estab .aju{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.estab .aju label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}.estab .aju select{width:auto;align-self:flex-start;height:40px;margin:0;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 .exs .rs small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .evo{position:relative;margin:4px 0 8px}
 .evo svg{display:block;width:100%;height:170px;touch-action:pan-y}
@@ -668,7 +670,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.14 — 01/01/2027">v2.14<span class="vd"> · 01/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.15 — 02/01/2027">v2.15<span class="vd"> · 02/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1015,7 +1017,10 @@ function exConfig(){
   if(st.view==='game')Object.assign(c,{q:st.qSess},st.game==='acordes'?{n:st.n}:{});
   else if(quizEst())c.n=st.n;
   if(focoG())c.gr=focoG();   // só alguns graus
-   // no Estudo, a ordem, os ciclos e a velocidade não separam os exercícios
+   // no Estudo, a ordem e os ciclos não separam os exercícios
+  // a velocidade separa. bp: BPM, ou 0 sem click; b: cliques por acorde ou nota, quando a troca segue o click. Os resultados até a v2.14 não têm bp
+  const noClique=(c.m==='estudo'||avMet())&&trocaAt()==='tempo';
+  c.bp=noClique||st.clk?st.bpm:0;if(noClique)c.b=bts();
   return c;
 }
 const exPct=e=>Math.round(e.ok/e.n*100);
@@ -1023,20 +1028,65 @@ const exDate=e=>dayKey(new Date(e.t)).split('-').reverse().join('/');
 // guarda o exercício e devolve o que mostrar no fim: o anterior igual e o melhor até então
 function saveEx(res,c0){   // c0: as opções do começo, quando o exercício acabou porque elas mudaram
   const c=c0||exConfig();
-  if(JSON.stringify(c)!==st.ex0)c.x=1;   // opções trocadas no meio: fica à parte, sem comparar com os outros
+  if(JSON.stringify(c)!==st.ex0){if(soVel(c)===soVel(JSON.parse(st.ex0||'{}'))){c.bp=-1;delete c.b}else c.x=1}   // só a velocidade mudou: bp:-1
+    // opções trocadas no meio: fica à parte, sem comparar com os outros
   if(st.selfU)c.v=1;                        // marcado pelo usuário, sem MIDI: comparado só com os iguais
   const e={t:Date.now(),c,...res},list=loadEx(),key=JSON.stringify(c),igual=list.filter(x=>JSON.stringify(x.c)===key),same=igual.filter(x=>!x.rg===!e.rg);
   list.push(e);exMem[aluno]=list.slice(-EX_MAX);
   if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
   histPoe(e);
-  return {e,antes:igual.length>same.length,prev:same[same.length-1],best:same.length?Math.max(...same.map(exPct)):null};
+  if(!igual.length&&c.bp>0){const o=list.filter(x=>x!==e&&x.c.bp>0&&soVel(x.c)===soVel(c)).pop();if(o)poeRegra(key,regra(o.c))}   // velocidade nova do mesmo exercício: começa com o critério da última
+  return {e,iguais:igual,antes:igual.length>same.length,prev:same[same.length-1],best:same.length?Math.max(...same.map(exPct)):null};
 }
 const points=n=>`${n} ${n===1?'ponto':'pontos'}`;
+const velTxt=c=>c.bp===undefined?'velocidade não registrada':c.bp<0?'velocidade trocada no meio':c.bp?c.bp+' BPM':'sem click';
+/* Estabilidade: as últimas n vezes do mesmo exercício, na mesma velocidade, com Acertos e Precisão a partir dos mínimos ok e pr (pr 0: não exige a Precisão).
+   Cada exercício salvo tem a sua regra. Sem ajuste, vale EST. Ela é conferida na hora com o que está salvo, então mudar a regra reavalia também as vezes antigas */
+const EST={ok:95,pr:75,n:3},regKey=id=>'harmonyAcademy.criterios'+(id?'.'+id:''),regMem={};
+function loadReg(){
+  let d;if(aluno)try{d=JSON.parse(localStorage.getItem(regKey(aluno)))}catch(err){}
+  return d&&typeof d==='object'&&!Array.isArray(d)?d:regMem[aluno]||{};
+}
+function regra(c){const x=loadReg()[JSON.stringify(c)],v=(k,a,b)=>x&&Number.isInteger(x[k])&&x[k]>=a&&x[k]<=b?x[k]:EST[k];return {ok:v('ok',0,100),pr:v('pr',0,100),n:v('n',1,10)}}
+const padrao=r=>r.ok===EST.ok&&r.pr===EST.pr&&r.n===EST.n;
+function poeRegra(k,r){   // r null: volta ao padrão
+  const d=loadReg();if(r&&!padrao(r))d[k]=r;else delete d[k];regMem[aluno]=d;
+  if(aluno)try{localStorage.setItem(regKey(aluno),JSON.stringify(d))}catch(err){}
+}
+const soVel=({bp,b,...o})=>JSON.stringify(o);
+// g: os resultados do exercício, do mais antigo ao mais novo. null: não dá para avaliar (sem uma velocidade única ou sem a Precisão exigida no último)
+function estavel(g){
+  const c=g[0].c,u=g[g.length-1],r=regra(c);if(!(c.bp>0)||c.x||r.pr&&u.pr===undefined)return null;
+  let k=0;while(k<g.length&&k<r.n){const e=g[g.length-1-k];if(exPct(e)>=r.ok&&(!r.pr||e.pr>=r.pr))k++;else break}
+  return {k,sim:k>=r.n,bp:c.bp,u,r};
+}
+const subir=b=>b>=240?'':b+10>240?'240 BPM':`${b+5} a ${b+10} BPM`;
+const vezes=n=>n===1?'1 vez':n+' vezes seguidas';
+const regTxt=r=>`${vezes(r.n)} com Acertos de ${r.ok}%${r.ok<100?' ou mais':''}${r.pr?` e Precisão de ${r.pr}%${r.pr<100?' ou mais':''}`:''}`;
+function estTxt(s){   // [título, explicação]
+  const r=s.r;if(s.sim)return [`Estável em ${s.bp} BPM`,subir(s.bp)?`Você já pode subir para ${subir(s.bp)}.`:'Esta é a velocidade máxima.'];
+  const f=[exPct(s.u)<r.ok&&`Acertos em ${exPct(s.u)}%`,r.pr&&s.u.pr<r.pr&&`Precisão em ${s.u.pr}%`].filter(Boolean),n=r.n-s.k;
+  return [`Ainda não estável em ${s.bp} BPM`,f.length?`Abaixo do mínimo na última vez: ${f.join(' e ')}.`:`${s.k} de ${r.n} vezes seguidas. ${n===1?'Falta 1':'Faltam '+n}.`];
+}
+let estAberto=false;
+function estHTML(g){
+  const s=estavel(g),c=g[0].c,r=regra(c),pode=c.bp>0&&!c.x;
+  const [t,x]=s?estTxt(s):['Estabilidade não avaliada',c.bp===undefined?'Estes resultados são de antes de a velocidade ser registrada.':c.bp<0||c.x?'Algo mudou no meio do exercício.':c.bp===0?'O exercício foi feito sem click.':'A última vez ficou sem a nota de Precisão, que precisa do teclado MIDI.'];
+  const op=(k,l,f)=>`<select data-reg="${k}">${l.map(v=>`<option value="${v}"${v===r[k]?' selected':''}>${f(v)}</option>`).join('')}</select>`,cinco=(a,z)=>Array.from({length:(z-a)/5+1},(_,i)=>z-i*5),pc=v=>v+'%';
+  return `<div class="estab${!s?' nao':s.sim?' sim':''}" role="status"><b>${t}</b>${x}${pode?`<br>Critério${padrao(r)?'':' ajustado'}: ${regTxt(r)}.`:''}${!pode?'':estAberto?`<div class="aju"><label>Acertos mínimos${op('ok',cinco(50,100),pc)}</label><label>Precisão mínima${op('pr',[...cinco(30,100),0],v=>v?pc(v):'Não exigir')}</label><label>Vezes seguidas${op('n',[1,2,3,4,5,6,7,8,9,10],v=>v)}</label></div><button type="button" class="sumbtn" data-est="fecha">Pronto</button>${padrao(r)?'':'<button type="button" class="sumbtn" data-est="padrao">Voltar ao padrão</button>'}`:'<br><button type="button" class="sumbtn" data-est="abre">Ajustar critério</button>'}</div>`;
+}
+// o ajuste vale na hora: refaz o Resumo, para a lista mostrar também o que passou a ser estável
+function estLiga(box,g){
+  const k=JSON.stringify(g[0].c),refaz=q=>{const r=$('#resumo'),y=r.scrollTop,b=$('#sumBody'),z=b.scrollTop;renderSummary();r.scrollTop=y;$('#sumBody').scrollTop=z;const e=document.querySelector('#exBox .estab '+q);if(e)e.focus({preventScroll:true})};
+  box.querySelectorAll('[data-reg]').forEach(s=>s.addEventListener('change',()=>{poeRegra(k,{...regra(g[0].c),[s.dataset.reg]:+s.value});refaz(`[data-reg="${s.dataset.reg}"]`)}));
+  box.querySelectorAll('[data-est]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.est;if(a==='padrao')poeRegra(k,null);else estAberto=a==='abre';refaz(a==='fecha'?'[data-est]':'[data-reg]')}));
+}
+function estFim(x){const s=estavel([...x.iguais,x.e]);return s?' '+(s.sim?`Estável em ${s.bp} BPM${subir(s.bp)?`: já pode subir para ${subir(s.bp)}`:''}.`:`Estabilidade em ${s.bp} BPM: ${s.k} de ${s.r.n}.`):''}
 function exCompare(x){
   if(!x)return '';
-  if(!x.prev)return '<p class="excmp">Primeira vez neste exercício'+(x.antes?' com a regra do acerto de primeira':'')+'. '+(aluno?'O resultado ficou salvo no Resumo.':'O resultado não foi salvo: crie um usuário para guardar os próximos.')+'</p>';
+  if(!x.prev)return '<p class="excmp">Primeira vez neste exercício'+(x.antes?' com a regra do acerto de primeira':'')+'. '+(aluno?'O resultado ficou salvo no Resumo.':'O resultado não foi salvo: crie um usuário para guardar os próximos.')+estFim(x)+'</p>';
   const now=exPct(x.e),was=exPct(x.prev),d=now-was;
-  return `<p class="excmp">${d?`${points(Math.abs(d))} ${d>0?'acima':'abaixo'} do`:'Igual ao'} resultado anterior, de ${was}% em ${exDate(x.prev)}. ${now>x.best?'É o seu melhor até agora!':`Melhor: ${x.best}%.`}${x.e.pr!==undefined&&x.prev.pr!==undefined?` Precisão anterior: ${x.prev.pr}%.`:''}${aluno?'':' Sem usuário, este resultado não fica salvo.'}</p>`;
+  return `<p class="excmp">${d?`${points(Math.abs(d))} ${d>0?'acima':'abaixo'} do`:'Igual ao'} resultado anterior, de ${was}% em ${exDate(x.prev)}. ${now>x.best?'É o seu melhor até agora!':`Melhor: ${x.best}%.`}${x.e.pr!==undefined&&x.prev.pr!==undefined?` Precisão anterior: ${x.prev.pr}%.`:''}${aluno?'':' Sem usuário, este resultado não fica salvo.'}${estFim(x)}</p>`;
 }
 const LIVRE={off:'avança pelo botão Próximo',auto:'avança ao acertar'};
 const trocaTxt=(b,esc)=>`${esc?'nota':'acorde'} a cada ${b===1?'clique':b+' cliques'}`;
@@ -1044,7 +1094,7 @@ const trocaTxt=(b,esc)=>`${esc?'nota':'acorde'} a cada ${b===1?'clique':b+' cliq
 function exTxt(c){
   const esc=c.g==='escala',p=c.p&&PROGS.find(x=>x.m+':'+x.g.join(' ')===c.p),minor=p?p.m==='menor'||p.m==='bluesm':!tomMaior(c.e);
   const tom=t=>{const [l,a]=(minor?TONIC_MIN:TONIC_MAJ)[t]||[0,0];return LETTERS[l]+acc(a)};
-  const d=[c.to.length===12?'Todos os tons':c.to.map(tom).join(', '),
+  let d=[c.to.length===12?'Todos os tons':c.to.map(tom).join(', '),
     p?p.txt+(p.blues||p.v?'':p.m==='menor'?', menor':', maior'):MODE_CAP[c.e],c.gr&&(c.gr.length===1?'só o grau ':'só os graus ')+c.gr.map(g=>ROMAN[g]).join(', ')];
   if(esc)d.push({dir:'mão direita',esq:'mão esquerda',ambas:'duas mãos'}[c.h],c.o===1?'1 oitava':c.o+' oitavas',{asc:'subindo',desc:'descendo',ambas:'subindo e descendo'}[c.s],c.f==='classica'&&'descida clássica');
   else d.push(!(p&&p.blues)&&(c.t==='tri'?'tríades':'tétrades'),c.en?'encadeado, começando em '+INV[c.i]:c.i<0?'livre':INV[c.i],c.h===2?'duas mãos ('+{acorde:'acorde completo',oitavas:'baixo em duas oitavas',quinta:'baixo 1 5 8'}[c.l]+')':c.mo?'mão esquerda':'mão direita');
@@ -1052,9 +1102,11 @@ function exTxt(c){
   if(c.m==='estudo')d.push(poss);
   else if(c.m==='game')d.push(poss,c.q+(c.q===1?' pergunta':' perguntas'));
   else if(c.m==='siga')d.push({normal:'em sequência',quartas:'em 4ªs',quintas:'em 5ªs',aleatoria:'ordem aleatória','ciclo quartas':'ciclo de 4ªs','ciclo quintas':'ciclo de 5ªs'}[c.a],...(c.tr?[LIVRE[c.tr],c.cy?c.cy+(c.cy===1?' ciclo':' ciclos'):'sem parar']:c.b?[trocaTxt(c.b,esc),c.bp+' BPM',c.cy?c.cy+(c.cy===1?' ciclo':' ciclos'):'sem parar']:[secTxt(c.iv)+' s por '+(esc?'nota':'acorde'),fmtTime(c.d).replace(/^0/,'')+' min']),!c.tr&&!c.k&&'sem click');
+  if(c.m!=='siga'){if(c.b)d.push(trocaTxt(c.b,esc));else if(c.bp>0)d.push('sem número de cliques')}
   if(c.x)d.push('opções trocadas no meio');
   if(c.v)d.push('marcado pelo usuário');
-  return {t:`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`,d:d.filter(Boolean).join(' · ')};
+  const t=`${{estudo:'Estudo',game:'Avaliação',siga:'Siga-me'}[c.m]}, ${{acordes:'Acordes',escala:'Escalas',prog:'Progressões'}[c.g]}`;d=d.filter(Boolean).join(' · ');
+  return {t:t+(c.m==='siga'?'':', '+velTxt(c)),d,ord:t+': '+d+' '+velTxt(c)};   // ord: para a lista, com as velocidades do mesmo exercício em seguida
 }
 // ordem da lista de exercícios: alfabética, com as notas na sequência Dó Dó♯ Ré Mi♭ Mi Fá Fá♯ Sol Lá♭ Lá Si♭ Si
 const NOTA_N={'Dó':0,'Ré':2,Mi:4,'Fá':5,Sol:7,'Lá':9,Si:11,C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -1064,12 +1116,12 @@ let exGroups=[],exSel='';   // exSel: a configuração do exercício escolhido n
 function exListHTML(){
   const by=new Map();
   loadEx().forEach(e=>{const k=JSON.stringify(e.c);by.has(k)?by.get(k).push(e):by.set(k,[e])});
-  const nome=new Map([...by.values()].map(g=>{const x=exTxt(g[0].c);return [g,x.t+': '+x.d]}));
+  const nome=new Map([...by.values()].map(g=>{const x=exTxt(g[0].c);return [g,x.ord]}));
   exGroups=[...by.values()].sort((a,b)=>ordemEx(nome.get(a),nome.get(b)));
   if(!exGroups.length)return '';
   return '<h3>Todos os exercícios</h3><div class="exs">'+exGroups.map((g,i)=>{
     const x=exTxt(g[0].c),l=g[g.length-1],u=g[g.length-2],p=u&&!u.rg===!l.rg?u:null,d=p?exPct(l)-exPct(p):0;
-    return `<button type="button" data-i="${i}"${JSON.stringify(g[0].c)===exSel?' aria-current="true"':''}><span class="nm">${x.t}<small>${x.d}</small></span><span class="rs">${exPct(l)}%<small>${!p?g.length===1?'1 vez':g.length+' vezes':`${d>0?'▲ '+points(d):d<0?'▼ '+points(-d):'= igual'} · ${g.length} vezes`}</small></span></button>`;
+    return `<button type="button" data-i="${i}"${JSON.stringify(g[0].c)===exSel?' aria-current="true"':''}><span class="nm">${x.t}${(estavel(g)||{}).sim?'<span class="est">estável</span>':''}<small>${x.d}</small></span><span class="rs">${exPct(l)}%<small>${!p?g.length===1?'1 vez':g.length+' vezes':`${d>0?'▲ '+points(d):d<0?'▼ '+points(-d):'= igual'} · ${g.length} vezes`}</small></span></button>`;
   }).join('')+'</div>';
 }
 // o exercício escolhido no alto: a lista, o botão Limpar e a evolução
@@ -1081,7 +1133,7 @@ function exMostra(){
   exDetail(box,exGroups[i]);
   $('#sumA').insertAdjacentHTML('beforeend',exListHTML());
 }
-function exEscolhe(i){exSel=JSON.stringify(exGroups[i][0].c);renderSummary();$('#resumo').scrollTop=0}
+function exEscolhe(i){estAberto=false;exSel=JSON.stringify(exGroups[i][0].c);renderSummary();$('#resumo').scrollTop=0}
 // lixeira no fim da linha de uma sessão ou de um tom: a pergunta aparece no lugar da linha, porque não dá para desfazer. apaga(): apaga só ela e refaz a tela
 function lixeira(tr,quando,apaga,tit='Excluir esta sessão',perg='Excluir a sessão de '+quando+'?'){
   const c=document.createElement('td'),b=document.createElement('button');c.className='lixo';b.type='button';b.title=tit;b.setAttribute('aria-label',quando?'Excluir a sessão de '+quando:tit);
@@ -1107,14 +1159,15 @@ function limpaEx(n,apaga,rot='Limpar este exercício',perg='Apagar '+(n===1?'o r
 function exDetail(box,g){
   const siga=g[0].c.m==='siga'&&!g[0].c.tr,num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):Number.isFinite(e.ms)?secTxt(e.ms)+' s':'–';
   const rows=g.slice().reverse(),muda=g.some(e=>e.rg)&&g.some(e=>!e.rg);
-  box.innerHTML=(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
+  box.innerHTML=(siga?'':estHTML(g))+(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
     +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th><span class="gde">Percentual</span><span class="peq" aria-label="Percentual">%</span></th>${siga?'':'<th>Precisão</th>'}<th>${siga?'Desvio médio':'Tempo médio'}</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td>${siga?'':`<td${e.pr===undefined?'':` title="${e.dv} ms do click, em média"`}>${e.pr===undefined?'–':e.pr+'%'}</td>`}<td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
   box.querySelectorAll('tbody tr').forEach((tr,i)=>{const e=rows[i];lixeira(tr,exDate(e)+' '+new Date(e.t).toTimeString().slice(0,5),()=>{   // sai também dos totais por modo e por dia
     const l=loadEx(),k=JSON.stringify(e.c),j=l.findIndex(x=>x.t===e.t&&JSON.stringify(x.c)===k);if(j>=0){histTira([l[j]]);l.splice(j,1);exMem[aluno]=l;
       if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:l}))}catch(err){}}
     renderSummary()})});
+  estLiga(box,g);
   $('#sumLimpa').replaceChildren(limpaEx(g.length,()=>{   // relê o que está salvo: outra aba pode ter gravado mais. Sai também dos totais por modo e por dia
-    const k=JSON.stringify(g[0].c),l=loadEx(),sai=e=>JSON.stringify(e.c)===k;histTira(l.filter(sai));exMem[aluno]=l.filter(e=>!sai(e));
+    const k=JSON.stringify(g[0].c),l=loadEx(),sai=e=>JSON.stringify(e.c)===k;histTira(l.filter(sai));poeRegra(k,null);exMem[aluno]=l.filter(e=>!sai(e));
     if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
     renderSummary();($('#sumFilter').hidden?$('#sumClose'):$('#sumEx')).focus()}));
   const el=box.querySelector('.evo');if(!el)return;
@@ -1974,6 +2027,7 @@ criaAjuda({
       ['Quantidade de opções','Na Avaliação de Acordes e no Estudo de Acordes sem o MIDI: quantas opções aparecem em cada pergunta, na ordem de C a B. Em Nenhuma, você responde tocando o acorde no teclado, sem ver opções. Sem o MIDI, toque em Conferir e marque Acertei ou Errei: a próxima pergunta só vem depois disso.']]],
     ['O que aparece na tela',[
       ['Acertos e Precisão','No fim de cada exercício há duas notas. Acertos diz se você tocou as notas certas. Precisão diz o quanto as notas certas ficaram perto do click: em cima dele valem 100, no limite aceitável valem 50 e, do dobro do limite em diante, 0. O limite vai de 60 a 200 milésimos de segundo, conforme a velocidade. Vale o clique mais perto, adiantado ou atrasado, e as notas erradas só contam em Acertos. Precisa do teclado MIDI e de um click: um número de cliques em Avançar ou “Som ativado” ligado no Metrônomo. Não depende da Timeline e fica salva no Resumo.'],
+      ['Velocidade e estabilidade','Cada resultado é salvo com a velocidade no nome, como “Estudo, Acordes, 60 BPM”, e só é comparado com os feitos na mesma velocidade e com o mesmo número de cliques por acorde ou nota. O Resumo marca o exercício como estável quando as 3 últimas vezes tiveram Acertos de 95% ou mais e Precisão de 75% ou mais. É a hora de subir de 5 a 10 BPM. Em Ajustar critério, no Resumo, você muda esses três números só para aquele exercício naquela velocidade, e as vezes já salvas são reavaliadas na hora. Uma velocidade nova do mesmo exercício começa com o critério da última que você tocou. Sem click, ou sem a Precisão quando ela é exigida, a estabilidade não é avaliada. Os resultados antigos aparecem como “velocidade não registrada”.'],
       ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
       ['Recolher e Expandir','Esconde os campos para sobrar mais espaço. O usuário e a Ajuda (?) continuam na tela.']]],
@@ -2108,7 +2162,7 @@ function ofereceAntigos(sim){   // já marcado só na criação do primeiro usu�
 }
 function levaAntigos(id){   // só apaga do lugar antigo depois de gravar no novo
   loadHist();if(hist.alunos['']){hist.alunos[id]=hist.alunos[''];delete hist.alunos[''];saveHist()}
-  [exKey,setsKey].forEach(k=>{try{const v=localStorage.getItem(k(''));if(v!==null){localStorage.setItem(k(id),v);localStorage.removeItem(k(''))}}catch(err){}});
+  [exKey,setsKey,regKey].forEach(k=>{try{const v=localStorage.getItem(k(''));if(v!==null){localStorage.setItem(k(id),v);localStorage.removeItem(k(''))}}catch(err){}});
   GV.levaVelhas(id);
 }
 function addAluno(nome){   // devolve o aviso de erro, se houver
@@ -2126,7 +2180,7 @@ function removeAluno(id){
   GV.esquece(id);
   loadAlunos();alunos=alunos.filter(a=>a.id!==id);
   loadHist();delete hist.alunos[id];saveHist();
-  try{localStorage.removeItem(setsKey(id));localStorage.removeItem(exKey(id))}catch(err){}
+  try{localStorage.removeItem(setsKey(id));localStorage.removeItem(exKey(id));localStorage.removeItem(regKey(id));delete regMem[id]}catch(err){}
   delete exMem[id];
   setAluno('');saveAlunos();
 }
