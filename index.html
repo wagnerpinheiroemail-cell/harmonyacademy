@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Keyboard Harmony Academy v2.18 (02/01/2027) -->
+<!-- Keyboard Harmony Academy v2.19 (02/01/2027) -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -255,12 +255,6 @@ body.scales .cd{bottom:auto;top:var(--sgt,50%);width:40px;height:40px}body.scale
 .exs .est{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#35c27a2b;color:var(--ok);font-size:12px;font-weight:700;white-space:nowrap}
 .estab{margin:8px 0 12px;padding:9px 12px;border-left:4px solid #f0b84a;border-radius:8px;background:var(--panel);font-size:14px;line-height:1.4}.estab b{display:block;font-size:15px}.estab.sim{border-color:var(--ok)}.estab.sim b{color:var(--ok)}.estab.nao{border-color:var(--line)}.estab .sumbtn{margin:8px 8px 0 0}.estab .aju{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.estab .aju label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}.estab .aju select{width:auto;align-self:flex-start;height:40px;margin:0;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 .exs .rs small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.evo{position:relative;margin:4px 0 8px}
-.evo svg{display:block;width:100%;height:170px;touch-action:pan-y}
-.evo text{fill:var(--muted);font-size:12px}
-.evo .last{fill:var(--ink);font-size:14px;font-weight:700}
-.evo .tip{position:absolute;top:0;transform:translateX(-50%);background:#fff;color:#14162a;border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none}
-.evo .tip b{display:block;font-size:14px}
 .excmp{font-size:clamp(14px,min(2vw,2.6vh),20px);font-weight:700;color:#b9adff}
 @media (max-width:480px){
   .resumo{padding:18px 12px}
@@ -406,6 +400,14 @@ body.study.midi .hits,body.study.quiz .hits,body.study.scales .hits{display:bloc
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
 @media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
+/* ===== Gráfico das notas: bloco igual nos três aplicativos (Harmony, Scale e Chord). As cores --gn-ac e --gn-pr são de cada um ===== */
+.gn{margin:4px 0 8px;min-width:0}.gn-leg{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:2px;font-size:14px;font-weight:600;color:var(--gv-ink)}.gn-leg span{display:inline-flex;align-items:center;gap:6px}.gn-leg small{font-weight:400;color:var(--gv-mute)}.gn-leg svg{flex:none;width:26px;height:12px}
+.gn-plot{position:relative;min-height:176px;overflow:hidden}.gn-plot svg{display:block;touch-action:pan-y}.gn-plot text{fill:var(--gv-mute);font-size:12px;font-family:inherit}.gn-plot text.v{fill:var(--gv-ink);font-size:14px;font-weight:700}
+.gn .gr{stroke:var(--gv-line);stroke-width:1}.gn .mira{stroke:var(--gv-mute);stroke-width:1}.gn .ln{fill:none!important;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.gn-ac{--c:var(--gn-ac)}.gn-pr{--c:var(--gn-pr)}.gn-ac .ln,.gn-pr .ln{stroke:var(--c)}.gn-ac>:not(.ln),.gn-pr>:not(.ln){fill:var(--c);stroke:var(--gv-card);stroke-width:1.5}
+.gn-dica{position:absolute;bottom:30px;padding:5px 9px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none}.gn-dica b{display:block;font-size:13px}
+/* ===== fim do bloco Gráfico das notas ===== */
+:root{--gn-ac:#8b7dff;--gn-pr:#1fa598}
 /* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-* e o formato .lt-par. Mude nos três juntos. ===== */
 .lt-par .mt-btn{display:flex;align-items:center;gap:7px;border-left:0;border-radius:9px}
 .lt-par.mt.som{border-color:var(--gv-pri);box-shadow:inset 0 0 0 1px var(--gv-pri)}
@@ -673,7 +675,7 @@ body:has(#ltBox:not([hidden])) .opts{min-height:96px}
 
 <div class="cd" id="cd" aria-hidden="true"><span id="cdNum">5</span></div>
 
-<span class="ver" id="ver" title="Versão 2.18 — 02/01/2027">v2.18<span class="vd"> · 02/01/2027</span></span>
+<span class="ver" id="ver" title="Versão 2.19 — 02/01/2027">v2.19<span class="vd"> · 02/01/2027</span></span>
 <button class="midibtn off" id="midiBtn" title="Conectar o teclado (MIDI via USB)"><span class="dot"></span><span id="midiTxt">Conectar MIDI</span></button>
 <div class="toast" id="toast" aria-live="polite"></div>
 <dialog class="resumo" id="resumo" aria-labelledby="sumTitle">
@@ -1168,7 +1170,7 @@ function exDetail(box,g){
   const siga=g[0].c.m==='siga'&&!g[0].c.tr,num=e=>siga?(Number.isFinite(e.dev)?e.dev+' ms':'–'):Number.isFinite(e.ms)?secTxt(e.ms)+' s':'–';
   const rows=g.slice().reverse(),muda=g.some(e=>e.rg)&&g.some(e=>!e.rg);
   box.innerHTML=(siga?'':estHTML(g))+(g.length>1?'<div class="evo"></div>':'<p>Repita este exercício com as mesmas opções para ver a evolução.</p>')
-    +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th><span class="gde">Percentual</span><span class="peq" aria-label="Percentual">%</span></th>${siga?'':'<th>Precisão</th>'}<th>${siga?'Desvio médio':'Tempo médio'}</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td>${siga?'':`<td${e.pr===undefined?'':` title="${e.dv} ms do click, em média"`}>${e.pr===undefined?'–':e.pr+'%'}</td>`}<td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
+    +`<table><thead><tr><th>Data</th><th>${siga?'No tempo':'Acertos'}</th><th><span class="gde">${siga?'Percentual':'% Acertos'}</span><span class="peq" aria-label="Percentual de acertos">%</span></th>${siga?'':'<th>Precisão</th>'}<th>${siga?'Desvio médio':'Tempo médio'}</th><th class="lixo" aria-label="Excluir"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${exDate(e)} ${new Date(e.t).toTimeString().slice(0,5)}</td><td>${e.ok} de ${e.n}${muda&&!e.rg?' *':''}</td><td>${exPct(e)}%</td>${siga?'':`<td${e.pr===undefined?'':` title="${e.dv} ms do click, em média"`}>${e.pr===undefined?'–':e.pr+'%'}</td>`}<td>${num(e)}</td></tr>`).join('')}</tbody></table>${muda?'<p>* Contagem antiga: valia também o acorde certo depois de errar. Por isso o percentual pode cair nos resultados novos.</p>':''}`;
   box.querySelectorAll('tbody tr').forEach((tr,i)=>{const e=rows[i];lixeira(tr,exDate(e)+' '+new Date(e.t).toTimeString().slice(0,5),()=>{   // sai também dos totais por modo e por dia
     const l=loadEx(),k=JSON.stringify(e.c),j=l.findIndex(x=>x.t===e.t&&JSON.stringify(x.c)===k);if(j>=0){histTira([l[j]]);l.splice(j,1);exMem[aluno]=l;
       if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:l}))}catch(err){}}
@@ -1179,27 +1181,52 @@ function exDetail(box,g){
     if(aluno)try{localStorage.setItem(exKey(aluno),JSON.stringify({v:1,lista:exMem[aluno]}))}catch(err){}
     renderSummary();($('#sumFilter').hidden?$('#sumClose'):$('#sumEx')).focus()}));
   const el=box.querySelector('.evo');if(!el)return;
-  const pts=g.slice(-30),W=el.clientWidth||520,H=170,L=42,Rt=48,T=18,B=26,n=pts.length;
-  const x=i=>L+(W-L-Rt)*i/(n-1),y=v=>T+(H-T-B)*(1-v/100),v=pts.map(exPct);
-  const short=e=>exDate(e).slice(0,5);
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução: de ${v[0]}% para ${v[n-1]}% em ${n} tentativas">${
-    [0,50,100].map(k=>`<line x1="${L}" x2="${W-Rt}" y1="${y(k)}" y2="${y(k)}" stroke="#34386a"/><text x="${L-6}" y="${y(k)+4}" text-anchor="end">${k}%</text>`).join('')}
-    <line class="cr" y1="${T}" y2="${H-B}" stroke="#9aa0cf" visibility="hidden"/>
-    <polyline points="${v.map((k,i)=>x(i)+','+y(k)).join(' ')}" fill="none" stroke="#8b7dff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    ${v.map((k,i)=>`<circle cx="${x(i)}" cy="${y(k)}" r="4.5" fill="#8b7dff" stroke="#1d2040" stroke-width="2"/>`).join('')}
-    <text class="last" x="${x(n-1)+9}" y="${y(v[n-1])+5}">${v[n-1]}%</text>
-    <text x="${L}" y="${H-7}">${short(pts[0])}</text><text x="${W-Rt}" y="${H-7}" text-anchor="end">${short(pts[n-1])}</text></svg><div class="tip" hidden></div>`;
-  const tip=el.querySelector('.tip'),cr=el.querySelector('.cr');
-  const show=ev=>{
-    const px=ev.clientX-el.getBoundingClientRect().left,i=Math.min(n-1,Math.max(0,Math.round((px-L)/(W-L-Rt)*(n-1))));
-    cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('visibility','visible');
-    tip.hidden=false;tip.innerHTML=`<b>${v[i]}%</b>${exDate(pts[i])} · ${pts[i].ok} de ${pts[i].n}`;
-    tip.style.left=Math.min(W-tip.offsetWidth/2,Math.max(tip.offsetWidth/2,x(i)))+'px';
-    tip.style.top=(y(v[i])>H/2?0:y(v[i])+14)+'px';
-  };
-  el.addEventListener('pointermove',show);el.addEventListener('pointerdown',show);
-  el.addEventListener('pointerleave',()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')});
+  graficoNotas(el,g.slice(-30).map(e=>({t:e.t,ac:exPct(e),pr:e.pr,txt:`${e.ok} de ${e.n}`})),siga?{nome:'No tempo',so:true}:{});
 }
+
+/* ===== Gráfico das notas: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
+   Uma linha para Acertos e outra para Precisão, uma marca por vez que o exercício foi feito, da mais antiga à mais nova.
+   pts: [{t: quando, ac: % de acertos, pr: % de precisão ou undefined, txt: linha extra da dica}]. Sem Precisão naquela vez, a linha dela é interrompida, e não vai a 0.
+   nome: o que a primeira linha mede. so: só a primeira linha */
+function graficoNotas(box,pts,{nome='Acertos',so=false}={}){
+  const H=176,L=42,R=50,T=12,B=24,n=pts.length,dd=v=>String(v).padStart(2,'0'),dia=t=>{const d=new Date(t);return dd(d.getDate())+'/'+dd(d.getMonth()+1)};
+  const tem=pts.some(p=>p.pr!==undefined),S=[['ac',nome],...(so?[]:[['pr','Precisão']])],val=(p,k)=>p[k]===undefined?null:p[k];
+  const marca=(k,x,y,r)=>k==='ac'?`<circle cx="${x}" cy="${y}" r="${r}"/>`:`<path d="M${x} ${y-r-1.2}L${x+r+1.2} ${y}L${x} ${y+r+1.2}L${x-r-1.2} ${y}Z"/>`;
+  box.classList.add('gn');
+  box.innerHTML=`<div class="gn-leg">${S.map(([k,t])=>`<span><svg class="gn-${k}" viewBox="0 0 26 12" aria-hidden="true"><path class="ln" d="M1 6H25"/>${marca(k,13,6,3.6)}</svg>${t}${k==='pr'&&!tem?' <small>(não medida)</small>':''}</span>`).join('')}</div><div class="gn-plot"></div>`;
+  const plot=box.querySelector('.gn-plot');let larg=0;
+  const desenha=()=>{
+    const W=Math.max(220,plot.clientWidth);if(!plot.clientWidth||W===larg)return;larg=W;
+    const x=i=>L+(n>1?(W-L-R)*i/(n-1):0),y=v=>T+(H-T-B)*(1-v/100),fim=[];let s='';
+    [0,50,100].forEach(v=>{s+=`<line class="gr" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`});
+    s+=`<line class="mira" y1="${T}" y2="${H-B}" visibility="hidden"/>`;
+    S.slice().reverse().forEach(([k])=>{                   // Acertos por cima
+      let d='',pen=false,m='';
+      pts.forEach((p,i)=>{const v=val(p,k);if(v===null){pen=false;return}
+        d+=(pen?'L':'M')+x(i)+' '+y(v);pen=true;
+        if(n<=30||i===n-1||i&&val(pts[i-1],k)===null&&val(pts[i+1],k)===null)m+=marca(k,x(i),y(v),4)});
+      s+=`<g class="gn-${k}"><path class="ln" d="${d}"/>${m}</g>`;
+      const u=val(pts[n-1],k);if(u!==null)fim.push({v:u,y:y(u)+4});
+    });
+    fim.sort((a,b)=>a.y-b.y);if(fim.length>1&&fim[1].y-fim[0].y<14){const f=(14-fim[1].y+fim[0].y)/2;fim[0].y-=f;fim[1].y+=f;if(fim[0].y<12){fim[1].y+=12-fim[0].y;fim[0].y=12}}
+    if(fim.length>1&&fim[0].v===fim[1].v){fim.pop();fim[0].y=y(fim[0].v)+4}
+    s+=fim.map(f=>`<text class="v" x="${x(n-1)+10}" y="${f.y}">${f.v}%</text>`).join('');
+    s+=`<text x="${L}" y="${H-6}">${dia(pts[0].t)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${dia(pts[n-1].t)}</text>`;
+    const desc=S.map(([k,t])=>{const l=pts.map(p=>val(p,k)).filter(v=>v!==null);return l.length?`${t}: de ${l[0]}% para ${l[l.length-1]}%`:`${t}: não medida`}).join('; ');
+    plot.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${desc}, em ${n} vezes">${s}</svg><div class="gn-dica" hidden></div>`;
+    const svg=plot.firstChild,tip=plot.lastChild,mira=svg.querySelector('.mira');
+    const ver=e=>{
+      const i=Math.max(0,Math.min(n-1,Math.round((e.clientX-svg.getBoundingClientRect().left-L)/(W-L-R)*(n-1)))),p=pts[i],q=new Date(p.t);
+      mira.setAttribute('x1',x(i));mira.setAttribute('x2',x(i));mira.setAttribute('visibility','visible');
+      tip.innerHTML=`<b>${S.map(([k,t])=>t+' '+(val(p,k)===null?'não medida':p[k]+'%')).join('<br>')}</b>${dia(p.t)} ${dd(q.getHours())}:${dd(q.getMinutes())}${p.txt?' · '+p.txt:''}`;tip.hidden=false;
+      const w=tip.offsetWidth,a=x(i)+12+w<=W?x(i)+12:x(i)-12-w;tip.style.left=Math.max(0,Math.min(W-w,a))+'px';
+    };
+    svg.addEventListener('pointermove',ver);svg.addEventListener('pointerdown',ver);
+    svg.addEventListener('pointerleave',()=>{tip.hidden=true;mira.setAttribute('visibility','hidden')});
+  };
+  new ResizeObserver(desenha).observe(plot);desenha();
+}
+/* ===== fim do bloco Gráfico das notas ===== */
 
 /* ===== Gravações: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    "Gravar" abre direto a nova gravação, que pede o nome e a entrada; "Gravações" abre o histórico, com "Nova gravação" dentro.
@@ -2034,7 +2061,7 @@ criaAjuda({
       ['Exibir digitação','Só no Estudo: mostra ou esconde o número do dedo de cada nota, para a mão escolhida em Mãos. Nos acordes, só funciona com Exibir teclado em Sim, e os números ficam embaixo do teclado de cada quadro e nas teclas do acorde ampliado. É uma sugestão de digitação: 1 é o polegar e 5, o mindinho.'],
       ['Quantidade de opções','Na Avaliação de Acordes e no Estudo de Acordes sem o MIDI: quantas opções aparecem em cada pergunta, na ordem de C a B. Em Nenhuma, você responde tocando o acorde no teclado, sem ver opções. Sem o MIDI, toque em Conferir e marque Acertei ou Errei: a próxima pergunta só vem depois disso.']]],
     ['O que aparece na tela',[
-      ['Acertos e Precisão','No fim de cada exercício há duas notas. Acertos diz se você tocou as notas certas. Precisão diz o quanto as notas certas ficaram perto do click: em cima dele valem 100, no limite aceitável valem 50 e, do dobro do limite em diante, 0. O limite vai de 60 a 200 milésimos de segundo, conforme a velocidade. Vale o clique mais perto, adiantado ou atrasado, e as notas erradas só contam em Acertos. Precisa do teclado MIDI e de um click: um número de cliques em Avançar ou “Som ativado” ligado no Metrônomo. Não depende da Timeline e fica salva no Resumo.'],
+      ['Acertos e Precisão','No fim de cada exercício há duas notas. Acertos diz se você tocou as notas certas. Precisão diz o quanto as notas certas ficaram perto do click: em cima dele valem 100, no limite aceitável valem 50 e, do dobro do limite em diante, 0. O limite vai de 60 a 200 milésimos de segundo, conforme a velocidade. Vale o clique mais perto, adiantado ou atrasado, e as notas erradas só contam em Acertos. Precisa do teclado MIDI e de um click: um número de cliques em Avançar ou “Som ativado” ligado no Metrônomo. Não depende da Timeline e fica salva no Resumo, onde o gráfico mostra as duas notas, cada uma com a sua cor. Nas vezes sem Precisão medida, a linha dela é interrompida.'],
       ['Velocidade e estabilidade','Cada resultado é salvo com a velocidade no nome, como “Estudo, Acordes, Ciclo de 4ªs, 60 BPM”, e só é comparado com os feitos na mesma velocidade e com o mesmo número de cliques por acorde ou nota. No Estudo de Acordes, o nome traz também a Ordem para tocar, e cada ordem tem a sua evolução e a sua estabilidade. O Resumo marca o exercício como estável quando as 3 últimas vezes tiveram Acertos de 95% ou mais e Precisão de 75% ou mais. É a hora de subir de 5 a 10 BPM. Em Ajustar critério, no Resumo, você muda esses três números só para aquele exercício, naquela ordem e naquela velocidade, e as vezes já salvas são reavaliadas na hora. Uma velocidade ou uma ordem nova do mesmo exercício começa com o critério da última que você tocou. Sem click, ou sem a Precisão quando ela é exigida, a estabilidade não é avaliada. Os resultados antigos aparecem como “velocidade não registrada” ou “ordem não registrada”.'],
       ['Acorde ampliado','No Estudo, toque em um acorde para vê-lo grande, com as notas no teclado. Os botões do alto mostram cada inversão dele, sem mudar o exercício. Anterior e Próximo passam pelos outros acordes do tom.'],
       ['Acidentes','Escreve as notas com ♯, com ♭ ou, em Auto, do jeito mais comum para o tom.'],
